@@ -1,17 +1,12 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
+using ProjektZespołówka.Models;
 
-namespace Backend.Services.Interfaces
+namespace ProjektZespołówka.Services.Interfaces
 {
-    public interface IMeasurmentsService
+    public interface IMeasurmentsService : IGenericService<Measurments, MeasurmentsDto, CreateMeasurmentsDto>
     {
-        public Task<MeasurmentsDto> GetById(Guid id);
-        public Task Create(CreateMeasurmentsDto dto);
-        public Task Update(Guid id, CreateMeasurmentsDto dto);
-        public Task Delete(Guid id);
     }
 }

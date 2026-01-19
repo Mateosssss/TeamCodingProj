@@ -1,17 +1,16 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
+using ProjektZespołówka.Models;
 
-namespace Backend.Services.Interfaces
+namespace ProjektZespołówka.Services.Interfaces
 {
-    public interface IOutletService
+    public interface IOutletService : IGenericService<Outlet, OutletDto, CreateOutletDto>
     {
-        public Task<OutletDto> GetById(Guid id);
-        public Task Create(CreateOutletDto dto);
-        public Task Update(Guid id, CreateOutletDto dto);
-        public Task Delete(Guid id);
+        /// <summary>
+        /// Get outlets by room ID
+        /// </summary>
+        Task<IEnumerable<OutletDto>> GetByRoomIdAsync(Guid roomId);
     }
 }
