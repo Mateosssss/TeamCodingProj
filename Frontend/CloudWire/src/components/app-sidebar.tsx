@@ -1,5 +1,5 @@
 // src/components/app-sidebar.tsx
-import { Home, Inbox, Settings, User } from "lucide-react";
+import { Home, Inbox, Settings, User, FileText, LogOut } from "lucide-react";
 import { Link } from "react-router";
 import LogoImg from "../assets/Logo.png";
 import {
@@ -18,13 +18,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const items = [
   { title: "Dashboard", url: "/", icon: Home },
-  { title: "Skrzynka", url: "/testpage", icon: Inbox },
-  { title: "Ustawienia", url: "/settings", icon: Settings },
+  { title: "Pomiary", url: "/measurement", icon: Inbox },
+  { title: "Dokumentacja", url: "/documentation", icon: FileText },
 ];
+
+const projects = [];
 
 export function AppSidebar() {
   return (
-    <Sidebar className="bg-(--blueLight)/5 ">
+    <Sidebar className="text-(--fontColor)">
       <SidebarContent>
         <SidebarHeader>
           <div className="flex border-b-2">
@@ -47,12 +49,16 @@ export function AppSidebar() {
               <p>inwestor</p>
             </div>
           </SidebarGroupContent>
-          <SidebarGroupLabel>Moja Aplikacja</SidebarGroupLabel>
-          <SidebarGroupContent>
+          {/* PAGE SWAP */}
+          <SidebarGroupContent className="pt-4 ">
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton
+                    asChild
+                    className="gap-4 text-[16px]
+                    hover:bg-(--acent) hover:text-(--fontColor) "
+                  >
                     <Link to={item.url}>
                       <item.icon />
                       <span>{item.title}</span>
@@ -62,12 +68,23 @@ export function AppSidebar() {
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
-          <SidebarGroupContent>
+          <SidebarGroupContent className="pt-4">
             <span>Projekty</span>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter></SidebarFooter>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem className="gap-4 text-[16px]">
+            <SidebarMenuButton className="">
+              <Settings /> Ustawienia
+            </SidebarMenuButton>
+            <SidebarMenuButton>
+              <LogOut size={24} /> Wyloguj się
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
