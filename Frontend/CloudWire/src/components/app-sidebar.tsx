@@ -20,35 +20,45 @@ const items = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Pomiary", url: "/measurement", icon: Inbox },
   { title: "Dokumentacja", url: "/documentation", icon: FileText },
+  { title: "Wykonwaca", url: "/contractors", icon: User },
 ];
 
 const projects = [];
 
 export function AppSidebar() {
   return (
-    <Sidebar className="text-(--fontColor)">
+    <Sidebar className="text-(--fontColor) shadow-[6px_0_20px_rgba(0,0,0,0.3)] border-r-0!">
       <SidebarContent>
-        <SidebarHeader>
-          <div className="flex border-b-2">
-            <img src={LogoImg} alt={LogoImg} className="h-12" />
-            <div className="flex flex-col ">
-              <span>CloudWire</span>
-              <span>System Dokumentacji</span>
+        <SidebarHeader className="flex flex-col p-0 ">
+          <div className="flex items-center border-b p-4 justify-center items-center">
+            <img src={LogoImg} alt="CloudWire Logo" className="h-12" />
+            <div className="flex flex-col pl-3">
+              <span className="font-semibold text-lg leading-tight">
+                CloudWire
+              </span>
+              <span className="text-sm text-[var(--blueLight)]">
+                System Dokumentacji
+              </span>
+            </div>
+          </div>
+
+          {/* AVATAR */}
+          <div className="flex items-center gap-3 border-b p-4 justify-center items-center">
+            <Avatar>
+              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarFallback className="bg-[var(--acent)] text-white">
+                CN
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="font-medium text-sm leading-tight">
+                Jan Kowalski
+              </span>
+              <span className="text-xs text-[var(--blueLight)]">inwestor</span>
             </div>
           </div>
         </SidebarHeader>
-        <SidebarGroup>
-          {/* AVATAR */}
-          <SidebarGroupContent className="flex justify-center items-center border-b-2">
-            <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col pl-4 pb-4">
-              <span>Jan Kowalski</span>
-              <p>inwestor</p>
-            </div>
-          </SidebarGroupContent>
+        <SidebarGroup className="pl-4">
           {/* PAGE SWAP */}
           <SidebarGroupContent className="pt-4 ">
             <SidebarMenu>
@@ -56,11 +66,11 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild
-                    className="gap-4 text-[16px]
+                    className="gap-4 text-[20px] my-2
                     hover:bg-(--acent) hover:text-(--fontColor) "
                   >
                     <Link to={item.url}>
-                      <item.icon />
+                      <item.icon className="w-6! h-6!" />
                       <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
@@ -73,14 +83,14 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="pl-4">
         <SidebarMenu>
-          <SidebarMenuItem className="gap-4 text-[16px]">
-            <SidebarMenuButton className="">
-              <Settings /> Ustawienia
+          <SidebarMenuItem className="gap-4">
+            <SidebarMenuButton className="text-[20px]">
+              <LogOut className="w-6! h-6!" /> Wyloguj się
             </SidebarMenuButton>
-            <SidebarMenuButton>
-              <LogOut size={24} /> Wyloguj się
+            <SidebarMenuButton className="text-[20px] mt-2">
+              <Settings className="w-6! h-6!" /> Ustawienia
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
