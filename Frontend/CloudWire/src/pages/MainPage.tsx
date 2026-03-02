@@ -1,4 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 import {
   InputGroup,
   InputGroupAddon,
@@ -15,6 +17,8 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+
+// TODO: dokończyć panel z projektami
 
 const infobox = [
   {
@@ -46,6 +50,33 @@ const infobox = [
     value: "1",
     icon: UserRoundCheck,
     bgColor: "bg-[#8800FFE6]",
+  },
+];
+
+const projectsData = [
+  {
+    id: 1,
+    title: "Punkt Przeładunkowy",
+    address: "TORUŃ, ul. Sikorskiego 3",
+    progress: 65,
+    status: "in_progress",
+    statusLabel: "W trakcie",
+  },
+  {
+    id: 2,
+    title: "Punkt Przeładunkowy",
+    address: "TORUŃ, ul. Sikorskiego 3",
+    progress: 100,
+    status: "completed",
+    statusLabel: "Zakończony",
+  },
+  {
+    id: 3,
+    title: "Węzeł Betoniarski",
+    address: "GDAŃSK, ul. Portowa 1",
+    progress: 0,
+    status: "in_progress",
+    statusLabel: "W trakcie",
   },
 ];
 
@@ -94,6 +125,52 @@ function HomePage() {
             <Button className="cursor-pointer h-[75] w-[258px] bg-(--acent)">
               DODAJ PROJEKT <Plus />{" "}
             </Button>
+          </div>
+        </div>
+        <div className="mt-10">
+          <h2 className="text-2xl font-bold mb-6">Przypisane projekty</h2>
+          <div className="">
+            {projectsData.map((project) => (
+              <Card
+                key={project.id}
+                className="bg-(--acent)/30 border-0 shadow-xl rounded-2xl flex flex-col gap-5 p-6 mt-4"
+              >
+                <CardContent className="p-0 flex flex-col gap-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-white font-bold text-xl">
+                      {project.title}
+                    </h3>
+                    <Badge
+                      className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${project.status === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
+                    >
+                      {project.statusLabel}
+                    </Badge>
+                  </div>
+
+                  {/* Adres */}
+                  <div className="flex items-center gap-2 text-(--blueLight)">
+                    <MapPin className="w-5 h-5 shrink-0" strokeWidth={1.5} />
+                    <span className="text-sm">{project.address}</span>
+                  </div>
+
+                  {/* Pasek postępu */}
+                  <div className="flex flex-col gap-2.5">
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-(--blueLight)">
+                        Postęp realizacji
+                      </span>
+                      <span className="font-semibold text-(--fontColor)">
+                        {project.progress}%
+                      </span>
+                    </div>
+                    <Progress
+                      value={project.progress}
+                      className="h-2.5 bg-[#051336] [&>div]:bg-[#0048FF]"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </div>

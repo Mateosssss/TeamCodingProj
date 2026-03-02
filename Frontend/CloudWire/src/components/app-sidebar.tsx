@@ -86,11 +86,20 @@ export function AppSidebar() {
       <SidebarFooter className="pl-4">
         <SidebarMenu>
           <SidebarMenuItem className="gap-4">
-            <SidebarMenuButton className="text-[20px]">
-              <LogOut className="w-6! h-6!" /> Wyloguj się
+            <SidebarMenuButton
+              className="gap-4 text-[20px] my-2
+              hover:bg-(--acent) hover:text-(--fontColor)"
+            >
+              <LogOut className="w-6! h-6!" /> <span>Wyloguj się</span>
             </SidebarMenuButton>
-            <SidebarMenuButton className="text-[20px] mt-2">
-              <Settings className="w-6! h-6!" /> Ustawienia
+            <SidebarMenuButton
+              asChild
+              className="gap-4 text-[20px] my-2
+                    hover:bg-(--acent) hover:text-(--fontColor)"
+            >
+              <Link to={"/settings"}>
+                <Settings className="w-6! h-6!" /> <span>Ustawienia</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
