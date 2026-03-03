@@ -1,11 +1,4 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import {
   MapPin,
   CheckCircle2,
@@ -13,10 +6,12 @@ import {
   UserRoundCheck,
   Hourglass,
   Plus,
-  Search,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { SearchBar } from "@/components/features/SearchBar";
+import { ProjectCard } from "@/components/features/ProjectCard";
+import { useProjects } from "@/hooks/useProjects";
 
 // TODO: dokończyć panel z projektami
 
@@ -53,37 +48,11 @@ const infobox = [
   },
 ];
 
-const projectsData = [
-  {
-    id: 1,
-    title: "Punkt Przeładunkowy",
-    address: "TORUŃ, ul. Sikorskiego 3",
-    progress: 65,
-    status: "in_progress",
-    statusLabel: "W trakcie",
-  },
-  {
-    id: 2,
-    title: "Punkt Przeładunkowy",
-    address: "TORUŃ, ul. Sikorskiego 3",
-    progress: 100,
-    status: "completed",
-    statusLabel: "Zakończony",
-  },
-  {
-    id: 3,
-    title: "Węzeł Betoniarski",
-    address: "GDAŃSK, ul. Portowa 1",
-    progress: 0,
-    status: "in_progress",
-    statusLabel: "W trakcie",
-  },
-];
-
 function HomePage() {
+  const { projects } = useProjects();
+
   return (
     <>
-      {/* TU JEST SZTYWNO BY WYGLĄDAŁO JAKO TAKO POTEM USUNAC I KOMENTARZ TEZ */}
       <div className="p-4 ml-12 ">
         <div className="flex flex-col">
           <span className="text-[40px]">Dashboard</span>
@@ -113,16 +82,11 @@ function HomePage() {
           ))}
         </div>
         <div className="flex justify-between mt-4 ">
-          <div className="w-[770px] h-18.75">
-            <InputGroup className="bg-(--acent)/30 border-0">
-              <InputGroupInput placeholder="Szukaj projektów" />
-              <InputGroupAddon>
-                <Search className="text-(--fontColor)" />
-              </InputGroupAddon>
-            </InputGroup>
+          <div className="w-[770px] h-14">
+            <SearchBar placeholder="Szukaj projektów" showFilters={false} />
           </div>
           <div className="">
-            <Button className="cursor-pointer h-[75] w-[258px] bg-(--acent)">
+            <Button className="cursor-pointer h-14 w-[258px] bg-(--acent)">
               DODAJ PROJEKT <Plus />{" "}
             </Button>
           </div>
@@ -130,46 +94,12 @@ function HomePage() {
         <div className="mt-10">
           <h2 className="text-2xl font-bold mb-6">Przypisane projekty</h2>
           <div className="">
-            {projectsData.map((project) => (
-              <Card
+            {projects.map((project) => (
+              <ProjectCard
                 key={project.id}
-                className="bg-(--acent)/30 border-0 shadow-xl rounded-2xl flex flex-col gap-5 p-6 mt-4"
-              >
-                <CardContent className="p-0 flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-white font-bold text-xl">
-                      {project.title}
-                    </h3>
-                    <Badge
-                      className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${project.status === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
-                    >
-                      {project.statusLabel}
-                    </Badge>
-                  </div>
-
-                  {/* Adres */}
-                  <div className="flex items-center gap-2 text-(--blueLight)">
-                    <MapPin className="w-5 h-5 shrink-0" strokeWidth={1.5} />
-                    <span className="text-sm">{project.address}</span>
-                  </div>
-
-                  {/* Pasek postępu */}
-                  <div className="flex flex-col gap-2.5">
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-(--blueLight)">
-                        Postęp realizacji
-                      </span>
-                      <span className="font-semibold text-(--fontColor)">
-                        {project.progress}%
-                      </span>
-                    </div>
-                    <Progress
-                      value={project.progress}
-                      className="h-2.5 bg-[#051336] [&>div]:bg-[#0048FF]"
-                    />
-                  </div>
-                </CardContent>
-              </Card>
+                project={project}
+                showActions={false}
+              />
             ))}
           </div>
         </div>

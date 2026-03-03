@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { File, MapPin } from "lucide-react";
+import { LocationCard } from "@/components/features/LocationCard";
+import { ReportTemplateCard } from "@/components/features/ReportTemplateCard";
 
 // TODO: Pobrać odebrane projekty z API, max 5?
 const items = [
@@ -25,7 +25,7 @@ const items = [
   },
   {
     title: "Magazyn",
-    location: "LUBLIN, ul. Miedzaiana 1",
+    location: "LUBLIN, ul. Miedziana 1",
     status: "Odebrane",
   },
 ];
@@ -43,20 +43,15 @@ function DocumentationPage() {
             <span className="flex justify-center items-center pt-4 text-[32px]">
               Zawartość dokumentacji
             </span>
-            {items.map((item) => (
-              <Card
-                key={item.title}
-                className="bg-(--acent)/30 border-0 text-(--fontColor) w-[260px] h-[118px] flex flex-col justify-center rounded-[24px]   m-2"
-              >
-                <CardHeader>
-                  <span className="">{item.title}</span>
-                </CardHeader>
-                <CardContent className="flex">
-                  <MapPin />
-                  {item.location}
-                </CardContent>
-              </Card>
-            ))}
+            <div className="flex flex-col justify-center mt-4 p-4">
+              {items.map((item) => (
+                <LocationCard
+                  key={item.location}
+                  title={item.title}
+                  location={item.location}
+                />
+              ))}
+            </div>
           </div>
           <div className="flex flex-col gap-12">
             {/* SZABLONY RAPORTÓW */}
@@ -64,46 +59,27 @@ function DocumentationPage() {
               <span className="text-[32px] flex justify-center items-center pt-4">
                 Szablony raportów
               </span>
-              <div className="flex flex-col gap-4 justify-center items-center mt-4">
+              <div className="flex flex-col gap-4 justify-center items-center mt-4 ">
                 {/* PDF */}
-                <Card className="bg-(--acent)/30 border-0 text-(--fontColor) w-[260px] h-[118px] flex flex-col justify-center rounded-[24px]   m-2">
-                  <CardContent className="flex gap-2 justify-center items-center">
-                    <div className="relative flex items-center justify-center w-12 h-12 shrink-0">
-                      <File className="w-full h-full" strokeWidth={1.5} />
-                      <span className="absolute mt-2 bg-red-600 text-[12px] font-extrabold px-1.5 ">
-                        PDF
-                      </span>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[16px]">Raport dla inwestora</span>
-                      <span className="text-[12px]">
-                        Pełna dokumentacja powykonawcza (PDF)
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
+                <ReportTemplateCard
+                  type="PDF"
+                  title="Raport dla inwestora"
+                  description="Pełna dokumentacja powykonawcza (PDF)"
+                  className="px-2"
+                />
                 {/* DOCX */}
-                <Card className="bg-(--acent)/30 border-0 text-(--fontColor) w-[260px] h-[118px] flex flex-col justify-center rounded-[24px]   m-2">
-                  <CardContent className="flex gap-2 justify-center items-center">
-                    <div className="relative flex items-center justify-center w-12 h-12 shrink-0">
-                      <File className="w-full h-full" strokeWidth={1.5} />
-                      <span className="absolute mt-2 bg-(--acent) text-[12px] font-extrabold px-0.5 ">
-                        DOCS
-                      </span>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[16px]">Raport dla inwestora</span>
-                      <span className="text-[12px]">
-                        Pełna dokumentacja powykonawcza (DOCX)
-                      </span>
-                    </div>
-                  </CardContent>
-                </Card>
+                <ReportTemplateCard
+                  type="DOCS"
+                  title="Raport dla inwestora"
+                  description="Pełna dokumentacja powykonawcza (DOCX)"
+                />
               </div>
             </div>
             {/* AKCJE */}
             <div className="flex flex-col rounded-[24px] bg-(--acent)/30 h-[400px] w-[434px]">
-              <span>Akcje</span>
+              <span className="text-[32px] flex justify-center items-center pt-4">
+                Akcje
+              </span>
             </div>
           </div>
         </div>
