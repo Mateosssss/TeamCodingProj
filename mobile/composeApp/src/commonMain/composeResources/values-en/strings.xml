@@ -18,4 +18,12 @@
     <string name="about">About</string>
     <string name="help">Help</string>
     <string name="log_out">Log Out</string>
+
+    <string name="locations">Locations</string>
+    <string name="planned">Planned</string>
+    <string name="completed">Completed</string>
+    <string name="in_progress">In Progress</string>
+    <string name="on_hold">On Hold</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="generate_documentation">Generate Documentation</string>
 </resources>
