@@ -36,6 +36,7 @@ object HttpClientFactory {
                 level = LogLevel.ALL
             }
             defaultRequest {
+                url("https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/api/")
                 contentType(ContentType.Application.Json)
             }
         }

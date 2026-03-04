@@ -11,15 +11,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,6 +48,7 @@ import cloudwire.composeapp.generated.resources.login_welcome
 import cloudwire.composeapp.generated.resources.logo_description
 import cloudwire.composeapp.generated.resources.password
 import cloudwire.composeapp.generated.resources.password_placeholder
+import com.rackncode.cloudwire.presentation.core.accent
 import com.rackncode.cloudwire.presentation.core.darkBackground
 import com.rackncode.cloudwire.presentation.core.inputBackground
 import com.rackncode.cloudwire.presentation.core.lightBackground
@@ -52,14 +57,25 @@ import com.rackncode.cloudwire.presentation.login.components.LoginTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LoginScreen(
-    onLoginClick: (String, String) -> Unit,
-    onForgotPasswordClick: () -> Unit
+    onSuccessfulLogin: () -> Unit,
+    onForgotPasswordClick: () -> Unit,
+    viewModel: LoginViewModel = koinViewModel()
 ){
+    val state by viewModel.state.collectAsState()
+
     var emailText by remember { mutableStateOf("") }
     var passwordText by remember { mutableStateOf("") }
+    var isPasswordVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(state.isLoginSuccessful) {
+        if (state.isLoginSuccessful) {
+            onSuccessfulLogin()
+        }
+    }
 
     Scaffold(
         containerColor = darkBackground,
@@ -141,23 +157,26 @@ fun LoginScreen(
                     },
                     trailingIcon = {
                         IconButton(
-                            onClick = {}
+                            onClick = {
+                                isPasswordVisible = !isPasswordVisible
+                            }
                         ){
                             Icon(
-                                imageVector = Icons.Default.Visibility,
+                                imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                                 contentDescription = stringResource(Res.string.password_placeholder),
                                 tint = lightBackground
                             )
                         }
                     },
-                    visualTransformation = PasswordVisualTransformation()
+                    visualTransformation = if (isPasswordVisible) null else PasswordVisualTransformation()
                 )
             }
             Spacer(Modifier.size(16.dp))
             Button(
                 onClick = {
-                    onLoginClick("", "")
+                    viewModel.login(emailText, passwordText)
                 },
+                enabled = !state.isLoading,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = inputBackground
                 ),
@@ -165,11 +184,24 @@ fun LoginScreen(
                 modifier = Modifier
                     .size(width = 192.dp, height = 48.dp)
             ){
-                Text(
-                    text = stringResource(Res.string.log_in).uppercase(),
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.bodyLarge
-                )
+                if(state.isLoading){
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = accent
+                    )
+                }else{
+                    Text(
+                        text = stringResource(Res.string.log_in).uppercase(),
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+            }
+            if(state.isLoginSuccessful){
+                Text("Login success!")
+            }
+            if (state.error != null) {
+                Text(text = state.error!!, color = MaterialTheme.colorScheme.error)
             }
             Text(
                 text = stringResource(Res.string.forgot_password),
@@ -188,9 +220,7 @@ fun LoginScreen(
 fun LoginPreview(){
     MaterialTheme {
         LoginScreen(
-            onLoginClick = {email, password ->
-
-            },
+            onSuccessfulLogin = {},
             onForgotPasswordClick = {}
         )
     }
