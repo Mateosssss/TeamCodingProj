@@ -11,7 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cloudwire.composeapp.generated.resources.Res
@@ -30,9 +29,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun LocationItem(
+fun ProjectItem(
     title: String,
-    status: ProjectStatus,
+    status: ProjectStatus = ProjectStatus.IN_PROGRESS,
     progress: Int,
     information: String,
     onItemClick: () -> Unit,
@@ -92,7 +91,7 @@ fun LocationItem(
 @Composable
 fun LocationItemPreview(){
     MaterialTheme {
-        LocationItem(
+        ProjectItem(
             title = "Gdansk, ul. kwiatowa 1",
             status = ProjectStatus.IN_PROGRESS,
             progress = 30,

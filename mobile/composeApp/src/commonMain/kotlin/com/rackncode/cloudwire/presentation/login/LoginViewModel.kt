@@ -2,6 +2,7 @@ package com.rackncode.cloudwire.presentation.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rackncode.cloudwire.data.core.SettingsTokenProvider
 import com.rackncode.cloudwire.domain.usecase.LoginUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +16,8 @@ data class AuthState(
 )
 
 class LoginViewModel(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val tokenProvider: SettingsTokenProvider
 ) : ViewModel() {
     private val _state = MutableStateFlow(AuthState())
     val state: StateFlow<AuthState> = _state.asStateFlow()
@@ -27,7 +29,8 @@ class LoginViewModel(
             val result = loginUseCase(email, password)
 
             result.fold(
-                onSuccess = { user ->
+                onSuccess = { response ->
+                    tokenProvider.saveTokens(response.accessToken, response.refreshToken)
                     _state.value = _state.value.copy(isLoading = false, isLoginSuccessful = true)
                 },
                 onFailure = { exception ->

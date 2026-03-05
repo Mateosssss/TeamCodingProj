@@ -56,6 +56,7 @@ kotlin {
             api(libs.koin.core)
 
             implementation(libs.bundles.ktor)
+            implementation(libs.bundles.multiplatformSettings)
         }
         nativeMain.dependencies {
             implementation(libs.ktor.client.darwin)

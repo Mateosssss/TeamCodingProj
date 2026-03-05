@@ -1,20 +1,41 @@
 package com.rackncode.cloudwire.di
 
-import com.rackncode.cloudwire.data.core.HttpClientFactory
+import com.rackncode.cloudwire.data.auth.SessionManager
+import com.rackncode.cloudwire.data.core.SettingsTokenProvider
+import com.rackncode.cloudwire.data.core.TokenProvider
+import com.rackncode.cloudwire.data.core.createHttpClient
 import com.rackncode.cloudwire.data.remote.AuthApiService
+import com.rackncode.cloudwire.data.remote.ProjectsApiService
 import com.rackncode.cloudwire.data.repository.AuthRepositoryImpl
+import com.rackncode.cloudwire.data.repository.ProjectRepositoryImpl
 import com.rackncode.cloudwire.domain.AuthRepository
+import com.rackncode.cloudwire.domain.ProjectRepository
+import com.rackncode.cloudwire.domain.usecase.GetProjectsUseCase
 import com.rackncode.cloudwire.domain.usecase.LoginUseCase
+import com.rackncode.cloudwire.presentation.core.MainViewModel
+import com.rackncode.cloudwire.presentation.locations.ProjectListViewModel
 import com.rackncode.cloudwire.presentation.login.LoginViewModel
+import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
+import kotlin.math.sin
 
 expect val platformModule: Module
 
 
 val coreModule = module {
-    single { HttpClientFactory.create(get()) }
+    single { createHttpClient(get(), get(), get()) }
+
+    single<Settings> { Settings() }
+
+    single { SettingsTokenProvider(settings = get()) }
+
+    single { SessionManager(tokenProvider = get()) }
+
+    single<TokenProvider> { get<SettingsTokenProvider>() }
+
+    viewModel { MainViewModel(tokenProvider = get()) }
 
 }
 
@@ -25,10 +46,20 @@ val authModule = module {
 
     factory { LoginUseCase(repository = get()) }
 
-    viewModel { LoginViewModel(loginUseCase = get()) }
+    viewModel { LoginViewModel(loginUseCase = get(), tokenProvider = get()) }
 }
 
-val appModule = listOf(coreModule, authModule, platformModule)
+val projectsModule = module {
+    single { ProjectsApiService(client = get()) }
+
+    single<ProjectRepository> { ProjectRepositoryImpl(apiService = get()) }
+
+    factory { GetProjectsUseCase(repository = get()) }
+
+    viewModel { ProjectListViewModel(getProjectsUseCase = get()) }
+}
+
+val appModule = listOf(coreModule, authModule, projectsModule, platformModule)
 
 
 

@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 
 interface Route {
     @Serializable
-    data object LoginRoute
+    data object LoginRoute: Route
 
     @Serializable
-    data object LocationsRoute
+    data object LocationsRoute: Route
 }

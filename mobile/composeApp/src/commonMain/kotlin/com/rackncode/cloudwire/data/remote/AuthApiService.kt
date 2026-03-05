@@ -26,7 +26,7 @@ class AuthApiService(
         }else{
             val errorMessage = response.bodyAsText().replace("\"", "")
 
-            throw Exception(errorMessage.ifBlank { "Unknown error occured" })
+            throw Exception(errorMessage.ifBlank { "Unknown error occurred" })
         }
     }
 }
