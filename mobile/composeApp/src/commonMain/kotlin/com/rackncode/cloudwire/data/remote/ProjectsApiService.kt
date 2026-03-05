@@ -15,7 +15,7 @@ data class ProjectDto(
     val description: String,
     val contactPhone: String,
     val contactEmail: String,
-    //val status: ProjectStatus = ProjectStatus.PLANNED,
+    val status: Int,
     val managerId: String,
     val investorId: String,
     val createdAt: String,
@@ -29,7 +29,7 @@ class ProjectsApiService(
         val response = client.get("projects")
 
         if (response.status.isSuccess()){
-            return response.body<List<ProjectDto>>()
+            return response.body()
         }else{
             throw Exception("Failed to get projects")
         }

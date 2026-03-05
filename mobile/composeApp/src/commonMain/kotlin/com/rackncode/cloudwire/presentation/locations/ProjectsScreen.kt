@@ -6,10 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -36,41 +36,27 @@ import cloudwire.composeapp.generated.resources.Res
 import cloudwire.composeapp.generated.resources.generate_documentation
 import cloudwire.composeapp.generated.resources.locations
 import com.rackncode.cloudwire.presentation.components.DefaultTopBar
-import com.rackncode.cloudwire.presentation.core.darkBackground
-import com.rackncode.cloudwire.presentation.core.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.darkBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
 import com.rackncode.cloudwire.presentation.locations.components.ProjectItem
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun LocationsScreen(
+fun ProjectsScreen(
     onGenerateDocumentationClick: () -> Unit,
-    onLocationItemClick: () -> Unit,
+    onProjectItemClick: (String) -> Unit,
     viewModel: ProjectListViewModel = koinViewModel()
 ){
     var isDropdownNavVisible by remember { mutableStateOf(false) }
 
     val state by viewModel.state.collectAsState()
 
-//    val locationsList: List<ProjectUiItem> = listOf(
-//        ProjectUiItem(
-//            location = "Gdańsk, ul. Kwiatowa 1",
-//            status = ProjectStatus.IN_PROGRESS,
-//            progress = 30,
-//            information = "1 floor, 20 rooms: 2 days ago"
-//        ),
-//        ProjectUiItem(
-//            location = "Wrocław, ul. Magazynowa 66",
-//            status = ProjectStatus.PLANNED,
-//            progress = 0,
-//            information = "3 floors, 120 rooms: 1 month ago"
-//        ),
-//    )
-
     Scaffold(
         containerColor = darkBackground,
         contentColor = lightBackground,
+        modifier = Modifier.fillMaxSize(),
         topBar = {
             DefaultTopBar(
                 navigationButton = {
@@ -133,11 +119,6 @@ fun LocationsScreen(
                 },
                 isDropdownVisible = isDropdownNavVisible
             )
-            AnimatedVisibility(
-                visible = isDropdownNavVisible
-            ){
-
-            }
         }
     ) { paddingValues ->
         when {
@@ -174,7 +155,9 @@ fun LocationsScreen(
                             title = item.title,
                             progress = 0,
                             information = item.description,
-                            onItemClick = onLocationItemClick,
+                            onItemClick = {
+                                onProjectItemClick(item.id)
+                            },
                             modifier = Modifier
                                 .fillMaxWidth()
                         )
@@ -189,8 +172,8 @@ fun LocationsScreen(
 @Composable
 fun LocationsScreenPreview(){
     MaterialTheme {
-        LocationsScreen(
-            onLocationItemClick = {},
+        ProjectsScreen(
+            onProjectItemClick = {},
             onGenerateDocumentationClick = {}
         )
     }

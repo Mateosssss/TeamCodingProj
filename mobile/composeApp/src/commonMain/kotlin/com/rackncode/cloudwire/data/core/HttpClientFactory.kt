@@ -3,6 +3,7 @@ package com.rackncode.cloudwire.data.core
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.domain.model.TokenResponse
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
@@ -13,11 +14,17 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.encodedPath
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+
+@Serializable
+data class RefreshRequestDto(val refreshToken: String)
 
 fun createHttpClient(engine: HttpClientEngine, tokenProvider: TokenProvider, sessionManager: SessionManager): HttpClient {
     return HttpClient(engine){
@@ -44,9 +51,9 @@ fun createHttpClient(engine: HttpClientEngine, tokenProvider: TokenProvider, ses
             bearer {
                 loadTokens {
                     val accessToken = tokenProvider.getAccessToken()
-                    val refreshToken = tokenProvider.getRefreshToken() ?: ""
+                    val refreshToken = tokenProvider.getRefreshToken()
 
-                    if (accessToken != null){
+                    if (accessToken != null && refreshToken != null){
                         BearerTokens(accessToken, refreshToken)
                     }else{
                         null
@@ -54,9 +61,21 @@ fun createHttpClient(engine: HttpClientEngine, tokenProvider: TokenProvider, ses
                 }
 
                 refreshTokens {
+                    val oldRefreshToken = tokenProvider.getRefreshToken()
+
+                    if (oldRefreshToken == null) {
+                        sessionManager.logout()
+                        return@refreshTokens null
+                    }
+
+                    println("REFEFERERERERERE")
+
                     val newTokens: TokenResponse? = try{
-                        //client.post("auth/refresh").body<TokenResponse>()
-                        null
+                        client.post("auth/refresh"){
+                            markAsRefreshTokenRequest()
+                            contentType(ContentType.Application.Json)
+                            setBody(RefreshRequestDto(oldRefreshToken))
+                        }.body()
                     }catch (_: Exception){
                         null
                     }

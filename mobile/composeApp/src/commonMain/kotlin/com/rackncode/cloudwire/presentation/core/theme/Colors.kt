@@ -1,4 +1,4 @@
-package com.rackncode.cloudwire.presentation.core
+package com.rackncode.cloudwire.presentation.core.theme
 
 import androidx.compose.ui.graphics.Color
 

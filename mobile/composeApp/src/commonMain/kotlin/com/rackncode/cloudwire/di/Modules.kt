@@ -15,6 +15,7 @@ import com.rackncode.cloudwire.domain.usecase.LoginUseCase
 import com.rackncode.cloudwire.presentation.core.MainViewModel
 import com.rackncode.cloudwire.presentation.locations.ProjectListViewModel
 import com.rackncode.cloudwire.presentation.login.LoginViewModel
+import com.rackncode.cloudwire.presentation.settings.SettingsViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -59,7 +60,11 @@ val projectsModule = module {
     viewModel { ProjectListViewModel(getProjectsUseCase = get()) }
 }
 
-val appModule = listOf(coreModule, authModule, projectsModule, platformModule)
+val settingsModule = module {
+    viewModel { SettingsViewModel(get()) }
+}
+
+val appModule = listOf(coreModule, authModule, projectsModule, settingsModule, platformModule)
 
 
 

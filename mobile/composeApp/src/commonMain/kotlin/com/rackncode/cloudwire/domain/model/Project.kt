@@ -9,7 +9,7 @@ data class Project(
     val description: String,
     val contactPhone: String,
     val contactEmail: String,
-    //val status: ProjectStatus = ProjectStatus.PLANNED,
+    val status: ProjectStatus = ProjectStatus.PLANNED,
     val managerId: String,
     val investorId: String,
     val createdAt: String,

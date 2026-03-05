@@ -28,8 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import cloudwire.composeapp.generated.resources.Res
 import cloudwire.composeapp.generated.resources.locations
-import com.rackncode.cloudwire.presentation.core.darkBackground
-import com.rackncode.cloudwire.presentation.core.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.darkBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 

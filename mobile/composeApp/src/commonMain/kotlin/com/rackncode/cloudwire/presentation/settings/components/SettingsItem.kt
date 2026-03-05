@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cloudwire.composeapp.generated.resources.Res
 import cloudwire.composeapp.generated.resources.settings
-import com.rackncode.cloudwire.presentation.core.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 

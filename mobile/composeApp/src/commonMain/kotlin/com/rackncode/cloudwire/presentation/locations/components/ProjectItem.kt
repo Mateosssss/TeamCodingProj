@@ -20,11 +20,11 @@ import cloudwire.composeapp.generated.resources.in_progress
 import cloudwire.composeapp.generated.resources.on_hold
 import cloudwire.composeapp.generated.resources.planned
 import com.rackncode.cloudwire.domain.helpers.ProjectStatus
-import com.rackncode.cloudwire.presentation.core.lightBackground
-import com.rackncode.cloudwire.presentation.core.panels
-import com.rackncode.cloudwire.presentation.core.projectStatusGreen
-import com.rackncode.cloudwire.presentation.core.projectStatusRed
-import com.rackncode.cloudwire.presentation.core.projectStatusYellow
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.panels
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusGreen
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusRed
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusYellow
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -44,6 +44,7 @@ fun ProjectItem(
             ProjectStatus.COMPLETED -> Res.string.completed
             ProjectStatus.ON_HOLD -> Res.string.on_hold
             ProjectStatus.CANCELLED -> Res.string.cancelled
+            else -> Res.string.planned
         }
     ) + " " + progress + "%"
 
@@ -53,6 +54,7 @@ fun ProjectItem(
         ProjectStatus.COMPLETED -> projectStatusGreen
         ProjectStatus.ON_HOLD -> projectStatusRed
         ProjectStatus.CANCELLED -> projectStatusRed
+        else -> projectStatusRed
     }
 
     Column(

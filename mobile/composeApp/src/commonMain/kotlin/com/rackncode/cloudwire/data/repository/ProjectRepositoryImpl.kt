@@ -2,6 +2,7 @@ package com.rackncode.cloudwire.data.repository
 
 import com.rackncode.cloudwire.data.remote.ProjectsApiService
 import com.rackncode.cloudwire.domain.ProjectRepository
+import com.rackncode.cloudwire.domain.helpers.ProjectStatus
 import com.rackncode.cloudwire.domain.model.Project
 
 class ProjectRepositoryImpl(
@@ -18,6 +19,7 @@ class ProjectRepositoryImpl(
                     description = dto.description,
                     contactPhone = dto.contactPhone,
                     contactEmail = dto.contactEmail,
+                    status = ProjectStatus.fromCode(dto.status),
                     managerId = dto.managerId,
                     investorId = dto.investorId,
                     createdAt = dto.createdAt,

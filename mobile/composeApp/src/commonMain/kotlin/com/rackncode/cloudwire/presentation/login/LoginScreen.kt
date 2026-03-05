@@ -48,11 +48,11 @@ import cloudwire.composeapp.generated.resources.login_welcome
 import cloudwire.composeapp.generated.resources.logo_description
 import cloudwire.composeapp.generated.resources.password
 import cloudwire.composeapp.generated.resources.password_placeholder
-import com.rackncode.cloudwire.presentation.core.accent
-import com.rackncode.cloudwire.presentation.core.darkBackground
-import com.rackncode.cloudwire.presentation.core.inputBackground
-import com.rackncode.cloudwire.presentation.core.lightBackground
-import com.rackncode.cloudwire.presentation.core.panels
+import com.rackncode.cloudwire.presentation.core.theme.accent
+import com.rackncode.cloudwire.presentation.core.theme.darkBackground
+import com.rackncode.cloudwire.presentation.core.theme.inputBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.panels
 import com.rackncode.cloudwire.presentation.login.components.LoginTextField
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
