@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.presentation.core.navigation.Route
 import com.rackncode.cloudwire.presentation.core.theme.accent
@@ -53,9 +54,10 @@ fun AppNavHost(
                     }
                 )
             }
-            composable<Route.ProjectRoute> {
+            composable<Route.ProjectRoute> { backStackEntry ->
+                val args = backStackEntry.toRoute<Route.ProjectRoute>()
                 ProjectScreen(
-                    ""
+                    args.projectId
                 )
             }
         }

@@ -16,6 +16,7 @@ import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import io.ktor.client.statement.request
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.encodedPath
@@ -61,14 +62,18 @@ fun createHttpClient(engine: HttpClientEngine, tokenProvider: TokenProvider, ses
                 }
 
                 refreshTokens {
+                    val failedUrl = response.request.url.encodedPath
+
+                    if (failedUrl.contains("login") || failedUrl.contains("register")) {
+                        return@refreshTokens null
+                    }
+
                     val oldRefreshToken = tokenProvider.getRefreshToken()
 
                     if (oldRefreshToken == null) {
                         sessionManager.logout()
                         return@refreshTokens null
                     }
-
-                    println("REFEFERERERERERE")
 
                     val newTokens: TokenResponse? = try{
                         client.post("auth/refresh"){

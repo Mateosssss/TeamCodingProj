@@ -36,7 +36,7 @@ class LoginViewModel(
                 onFailure = { exception ->
                     _state.value = _state.value.copy(
                         isLoading = false,
-                        error = exception.message ?: "An unknown error occurred"
+                        error = "Error"
                     )
                 }
             )

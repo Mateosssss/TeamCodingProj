@@ -2,6 +2,7 @@ package com.rackncode.cloudwire.presentation.core
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -12,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -38,7 +40,9 @@ fun MainScreen(
         containerColor = darkBackground,
         bottomBar = {
             NavigationBar(
-                containerColor = darkBackground,
+                containerColor = accent.copy(
+                    alpha = 0.3F
+                ),
                 contentColor = lightBackground
             ) {
                 val navBackStackEntry by tabNavController.currentBackStackEntryAsState()
@@ -60,10 +64,16 @@ fun MainScreen(
                                 restoreState = true
                             }
                         },
-                        icon = { Icon(item.icon, contentDescription = item.title) },
+                        icon = {
+                            Icon(
+                                imageVector = item.icon,
+                                contentDescription = item.title,
+                                Modifier.size(28.dp)
+                            )
+                        },
                         alwaysShowLabel = false,
                         colors = NavigationBarItemColors(
-                            selectedIconColor = darkBackground,
+                            selectedIconColor = lightBackground,
                             selectedTextColor = accent,
                             selectedIndicatorColor = accent,
                             unselectedIconColor = lightBackground,
