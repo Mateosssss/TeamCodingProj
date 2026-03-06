@@ -55,7 +55,7 @@ function HomePage() {
     <>
       <div className="p-4 ml-12 ">
         <div className="flex flex-col">
-          <span className="text-[40px]">Dashboard</span>
+          <span className="text-3xl lg:text-[40px] font-bold">Dashboard</span>
           <span className="text-[16px] text-(--blueLight)">
             Podgląd wszystkich lokalizacji i projektów
           </span>

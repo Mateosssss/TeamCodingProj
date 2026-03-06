@@ -35,9 +35,11 @@ function DocumentationPage() {
     <>
       <div className="p-4 ml-12 ">
         <div className="flex flex-col">
-          <span className="text-[40px]">Generowanie dokumentacji</span>
+          <span className="text-3xl lg:text-[40px] font-bold ">
+            Generowanie dokumentacji
+          </span>
         </div>
-        <div className="flex gap-8">
+        <div className="flex gap-8 mt-16">
           {/* ZAWARTOŚĆ DOKUMENTACJI */}
           <div className="flex flex-col w-[902px] h-[848px] rounded-[24px] bg-(--acent)/30">
             <span className="flex justify-center items-center pt-4 text-[32px]">

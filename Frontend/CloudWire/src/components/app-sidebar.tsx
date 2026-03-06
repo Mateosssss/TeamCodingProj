@@ -9,13 +9,13 @@ import {
   SidebarGroup,
   SidebarFooter,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useProjects } from "@/hooks/useProjects";
+import useAuthStore from "@/store/useAuthStore";
 
 const items = [
   { title: "Dashboard", url: "/", icon: Home },
@@ -26,6 +26,7 @@ const items = [
 
 export function AppSidebar() {
   const { projects } = useProjects();
+  const logout = useAuthStore((state) => state.clearAuth);
 
   return (
     <Sidebar className="text-(--fontColor) shadow-[6px_0_20px_rgba(0,0,0,0.3)] border-r-0!">
@@ -103,6 +104,7 @@ export function AppSidebar() {
             <SidebarMenuButton
               className="gap-4 text-[20px] my-2
               hover:bg-(--acent) hover:text-(--fontColor) active:bg-(--acent) active:text-(--fontColor)"
+              onClick={logout}
             >
               <LogOut className="w-6! h-6!" /> <span>Wyloguj się</span>
             </SidebarMenuButton>

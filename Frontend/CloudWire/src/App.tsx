@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router";
+import { Route, Routes, Navigate } from "react-router";
 import LoginPage from "@/pages/LoginPage";
 import MainPage from "@/pages/MainPage";
 import DocumentationPage from "@/pages/DocumentationPage";
@@ -6,12 +6,20 @@ import MeasurementPage from "@/pages/MeasurementPage";
 import ContractorsPage from "@/pages/ContractorsPage";
 import Layout from "./components/layout/layout";
 import SettingsPage from "./pages/SettingsPage";
+import useAuthStore from "@/store/useAuthStore";
 
 function App() {
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route element={<Layout />}>
+      <Route
+        path="/login"
+        element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />}
+      />
+      <Route
+        element={isAuthenticated ? <Layout /> : <Navigate to="/login" replace />}
+      >
         <Route path="/" element={<MainPage />} />
         <Route path="/measurement" element={<MeasurementPage />} />
         <Route path="/documentation" element={<DocumentationPage />} />
