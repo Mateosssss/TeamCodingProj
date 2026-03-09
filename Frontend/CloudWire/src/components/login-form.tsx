@@ -8,9 +8,15 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import useAuth from "@/hooks/useAuth";
+import { Eye } from "lucide-react";
 
 export function LoginForm({
   className,
@@ -29,7 +35,11 @@ export function LoginForm({
     <div className={cn("flex flex-col", className)} {...props}>
       <Card className="bg-transparent border-none shadow-none px-4 text-(--fontcolor)">
         <CardContent>
-          {error && <div className="text-red-500 text-sm mb-4 font-medium text-center">{error}</div>}
+          {error && (
+            <div className="text-red-500 text-sm mb-4 font-medium text-center">
+              {error}
+            </div>
+          )}
           <form onSubmit={handleSubmit}>
             <FieldGroup>
               <Field>
@@ -47,14 +57,19 @@ export function LoginForm({
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Hasło</FieldLabel>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  required
-                  placeholder="•••••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    type="password"
+                    required
+                    placeholder="•••••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  ></InputGroupInput>
+                  <InputGroupAddon align="inline-end">
+                    <Eye />
+                  </InputGroupAddon>
+                </InputGroup>
               </Field>
               <div className="flex gap-2 ">
                 <Checkbox className="mt-1" /> <p> Zapamiętaj mnie </p>
