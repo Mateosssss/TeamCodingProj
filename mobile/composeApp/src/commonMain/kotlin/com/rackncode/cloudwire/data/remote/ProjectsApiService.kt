@@ -12,9 +12,9 @@ import kotlinx.serialization.Serializable
 data class ProjectDto(
     val id: String,
     val title: String,
-    val description: String,
-    val contactPhone: String,
-    val contactEmail: String,
+    val description: String? = null,
+    val contactPhone: String? = null,
+    val contactEmail: String? = null,
     val status: Int,
     val managerId: String,
     val investorId: String,

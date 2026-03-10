@@ -13,6 +13,6 @@ class SessionManager(
     suspend fun logout(){
         tokenProvider.clearTokens()
 
-        _logoutEvent.tryEmit(Unit)
+        _logoutEvent.emit(Unit)
     }
 }

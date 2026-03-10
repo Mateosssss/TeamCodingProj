@@ -1,6 +1,6 @@
 package com.rackncode.cloudwire.domain.usecase
 
-import com.rackncode.cloudwire.domain.ProjectRepository
+import com.rackncode.cloudwire.domain.repository.ProjectRepository
 import com.rackncode.cloudwire.domain.model.Project
 
 class GetProjectsUseCase(private val repository: ProjectRepository) {

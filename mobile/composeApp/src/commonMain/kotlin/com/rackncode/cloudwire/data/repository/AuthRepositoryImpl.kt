@@ -2,7 +2,7 @@ package com.rackncode.cloudwire.data.repository
 
 import com.rackncode.cloudwire.data.remote.AuthApiService
 import com.rackncode.cloudwire.data.remote.LoginRequestDto
-import com.rackncode.cloudwire.domain.AuthRepository
+import com.rackncode.cloudwire.domain.repository.AuthRepository
 import com.rackncode.cloudwire.domain.model.TokenResponse
 
 class AuthRepositoryImpl(

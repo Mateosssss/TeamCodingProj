@@ -1,4 +1,4 @@
-package com.rackncode.cloudwire.domain
+package com.rackncode.cloudwire.domain.repository
 
 import com.rackncode.cloudwire.domain.model.TokenResponse
 

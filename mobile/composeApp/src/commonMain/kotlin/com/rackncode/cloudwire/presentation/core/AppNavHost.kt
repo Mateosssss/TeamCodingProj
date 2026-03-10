@@ -57,7 +57,10 @@ fun AppNavHost(
             composable<Route.ProjectRoute> { backStackEntry ->
                 val args = backStackEntry.toRoute<Route.ProjectRoute>()
                 ProjectScreen(
-                    args.projectId
+                    args.projectId,
+                    onLocationDetailsClick = {},
+                    onGenerateDocumentationClick = {},
+                    onFloorItemClick = {}
                 )
             }
         }

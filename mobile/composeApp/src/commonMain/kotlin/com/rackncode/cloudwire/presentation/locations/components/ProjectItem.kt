@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
@@ -75,16 +76,17 @@ fun ProjectItem(
             color = lightBackground
         )
         Text(
+            text = information,
+            color = lightBackground
+        )
+        Text(
             text = projectStatusText,
             color = lightBackground,
             modifier = Modifier
                 .clip(RoundedCornerShape(24.dp))
                 .background(color = projectStatusYellow)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
-        )
-        Text(
-            text = information,
-            color = lightBackground
+                .align(Alignment.End)
         )
     }
 }

@@ -5,16 +5,21 @@ import com.rackncode.cloudwire.data.core.SettingsTokenProvider
 import com.rackncode.cloudwire.data.core.TokenProvider
 import com.rackncode.cloudwire.data.core.createHttpClient
 import com.rackncode.cloudwire.data.remote.AuthApiService
+import com.rackncode.cloudwire.data.remote.FloorsApiService
 import com.rackncode.cloudwire.data.remote.ProjectsApiService
 import com.rackncode.cloudwire.data.repository.AuthRepositoryImpl
+import com.rackncode.cloudwire.data.repository.FloorsRepositoryImpl
 import com.rackncode.cloudwire.data.repository.ProjectRepositoryImpl
-import com.rackncode.cloudwire.domain.AuthRepository
-import com.rackncode.cloudwire.domain.ProjectRepository
+import com.rackncode.cloudwire.domain.repository.AuthRepository
+import com.rackncode.cloudwire.domain.repository.FloorRepository
+import com.rackncode.cloudwire.domain.repository.ProjectRepository
+import com.rackncode.cloudwire.domain.usecase.GetFloorsByProjectIdUseCase
 import com.rackncode.cloudwire.domain.usecase.GetProjectsUseCase
 import com.rackncode.cloudwire.domain.usecase.LoginUseCase
 import com.rackncode.cloudwire.presentation.core.MainViewModel
 import com.rackncode.cloudwire.presentation.locations.ProjectListViewModel
 import com.rackncode.cloudwire.presentation.login.LoginViewModel
+import com.rackncode.cloudwire.presentation.project.ProjectDetailsViewModel
 import com.rackncode.cloudwire.presentation.settings.SettingsViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
@@ -36,7 +41,7 @@ val coreModule = module {
 
     single<TokenProvider> { get<SettingsTokenProvider>() }
 
-    viewModel { MainViewModel(tokenProvider = get()) }
+    viewModel { MainViewModel(tokenProvider = get(), sessionManager = get()) }
 
 }
 
@@ -60,12 +65,18 @@ val projectsModule = module {
     viewModel { ProjectListViewModel(getProjectsUseCase = get()) }
 }
 
+val floorsModule = module {
+    single { FloorsApiService(client = get()) }
+
+    single<FloorRepository> { FloorsRepositoryImpl(service = get()) }
+
+    factory { GetFloorsByProjectIdUseCase(repository = get()) }
+
+    viewModel { ProjectDetailsViewModel(getFloorsByProjectId = get()) }
+}
+
 val settingsModule = module {
     viewModel { SettingsViewModel(get()) }
 }
 
-val appModule = listOf(coreModule, authModule, projectsModule, settingsModule, platformModule)
-
-
-
-
+val appModule = listOf(coreModule, authModule, projectsModule, floorsModule, settingsModule, platformModule)

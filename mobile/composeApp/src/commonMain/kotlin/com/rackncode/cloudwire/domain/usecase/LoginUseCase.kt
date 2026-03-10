@@ -1,6 +1,6 @@
 package com.rackncode.cloudwire.domain.usecase
 
-import com.rackncode.cloudwire.domain.AuthRepository
+import com.rackncode.cloudwire.domain.repository.AuthRepository
 import com.rackncode.cloudwire.domain.model.TokenResponse
 
 class LoginUseCase(

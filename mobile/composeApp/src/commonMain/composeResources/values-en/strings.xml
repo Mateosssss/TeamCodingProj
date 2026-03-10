@@ -26,4 +26,7 @@
     <string name="on_hold">On Hold</string>
     <string name="cancelled">Cancelled</string>
     <string name="generate_documentation">Generate Documentation</string>
+
+    <string name="location_details">Location Details</string>
+
 </resources>
