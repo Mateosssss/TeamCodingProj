@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/features/SearchBar";
 import { ProjectCard } from "@/components/features/ProjectCard";
 import { useProjects } from "@/hooks/useProjects";
+import { AddProjectModal } from "@/components/features/AddProjectModal";
+import { useState } from "react";
 
 // TODO: dokończyć panel z projektami
 
@@ -50,7 +52,7 @@ const infobox = [
 
 function HomePage() {
   const { projects } = useProjects();
-
+  const [isAddProjectModalOpen, setIsAddProjectModalOpen] = useState(false);
   return (
     <>
       <div className="p-4 ml-12 ">
@@ -86,7 +88,10 @@ function HomePage() {
             <SearchBar placeholder="Szukaj projektów" showFilters={false} />
           </div>
           <div className="">
-            <Button className="cursor-pointer h-14 w-[258px] bg-(--acent)">
+            <Button
+              onClick={() => setIsAddProjectModalOpen(true)}
+              className="cursor-pointer h-14 w-[258px] bg-(--acent)"
+            >
               DODAJ PROJEKT <Plus />{" "}
             </Button>
           </div>
@@ -103,6 +108,10 @@ function HomePage() {
             ))}
           </div>
         </div>
+        <AddProjectModal
+          isOpen={isAddProjectModalOpen}
+          onClose={() => setIsAddProjectModalOpen(false)}
+        />
       </div>
     </>
   );

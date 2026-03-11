@@ -41,7 +41,6 @@ function ContractorsPage() {
       {/* MODAL */}
       <FeedbackModal
         isOpen={!!selectedTaskForFeedback}
-        // modal się zamyka to czyścimy wybrany projekt z pamięci
         onOpenChange={(open) => !open && setSelectedTaskForFeedback(null)}
       />
     </div>

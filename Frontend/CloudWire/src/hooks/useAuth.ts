@@ -8,6 +8,7 @@ const useAuth = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const { setAuth } = useAuthStore();
+
   const login = async (data: UserDtoLogin) => {
     try {
       setIsLoading(true);
@@ -17,6 +18,8 @@ const useAuth = () => {
         data,
       );
       setAuth(response.data);
+      localStorage.setItem("accessToken", response.data.accessToken);
+      console.log("Token:", response.data);
     } catch (err) {
       if (axios.isAxiosError(err)) {
         const message = err.response?.data?.message || "Błąd logowania";
