@@ -1,4 +1,3 @@
-
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Plus } from "lucide-react";
 import {
@@ -67,7 +66,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
 
             {/* Ulica, nr */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[14px] text-slate-300 ml-1">Ulica, nr</label>
+              <label className="text-[14px] text-slate-300 ml-1">
+                Ulica, nr
+              </label>
               <InputGroup className="bg-[#1e293b] border-0 h-11 w-full rounded-xl">
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"

@@ -9,11 +9,22 @@ export interface LocalizationDto {
 }
 
 export interface RoomDto {
-  accessToken: string;
-  refreshToken: string;
+  id: string;
+  levelId: string;
+  number: number;
+  technicalName: string;
+  technicalCode: string;
+  outletCount: number;
+  coordinatesOnPlan: string;
+  description: string;
 }
 
 export interface LevelsDto {
-  accessToken: string;
-  refreshToken: string;
+  id: string;
+  projectId: string;
+  levelNumber: number;
+  technicalDescription: string;
+  cableType: string;
+  levelPlanFileAttachmentId: string;
+  createdAt: string;
 }

@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { MapPin, ThumbsUp, ThumbsDown } from "lucide-react";
-import { type ProjectDto } from "@/types/projectType";
+import { type ProjectDto, ProjectStatusLabels } from "@/types/projectType";
 
 interface ProjectCardProps {
   project: ProjectDto;
@@ -22,9 +22,9 @@ export function ProjectCard({
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-white font-bold text-xl">{project.title}</h3>
           <Badge
-            className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${project.status === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
+            className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${ProjectStatusLabels[project.status] === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
           >
-            {project.status}
+            {ProjectStatusLabels[project.status]}
           </Badge>
         </div>
 

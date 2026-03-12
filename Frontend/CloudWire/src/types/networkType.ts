@@ -1,3 +1,29 @@
+export enum OutletType {
+  Electrical = 0,
+  Data = 1,
+  Telephone = 2,
+  Other = 3,
+}
+
+export const OutletTypeLabels: Record<OutletType, string> = {
+  [OutletType.Electrical]: "Elektroniczny",
+  [OutletType.Data]: "Data",
+  [OutletType.Telephone]: "Telefon",
+  [OutletType.Other]: "Inny",
+};
+
+export enum OutletStatus {
+  Active = 0,
+  Inactive = 1,
+  UnderMaintenance = 2,
+}
+
+export const OutletStatusLabels: Record<OutletStatus, string> = {
+  [OutletStatus.Active]: "Aktywny",
+  [OutletStatus.Inactive]: "Nieaktywny",
+  [OutletStatus.UnderMaintenance]: "W trakcie konserwacji",
+};
+
 export interface NetworkRackDto {
   id: string;
   projectId: string;
@@ -24,9 +50,9 @@ export interface OutletDto {
   serveredById: string;
   technicalName: string;
   outletCount: number;
-  //  OutletType Type
+  type: OutletType;
   nearPhotoId: string;
   farPhotoId: string;
-  // OutletStatus Status
+  status: OutletStatus;
   installationDate: string;
 }
