@@ -7,15 +7,6 @@ export enum ProjectStatus {
   Cancelled = 4,
 }
 
-// mapper do wyświetlania statusu projektu w kartach i modalach
-export const ProjectStatusLabels: Record<ProjectStatus, string> = {
-  [ProjectStatus.Planned]: "Planowany",
-  [ProjectStatus.InProgress]: "W trakcie",
-  [ProjectStatus.Completed]: "Zakończony",
-  [ProjectStatus.OnHold]: "Wstrzymany",
-  [ProjectStatus.Cancelled]: "Anulowany",
-};
-
 // implementacja helpers dla CommentsDto
 
 export enum CommentStatus {
@@ -23,13 +14,6 @@ export enum CommentStatus {
   Resolved = 1,
   Closed = 2,
 }
-
-// mapper do wyświetlania statusu komentarza w kartach i modalach
-export const CommentStatusLabels: Record<CommentStatus, string> = {
-  [CommentStatus.Open]: "Otwarty",
-  [CommentStatus.Resolved]: "Rozwiązany",
-  [CommentStatus.Closed]: "Zamknięty",
-};
 
 // implementacja helpers dla WorkStagesDto
 export enum WorkStatus {
@@ -39,21 +23,21 @@ export enum WorkStatus {
   Delayed = 3,
 }
 
-// mapper do wyświetlania statusu pracy w kartach i modalach
-export const WorkStatusLabels: Record<WorkStatus, string> = {
-  [WorkStatus.NotStarted]: "Nie rozpoczęty",
-  [WorkStatus.InProgress]: "W trakcie",
-  [WorkStatus.Completed]: "Zakończony",
-  [WorkStatus.Delayed]: "Opóźniony",
-};
+export enum EntityType {
+  Outlet = 0,
+  Room = 1,
+  Floor = 2,
+  Stage = 3,
+  Project = 4,
+}
 
 // ProjectDto
 export interface ProjectDto {
   id: string;
-  title: string;
-  description: string;
-  contactPhone: string;
-  contactEmail: string;
+  title: string | null;
+  description: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
   status: ProjectStatus;
   managerId: string;
   investorId: string;
@@ -64,7 +48,7 @@ export interface ProjectDto {
 // CommentsDto
 export interface CommentsDto {
   id: string;
-  entityType: CommentStatus;
+  entityType: EntityType;
   entityId: string;
   authorId: string;
   content: string;
@@ -76,12 +60,12 @@ export interface CommentsDto {
 export interface WorkStagesDto {
   id: string;
   projectId: string;
-  stageName: string;
-  description: string;
+  stageName?: string;
+  description?: string;
   assignedUserId: string;
   deadline: string;
   status: WorkStatus;
-  CompletedAt: string;
+  CompletedAt?: string;
   StartedAt: string;
 }
 
@@ -97,9 +81,83 @@ export interface ExecutiveDocumentsDto {
 // AddonsDto
 export interface AddonsDto {
   id: string;
-  entityType: string;
+  entityType?: string;
   entityId: string;
   fileAttachmentId: string;
   uploadedByUserId: string;
   uploadedAt: string;
+}
+
+// mapper do wyświetlania statusu projektu w kartach i modalach
+export const ProjectStatusLabels: Record<ProjectStatus, string> = {
+  [ProjectStatus.Planned]: "Planowany",
+  [ProjectStatus.InProgress]: "W trakcie",
+  [ProjectStatus.Completed]: "Zakończony",
+  [ProjectStatus.OnHold]: "Wstrzymany",
+  [ProjectStatus.Cancelled]: "Anulowany",
+};
+
+// mapper do wyświetlania statusu komentarza w kartach i modalach
+export const CommentStatusLabels: Record<CommentStatus, string> = {
+  [CommentStatus.Open]: "Otwarty",
+  [CommentStatus.Resolved]: "Rozwiązany",
+  [CommentStatus.Closed]: "Zamknięty",
+};
+
+// mapper do wyświetlania statusu pracy w kartach i modalach
+export const WorkStatusLabels: Record<WorkStatus, string> = {
+  [WorkStatus.NotStarted]: "Nie rozpoczęty",
+  [WorkStatus.InProgress]: "W trakcie",
+  [WorkStatus.Completed]: "Zakończony",
+  [WorkStatus.Delayed]: "Opóźniony",
+};
+
+// mapper do wyświetlania statusu typu entity w kartach i modalach
+export const EntityTypeLabels: Record<EntityType, string> = {
+  [EntityType.Outlet]: "Punkt sprzedaży",
+  [EntityType.Room]: "Pomieszczenie",
+  [EntityType.Floor]: "Piętro",
+  [EntityType.Stage]: "Scena",
+  [EntityType.Project]: "Projekt",
+};
+
+export interface CreateProjectDto {
+  title: string | null;
+  description: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
+  managerId: string;
+  investorId: string;
+  locationId: string;
+}
+
+export interface CreateCommentsDto {
+  entityType: EntityType;
+  entityId: string;
+  authorId: string;
+  content: string;
+  status: CommentStatus;
+}
+
+export interface CreateWorkStagesDto {
+  ProjectId: string;
+  StageName: string | null;
+  Description: string | null;
+  AssignedUserId: string;
+  Deadline: string;
+  StartedAt: string;
+}
+
+export interface CreateExecutiveDocumentsDto {
+  projectId: string;
+  documentId: string;
+  uploadedAt: string;
+  recipientId: string;
+}
+
+export interface CreateAddonsDto {
+  EntityType: string;
+  EntityId: string;
+  FileAttachmentId: string;
+  UploadedByUserId: string;
 }

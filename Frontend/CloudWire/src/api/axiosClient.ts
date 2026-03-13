@@ -1,3 +1,4 @@
+import type { TokenResponseDto } from "@/types/authType";
 import axios from "axios";
 
 const axiosClient = axios.create({
@@ -9,17 +10,42 @@ const axiosClient = axios.create({
 });
 
 axiosClient.interceptors.request.use(
-  (config) => {
+  (response) => {
     const token = localStorage.getItem("accessToken");
 
     if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
+      response.headers["Authorization"] = `Bearer ${token}`;
     }
 
-    return config;
+    return response;
   },
 
   (error) => {
+    return Promise.reject(error);
+  },
+);
+
+axiosClient.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+  async (error) => {
+    if (error.response?.status === 401) {
+      const refreshToken = localStorage.getItem("refreshToken");
+      const response = await axiosClient.post<TokenResponseDto>(
+        "/api/auth/refresh-token",
+        {
+          refreshToken,
+        },
+      );
+
+      const newAccessToken = response.data.accessToken;
+      localStorage.setItem("accessToken", newAccessToken);
+
+      error.config.headers["Authorization"] = `Bearer ${newAccessToken}`;
+      return axiosClient(error.config);
+    }
+
     return Promise.reject(error);
   },
 );

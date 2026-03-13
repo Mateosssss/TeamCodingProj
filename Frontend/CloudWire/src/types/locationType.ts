@@ -12,11 +12,11 @@ export interface RoomDto {
   id: string;
   levelId: string;
   number: number;
-  technicalName: string;
-  technicalCode: string;
+  technicalName?: string;
+  technicalCode?: string;
   outletCount: number;
-  coordinatesOnPlan: string;
-  description: string;
+  coordinatesOnPlan?: string;
+  description?: string;
 }
 
 export interface LevelsDto {
@@ -25,6 +25,33 @@ export interface LevelsDto {
   levelNumber: number;
   technicalDescription: string;
   cableType: string;
-  levelPlanFileAttachmentId: string;
+  levelPlanFileAttachmentId?: string;
   createdAt: string;
+}
+
+export interface CreateLevelsDto {
+  projectId: string;
+  levelNumber: string;
+  technicalDescription: string;
+  cableType: string;
+  levelPlanFileAttachmentId?: string;
+  createdAt: string;
+}
+
+export interface CreateLocalizationDto {
+  name: string;
+  description: string;
+  address: string;
+  contactPhone: string;
+  contactEmail: string;
+}
+
+export interface CreateRoomDto {
+  levelId: string;
+  number: number;
+  technicalName?: string;
+  technicalCode?: string;
+  outletCount: number;
+  coordinatesOnPlan?: string;
+  description?: string;
 }

@@ -16,7 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import useAuth from "@/hooks/useAuth";
-import { Eye } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 export function LoginForm({
   className,
@@ -25,6 +25,7 @@ export function LoginForm({
   const { login, isLoading, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,14 +61,21 @@ export function LoginForm({
                 <InputGroup>
                   <InputGroupInput
                     id="password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     placeholder="•••••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   ></InputGroupInput>
                   <InputGroupAddon align="inline-end">
-                    <Eye />
+                    <button
+                      type="button"
+                      title={showPassword ? "Ukryj hasło" : "Pokaż hasło"}
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="focus:outline-none flex items-center p-1"
+                    >
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
                   </InputGroupAddon>
                 </InputGroup>
               </Field>

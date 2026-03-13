@@ -1,4 +1,9 @@
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Plus } from "lucide-react";
 import {
   InputGroup,
@@ -6,6 +11,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "../ui/button";
 
 interface AddProjectModalProps {
   isOpen: boolean;
@@ -149,6 +155,13 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
             className="bg-[#1e293b] border-0 rounded-[14px] resize-none min-h-[140px] p-4 text-(--fontColor) placeholder:text-(--fontColor)/60 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
             placeholder="Wprowadź Opis..."
           />
+        </div>
+        {/* Przycisk dodaj i anuluj */}
+        <div className="flex justify-between">
+          <DialogClose asChild>
+            <Button variant="destructive">Anuluj</Button>
+          </DialogClose>
+          <Button variant="secondary">Dodaj</Button>
         </div>
       </DialogContent>
     </Dialog>
