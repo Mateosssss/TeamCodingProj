@@ -14,7 +14,7 @@ function LoginPage() {
             </span>
           </div>
         </div>
-        <LoginForm className="w-full [&_input]:bg-[#4A7FA7]/30 [&_input]:border-none" />
+        <LoginForm className="w-full [&_input:not([data-slot=input-group-control])]:bg-[#4A7FA7]/30 [&_input:not([data-slot=input-group-control])]:border-none [&_[data-slot=input-group]]:bg-[#4A7FA7]/30 [&_[data-slot=input-group]]:border-none" />
       </div>
     </div>
   );

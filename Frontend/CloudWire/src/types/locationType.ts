@@ -9,11 +9,49 @@ export interface LocalizationDto {
 }
 
 export interface RoomDto {
-  accessToken: string;
-  refreshToken: string;
+  id: string;
+  levelId: string;
+  number: number;
+  technicalName?: string;
+  technicalCode?: string;
+  outletCount: number;
+  coordinatesOnPlan?: string;
+  description?: string;
 }
 
 export interface LevelsDto {
-  accessToken: string;
-  refreshToken: string;
+  id: string;
+  projectId: string;
+  levelNumber: number;
+  technicalDescription: string;
+  cableType: string;
+  levelPlanFileAttachmentId?: string;
+  createdAt: string;
+}
+
+export interface CreateLevelsDto {
+  projectId: string;
+  levelNumber: string;
+  technicalDescription: string;
+  cableType: string;
+  levelPlanFileAttachmentId?: string;
+  createdAt: string;
+}
+
+export interface CreateLocalizationDto {
+  name: string;
+  description: string;
+  address: string;
+  contactPhone: string;
+  contactEmail: string;
+}
+
+export interface CreateRoomDto {
+  levelId: string;
+  number: number;
+  technicalName?: string;
+  technicalCode?: string;
+  outletCount: number;
+  coordinatesOnPlan?: string;
+  description?: string;
 }

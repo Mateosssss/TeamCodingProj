@@ -3,11 +3,11 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { MapPin, ThumbsUp, ThumbsDown } from "lucide-react";
-import type { Project } from "@/hooks/useProjects";
+import { type ProjectDto, ProjectStatusLabels } from "@/types/projectType";
 
 interface ProjectCardProps {
-  project: Project;
-  onActionsClick?: (project: Project) => void;
+  project: ProjectDto;
+  onActionsClick?: (project: ProjectDto) => void;
   showActions?: boolean;
 }
 
@@ -22,18 +22,18 @@ export function ProjectCard({
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-white font-bold text-xl">{project.title}</h3>
           <Badge
-            className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${project.status === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
+            className={`rounded-full px-4 py-1.5 font-bold text-[12px] ${ProjectStatusLabels[project.status] === "completed" ? "bg-[#079426]/90" : "bg-[#FFA600]/90"}`}
           >
-            {project.statusLabel}
+            {ProjectStatusLabels[project.status]}
           </Badge>
         </div>
 
-        {/* Adres */}
+        {/* Adres 
         <div className="flex items-center gap-2 text-(--blueLight)">
           <MapPin className="w-5 h-5 shrink-0" strokeWidth={1.5} />
           <span className="text-sm">{project.address}</span>
         </div>
-
+        */}
         {/* Pasek postępu */}
         <div className="flex flex-col gap-2.5">
           <div className="flex justify-between items-center text-sm">

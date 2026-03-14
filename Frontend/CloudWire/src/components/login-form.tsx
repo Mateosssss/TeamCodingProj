@@ -8,9 +8,15 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import useAuth from "@/hooks/useAuth";
+import { Eye, EyeOff } from "lucide-react";
 
 export function LoginForm({
   className,
@@ -19,6 +25,7 @@ export function LoginForm({
   const { login, isLoading, error } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +36,11 @@ export function LoginForm({
     <div className={cn("flex flex-col", className)} {...props}>
       <Card className="bg-transparent border-none shadow-none px-4 text-(--fontcolor)">
         <CardContent>
-          {error && <div className="text-red-500 text-sm mb-4 font-medium text-center">{error}</div>}
+          {error && (
+            <div className="text-red-500 text-sm mb-4 font-medium text-center">
+              {error}
+            </div>
+          )}
           <form onSubmit={handleSubmit}>
             <FieldGroup>
               <Field>
@@ -47,14 +58,26 @@ export function LoginForm({
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Hasło</FieldLabel>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  required
-                  placeholder="•••••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <InputGroup>
+                  <InputGroupInput
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    placeholder="•••••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  ></InputGroupInput>
+                  <InputGroupAddon align="inline-end">
+                    <button
+                      type="button"
+                      title={showPassword ? "Ukryj hasło" : "Pokaż hasło"}
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="focus:outline-none flex items-center p-1"
+                    >
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    </button>
+                  </InputGroupAddon>
+                </InputGroup>
               </Field>
               <div className="flex gap-2 ">
                 <Checkbox className="mt-1" /> <p> Zapamiętaj mnie </p>
