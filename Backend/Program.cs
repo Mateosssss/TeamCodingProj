@@ -1,4 +1,6 @@
 using AutoMapper;
+using Backend.Services;
+using Backend.Services.Interfaces;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -70,7 +72,7 @@ builder.Services.AddScoped<ICommentsService, CommentsService>();
 builder.Services.AddScoped<IMeasurmentsService, MeasurmentsService>();
 builder.Services.AddScoped<IExecutiveDocumentsService, ExecutiveDocumentsService>();
 builder.Services.AddScoped<IWorkStagesService, WorkStagesService>();
-
+builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();

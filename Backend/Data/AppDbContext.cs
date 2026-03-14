@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using ProjektZespołówka.Models;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore; 
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace ProjektZespołówka.Data
@@ -26,27 +26,40 @@ namespace ProjektZespołówka.Data
         public DbSet<ExecutiveDocuments> ExecutiveDocuments { get; set; }
         public DbSet<Comments> Comments { get; set; }
         public DbSet<Addons> Addons { get; set; }
-
+        public DbSet<Session> Sessions { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-           modelBuilder.Entity<User>(entity =>
+            modelBuilder.Entity<Session>(entity =>
             {
-                // Mapujemy Twoją klasę User do Twojej tabeli "Użytkownicy"
-                entity.ToTable("Użytkownicy");
-                
-                entity.Property(u => u.Id).HasColumnName("id");
-                entity.Property(u => u.Email).HasColumnName("email").HasMaxLength(100);
-                entity.Property(u => u.PasswordHash).HasColumnName("hasło").HasMaxLength(255);
-                
-                entity.Property(u => u.Name_Surname).HasColumnName("imię_nazwisko").HasMaxLength(150);
-                entity.Property(u => u.role).HasColumnName("rola").HasMaxLength(20);
-                entity.Property(u => u.createdAt).HasColumnName("data_rejestracji");
-                
-                entity.Property(u => u.RefreshToken).HasColumnName("refresh_token");
-                entity.Property(u => u.RefreshTokenExpiryTime).HasColumnName("refresh_token_expiration");
+                entity.ToTable("Sesje");
+                entity.HasKey(s => s.SessionId);
+                entity.Property(s => s.SessionId).HasColumnName("session_id");
+                entity.Property(s => s.UserId).HasColumnName("user_id");
+                entity.Property(s => s.Token).HasColumnName("token").HasMaxLength(500);
+                entity.Property(s => s.CreatedAt).HasColumnName("created_at");
+                entity.Property(s => s.ExpiresAt).HasColumnName("expires_at");
+                entity.HasOne<User>()
+                    .WithMany()
+                    .HasForeignKey(s => s.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
+            modelBuilder.Entity<User>(entity =>
+             {
+                 // Mapujemy Twoją klasę User do Twojej tabeli "Użytkownicy"
+                 entity.ToTable("Użytkownicy");
+
+                 entity.Property(u => u.Id).HasColumnName("id");
+                 entity.Property(u => u.Email).HasColumnName("email").HasMaxLength(100);
+                 entity.Property(u => u.PasswordHash).HasColumnName("hasło").HasMaxLength(255);
+
+                 entity.Property(u => u.Name_Surname).HasColumnName("imię_nazwisko").HasMaxLength(150);
+                 entity.Property(u => u.role).HasColumnName("rola").HasMaxLength(20);
+                 entity.Property(u => u.createdAt).HasColumnName("data_rejestracji");
+
+                 entity.Property(u => u.RefreshToken).HasColumnName("refresh_token");
+                 entity.Property(u => u.RefreshTokenExpiryTime).HasColumnName("refresh_token_expiration");
+             });
 
             modelBuilder.Entity<Localization>(entity =>
             {

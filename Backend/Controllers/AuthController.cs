@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.Models;
@@ -15,7 +16,7 @@ namespace ProjektZespołówka.Controllers
             try
             {
                 var user = await authService.RegisterAsync(request);
-                
+
                 if (user == null)
                 {
                     return BadRequest("Rejestracja nie powiodła się. Użytkownik może już istnieć.");
@@ -53,6 +54,19 @@ namespace ProjektZespołówka.Controllers
             }
 
             return Ok(result);
+        }
+        [Authorize]
+        [HttpGet("me")]
+        public async Task<ActionResult<User>> GetMe()
+        {
+            var user = await authService.GetMeAsync(Request.Headers["Authorization"].FirstOrDefault()?.Split(" ").Last());
+
+            if (user == null)
+            {
+                return Unauthorized("Nieprawidłowy token.");
+            }
+
+            return Ok(user);
         }
     }
 }

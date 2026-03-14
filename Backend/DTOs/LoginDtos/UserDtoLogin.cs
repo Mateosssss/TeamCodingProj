@@ -7,7 +7,8 @@ namespace ProjektZespołówka.DTOs
 {
     public class UserDtoLogin
     {
-        public string Email { get; set; }=null!;
-        public string Password { get; set; }=null!;
+        public string Email { get; set; } = null!;
+        public string Password { get; set; } = null!;
+        public string DeviceType { get; set; } = null!;
     }
 }

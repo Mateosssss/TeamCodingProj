@@ -165,7 +165,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("encja_id");
 
                     b.Property<string>("EntityType")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("typ_encji");
@@ -200,7 +199,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("autor_id");
 
                     b.Property<string>("Content")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("treść");
 
@@ -279,7 +277,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("numer");
 
                     b.Property<string>("LevelPlanFileAttachmentId")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_rzutu_url");
@@ -374,7 +371,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("serwisant_id");
 
                     b.Property<string>("TechnicalDetails")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("parametry_techniczne");
 
@@ -405,12 +401,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("data_montażu");
 
                     b.Property<string>("Location")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("lokalizacja");
 
                     b.Property<string>("Model")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("model");
@@ -430,7 +424,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("zdjęcie_bok_url");
 
                     b.Property<string>("Size")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("rozmiar");
@@ -479,7 +472,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("status");
 
                     b.Property<string>("TechnicalName")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("oznaczenie_techniczne");
@@ -492,7 +484,8 @@ namespace ProjektZespołówka.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("TechnicalName")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[oznaczenie_techniczne] IS NOT NULL");
 
                     b.ToTable("Gniazda", (string)null);
                 });
@@ -585,13 +578,11 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("liczba_portów");
 
                     b.Property<string>("Position")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("pozycja");
 
                     b.Property<string>("Type")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("typ");
@@ -609,12 +600,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("CoordinatesOnPlan")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("współrzędne_na_rzucie");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("opis");
 
@@ -631,13 +620,11 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("TechnicalCode")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("oznaczenie_techniczne");
 
                     b.Property<string>("TechnicalName")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("nazwa_pomieszczenia");
@@ -794,7 +781,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("termin");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("opis");
 
@@ -803,7 +789,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("projekt_id");
 
                     b.Property<string>("StageName")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("nazwa");
