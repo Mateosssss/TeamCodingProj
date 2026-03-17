@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260316110523_init")]
-    partial class init
+    [Migration("20260317154105_Inital")]
+    partial class Inital
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -701,14 +701,9 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("user_id");
 
-                    b.Property<Guid>("UserId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("SessionId");
 
                     b.HasIndex("UserId");
-
-                    b.HasIndex("UserId1");
 
                     b.ToTable("Sesje", (string)null);
                 });
@@ -905,16 +900,10 @@ namespace ProjektZespołówka.Migrations
 
             modelBuilder.Entity("ProjektZespołówka.Models.Session", b =>
                 {
-                    b.HasOne("ProjektZespołówka.Models.User", null)
+                    b.HasOne("ProjektZespołówka.Models.User", "User")
                         .WithMany("Sessions")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
-                    b.HasOne("ProjektZespołówka.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId1")
-                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("User");

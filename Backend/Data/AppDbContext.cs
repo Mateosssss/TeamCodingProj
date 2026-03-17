@@ -39,7 +39,7 @@ namespace ProjektZespołówka.Data
                 entity.Property(s => s.RefreshToken).HasColumnName("token").HasColumnType("nvarchar(max)");
                 entity.Property(s => s.CreatedAt).HasColumnName("created_at");
                 entity.Property(s => s.ExpiresAt).HasColumnName("expires_at");
-                entity.HasOne<User>()
+                entity.HasOne<User>(s => s.User)
                     .WithMany(u => u.Sessions)
                     .HasForeignKey(s => s.UserId)
                     .OnDelete(DeleteBehavior.NoAction);

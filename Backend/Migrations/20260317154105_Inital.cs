@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ProjektZespołówka.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class Inital : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -330,7 +330,6 @@ namespace ProjektZespołówka.Migrations
                 {
                     session_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UserId1 = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     DeviceType = table.Column<int>(type: "int", nullable: false),
                     token = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -340,12 +339,6 @@ namespace ProjektZespołówka.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Sesje", x => x.session_id);
-                    table.ForeignKey(
-                        name: "FK_Sesje_Użytkownicy_UserId1",
-                        column: x => x.UserId1,
-                        principalTable: "Użytkownicy",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Sesje_Użytkownicy_user_id",
                         column: x => x.user_id,
@@ -461,11 +454,6 @@ namespace ProjektZespołówka.Migrations
                 name: "IX_Sesje_user_id",
                 table: "Sesje",
                 column: "user_id");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Sesje_UserId1",
-                table: "Sesje",
-                column: "UserId1");
 
             migrationBuilder.CreateIndex(
                 name: "EmailIndex",
