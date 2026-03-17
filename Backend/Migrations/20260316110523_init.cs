@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ProjektZespołówka.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -56,8 +56,8 @@ namespace ProjektZespołówka.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     projekt_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    nazwa = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    opis = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    nazwa = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: true),
+                    opis = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     przypisany_do = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     termin = table.Column<DateTime>(type: "datetime2", nullable: false),
                     status = table.Column<int>(type: "int", maxLength: 30, nullable: false),
@@ -76,7 +76,7 @@ namespace ProjektZespołówka.Migrations
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     pomieszczenie_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     serwisant_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    oznaczenie_techniczne = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    oznaczenie_techniczne = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                     liczba_gniazd = table.Column<int>(type: "int", nullable: false),
                     typ_gniazda = table.Column<int>(type: "int", maxLength: 20, nullable: false),
                     zdjęcie_zbiżenie_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
@@ -112,9 +112,9 @@ namespace ProjektZespołówka.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     szafa_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    typ = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    typ = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     liczba_portów = table.Column<int>(type: "int", nullable: false),
-                    pozycja = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    pozycja = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -130,7 +130,7 @@ namespace ProjektZespołówka.Migrations
                     serwisant_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     plik_raportu_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
                     wynik_pomiaru = table.Column<int>(type: "int", maxLength: 30, nullable: false),
-                    parametry_techniczne = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    parametry_techniczne = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     data_pomiaru = table.Column<DateTime>(type: "datetime2", nullable: false),
                     status_certyfikacji = table.Column<int>(type: "int", maxLength: 20, nullable: false)
                 },
@@ -146,11 +146,11 @@ namespace ProjektZespołówka.Migrations
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     pietro_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nr_pomieszczenia = table.Column<int>(type: "int", maxLength: 50, nullable: false),
-                    nazwa_pomieszczenia = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    oznaczenie_techniczne = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
+                    nazwa_pomieszczenia = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: true),
+                    oznaczenie_techniczne = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: true),
                     OutletCount = table.Column<int>(type: "int", nullable: false),
-                    współrzędne_na_rzucie = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    opis = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    współrzędne_na_rzucie = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    opis = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -166,7 +166,7 @@ namespace ProjektZespołówka.Migrations
                     numer = table.Column<int>(type: "int", nullable: false),
                     oznaczenie_techniczne = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
                     kat_rodzajKabla = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    plik_rzutu_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    plik_rzutu_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     data_dodania = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -227,9 +227,9 @@ namespace ProjektZespołówka.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     projekt_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    model = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    rozmiar = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    lokalizacja = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    model = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    rozmiar = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    lokalizacja = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     zdjęcie_przód_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
                     zdjęcie_bok_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
                     zdjęcie_tył_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
@@ -248,7 +248,7 @@ namespace ProjektZespołówka.Migrations
                     typ_encji = table.Column<int>(type: "int", maxLength: 50, nullable: false),
                     encja_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     autor_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    treść = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    treść = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     status = table.Column<int>(type: "int", maxLength: 20, nullable: false),
                     data_dodania = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
@@ -292,7 +292,7 @@ namespace ProjektZespołówka.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    typ_encji = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    typ_encji = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                     encja_id = table.Column<int>(type: "int", nullable: false),
                     plik_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
                     dodane_przez = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -322,6 +322,35 @@ namespace ProjektZespołówka.Migrations
                         principalTable: "Role",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Sesje",
+                columns: table => new
+                {
+                    session_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    user_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UserId1 = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    DeviceType = table.Column<int>(type: "int", nullable: false),
+                    token = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    created_at = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    expires_at = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    RevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Sesje", x => x.session_id);
+                    table.ForeignKey(
+                        name: "FK_Sesje_Użytkownicy_UserId1",
+                        column: x => x.UserId1,
+                        principalTable: "Użytkownicy",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Sesje_Użytkownicy_user_id",
+                        column: x => x.user_id,
+                        principalTable: "Użytkownicy",
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -413,7 +442,8 @@ namespace ProjektZespołówka.Migrations
                 name: "IX_Gniazda_oznaczenie_techniczne",
                 table: "Gniazda",
                 column: "oznaczenie_techniczne",
-                unique: true);
+                unique: true,
+                filter: "[oznaczenie_techniczne] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "RoleNameIndex",
@@ -426,6 +456,16 @@ namespace ProjektZespołówka.Migrations
                 name: "IX_Role_Claims_RoleId",
                 table: "Role_Claims",
                 column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sesje_user_id",
+                table: "Sesje",
+                column: "user_id");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Sesje_UserId1",
+                table: "Sesje",
+                column: "UserId1");
 
             migrationBuilder.CreateIndex(
                 name: "EmailIndex",
@@ -496,6 +536,9 @@ namespace ProjektZespołówka.Migrations
 
             migrationBuilder.DropTable(
                 name: "Serwisanci_w_projektach");
+
+            migrationBuilder.DropTable(
+                name: "Sesje");
 
             migrationBuilder.DropTable(
                 name: "Szafy_sieciowe");

@@ -1,4 +1,5 @@
 using System;
+using ProjektZespołówka.Models;
 
 namespace ProjektZespołówka.DTOs
 {
@@ -6,8 +7,8 @@ namespace ProjektZespołówka.DTOs
     {
         public Guid SessionId { get; set; }
         public Guid UserId { get; set; }
-        public string DeviceType { get; set; } = string.Empty;
-        public string? Token { get; set; }
+        public DeviceType DeviceType { get; set; }
+        public string? RefreshToken { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime ExpiresAt { get; set; }
     }

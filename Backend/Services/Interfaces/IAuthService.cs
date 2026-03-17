@@ -1,20 +1,22 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using ProjektZespołówka.DTOs;
+using ProjektZespołówka.DTOs.Create;
 using ProjektZespołówka.Models;
 
-namespace ProjektZespołówka.Services
+namespace ProjektZespołówka.Services.Interfaces;
+
+public interface IAuthService
 {
-    public interface IAuthService
-    {
-        Task<User?> RegisterAsync(UserDtoRegister request);
+    Task<User?> RegisterAsync(UserDtoRegister request);
 
-        Task<TokenResponseDto?> LoginAsync(UserDtoLogin request);
+    Task<TokenResponseDto?> LoginAsync(UserDtoLogin request);
 
-        Task<TokenResponseDto?> RefreshTokenAsync(RefreshTokenRequestDto request);
+    Task<TokenResponseDto?> RefreshTokenAsync(RefreshTokenRequestDto request);
 
-        Task<User?> GetMeAsync(string JwtToken);
-    }
+    Task LogoutAsync(Guid sessionId);
+
+    Task LogoutAllAsync(Guid userId);
+
+    Task<User?> GetUserByIdAsync(Guid id);
 }

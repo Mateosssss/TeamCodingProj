@@ -1,8 +1,10 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.Models;
 using ProjektZespołówka.Services;
+using ProjektZespołówka.Services.Interfaces;
 
 namespace ProjektZespołówka.Controllers
 {
@@ -59,12 +61,12 @@ namespace ProjektZespołówka.Controllers
         [HttpGet("me")]
         public async Task<ActionResult<User>> GetMe()
         {
-            var user = await authService.GetMeAsync(Request.Headers["Authorization"].FirstOrDefault()?.Split(" ").Last());
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (user == null)
-            {
-                return Unauthorized("Nieprawidłowy token.");
-            }
+            if (userId == null)
+                return Unauthorized();
+
+            var user = await authService.GetUserByIdAsync(Guid.Parse(userId));
 
             return Ok(user);
         }

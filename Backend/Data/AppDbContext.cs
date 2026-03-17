@@ -36,13 +36,13 @@ namespace ProjektZespołówka.Data
                 entity.HasKey(s => s.SessionId);
                 entity.Property(s => s.SessionId).HasColumnName("session_id");
                 entity.Property(s => s.UserId).HasColumnName("user_id");
-                entity.Property(s => s.Token).HasColumnName("token").HasMaxLength(500);
+                entity.Property(s => s.RefreshToken).HasColumnName("token").HasColumnType("nvarchar(max)");
                 entity.Property(s => s.CreatedAt).HasColumnName("created_at");
                 entity.Property(s => s.ExpiresAt).HasColumnName("expires_at");
                 entity.HasOne<User>()
-                    .WithMany()
+                    .WithMany(u => u.Sessions)
                     .HasForeignKey(s => s.UserId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.NoAction);
             });
             modelBuilder.Entity<User>(entity =>
              {

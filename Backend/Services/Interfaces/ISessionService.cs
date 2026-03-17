@@ -1,16 +1,23 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
-using ProjektZespołówka.Services.Interfaces;
 using ProjektZespołówka.Models;
 
-namespace Backend.Services.Interfaces
-{
-    public interface ISessionService : IGenericService<Session, SessionDto, CreateSessionDto>
-    {
+namespace ProjektZespołówka.Services.Interfaces;
 
-    }
+public interface ISessionService
+{
+    Task<Session> CreateAsync(CreateSessionDto dto);
+    Task<IEnumerable<Session>> GetAllAsync();
+
+    Task<Session?> GetBySessionIdAsync(Guid sessionId);
+
+    Task<List<Session>> GetUserSessionsAsync(Guid userId);
+
+    Task UpdateAsync(Session session);
+
+    Task UpdateRangeAsync(IEnumerable<Session> sessions);
+
+    Task DeleteAsync(Guid sessionId);
 }

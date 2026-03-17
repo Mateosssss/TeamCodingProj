@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
-using Backend.Services.Interfaces;
+using ProjektZespołówka.Services.Interfaces;
 using ProjektZespołówka.Models;
 using Microsoft.AspNetCore.Authorization;
 
@@ -30,7 +30,7 @@ namespace ProjektZespołówka.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<SessionDto>> GetById(Guid id)
         {
-            var session = await _sessionService.GetByIdAsync(id);
+            var session = await _sessionService.GetBySessionIdAsync(id);
             if (session == null) return NotFound();
             return Ok(session);
         }

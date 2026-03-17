@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260121125254_Init")]
-    partial class Init
+    [Migration("20260316110830_init2")]
+    partial class init2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -168,7 +168,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("encja_id");
 
                     b.Property<string>("EntityType")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("typ_encji");
@@ -203,7 +202,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("autor_id");
 
                     b.Property<string>("Content")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("treść");
 
@@ -282,7 +280,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("numer");
 
                     b.Property<string>("LevelPlanFileAttachmentId")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_rzutu_url");
@@ -377,7 +374,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("serwisant_id");
 
                     b.Property<string>("TechnicalDetails")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("parametry_techniczne");
 
@@ -408,12 +404,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("data_montażu");
 
                     b.Property<string>("Location")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("lokalizacja");
 
                     b.Property<string>("Model")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("model");
@@ -433,7 +427,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("zdjęcie_bok_url");
 
                     b.Property<string>("Size")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("rozmiar");
@@ -482,7 +475,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("status");
 
                     b.Property<string>("TechnicalName")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("oznaczenie_techniczne");
@@ -495,7 +487,8 @@ namespace ProjektZespołówka.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("TechnicalName")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[oznaczenie_techniczne] IS NOT NULL");
 
                     b.ToTable("Gniazda", (string)null);
                 });
@@ -588,13 +581,11 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("liczba_portów");
 
                     b.Property<string>("Position")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("pozycja");
 
                     b.Property<string>("Type")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("typ");
@@ -612,12 +603,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("id");
 
                     b.Property<string>("CoordinatesOnPlan")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("współrzędne_na_rzucie");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("opis");
 
@@ -634,13 +623,11 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("TechnicalCode")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("oznaczenie_techniczne");
 
                     b.Property<string>("TechnicalName")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("nazwa_pomieszczenia");
@@ -682,6 +669,48 @@ namespace ProjektZespołówka.Migrations
                     b.HasKey("ProjectId", "ServiceWorkerId");
 
                     b.ToTable("Serwisanci_w_projektach", (string)null);
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Session", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("session_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<int>("DeviceType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("RefreshToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("token");
+
+                    b.Property<DateTime?>("RevokedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<Guid>("UserId1")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("SessionId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("UserId1");
+
+                    b.ToTable("Sesje", (string)null);
                 });
 
             modelBuilder.Entity("ProjektZespołówka.Models.User", b =>
@@ -797,7 +826,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("termin");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("opis");
 
@@ -806,7 +834,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("projekt_id");
 
                     b.Property<string>("StageName")
-                        .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("nazwa");
@@ -874,6 +901,28 @@ namespace ProjektZespołówka.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Session", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", null)
+                        .WithMany("Sessions")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.User", b =>
+                {
+                    b.Navigation("Sessions");
                 });
 #pragma warning restore 612, 618
         }

@@ -2,12 +2,13 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using Backend.Services.Interfaces;
+using ProjektZespołówka.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using ProjektZespołówka.DTOs;
-using ProjektZespołówka.Models;
 using Microsoft.EntityFrameworkCore;
+using ProjektZespołówka.DTOs;
+using ProjektZespołówka.DTOs.Create;
+using ProjektZespołówka.Models;
 
 namespace ProjektZespołówka.Services;
 
@@ -22,12 +23,12 @@ public class AuthService(
     public async Task<TokenResponseDto?> LoginAsync(UserDtoLogin request)
     {
         var user = await userManager.FindByEmailAsync(request.Email);
-        if (user is null) return null;
+        if (user == null) return null;
 
         var result = await signInManager.CheckPasswordSignInAsync(user, request.Password, false);
         if (!result.Succeeded) return null;
 
-        return await GenerateTokenResponse(user, request.DeviceType);
+        return await CreateSessionAndTokens(user, request.DeviceType);
     }
 
 
@@ -59,71 +60,65 @@ public class AuthService(
 
     public async Task<TokenResponseDto?> RefreshTokenAsync(RefreshTokenRequestDto request)
     {
-        var user = await userManager.Users
-            .FirstOrDefaultAsync(u =>
-                u.RefreshToken == request.RefreshToken &&
-                u.RefreshTokenExpiryTime > DateTime.UtcNow);
+        var session = await sessionService.GetBySessionIdAsync(request.SessionId);
+        if (session == null) return null;
 
-        if (user is null) return null;
+        if (session.RefreshToken != request.RefreshToken)
+            return null;
 
-        return await GenerateTokenResponse(user, "RefreshToken");
+        if (session.ExpiresAt < DateTime.UtcNow)
+            return null;
+
+        var user = await userManager.FindByIdAsync(session.UserId.ToString());
+        if (user == null) return null;
+
+        var newRefreshToken = GenerateRefreshToken();
+        session.RefreshToken = newRefreshToken;
+
+        await sessionService.UpdateAsync(session);
+
+        var newAccessToken = CreateAccessToken(user, session.SessionId);
+
+        return new TokenResponseDto
+        {
+            AccessToken = newAccessToken,
+            RefreshToken = newRefreshToken,
+            SessionId = session.SessionId
+        };
     }
 
 
-    private async Task<TokenResponseDto> GenerateTokenResponse(User user, string deviceType)
+    private async Task<TokenResponseDto> CreateSessionAndTokens(User user, DeviceType deviceType)
     {
-        var accessToken = CreateAccessToken(user);
-        var refreshToken = await GenerateAndSaveRefreshTokenAsync(user);
-        var sessionId = await CreateSessionAsync(user, accessToken, deviceType);
+        var refreshToken = GenerateRefreshToken();
+
+        var session = await sessionService.CreateAsync(new CreateSessionDto
+        {
+            UserId = user.Id,
+            DeviceType = deviceType,
+            RefreshToken = refreshToken,
+            ExpiresAt = DateTime.UtcNow.AddDays(7)
+        });
+
+        var accessToken = CreateAccessToken(user, session.SessionId);
 
         return new TokenResponseDto
         {
             AccessToken = accessToken,
             RefreshToken = refreshToken,
-            SessionId = sessionId
+            SessionId = session.SessionId
         };
     }
 
 
-    private async Task<Guid> CreateSessionAsync(User user, string token, string deviceType)
-    {
-        var session = await sessionService.CreateAsync(new DTOs.Create.CreateSessionDto
-        {
-            UserId = user.Id,
-            DeviceType = deviceType,
-            Token = token,
-            ExpiresAt = DateTime.UtcNow.AddMinutes(15)
-        });
-
-        return session.SessionId;
-    }
-
-
-    private async Task<string> GenerateAndSaveRefreshTokenAsync(User user)
-    {
-        var randomBytes = new byte[32];
-
-        using var rng = RandomNumberGenerator.Create();
-        rng.GetBytes(randomBytes);
-
-        var refreshToken = Convert.ToBase64String(randomBytes);
-
-        user.RefreshToken = refreshToken;
-        user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
-
-        await userManager.UpdateAsync(user);
-
-        return refreshToken;
-    }
-
-
-    private string CreateAccessToken(User user)
+    private string CreateAccessToken(User user, Guid sessionId)
     {
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Name, user.Email!),
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(ClaimTypes.Role, user.role.ToString())
+            new Claim(ClaimTypes.Role, user.role.ToString()),
+            new Claim("sessionId", sessionId.ToString())
         };
 
         var key = new SymmetricSecurityKey(
@@ -144,34 +139,44 @@ public class AuthService(
     }
 
 
-    public async Task<User?> GetMeAsync(string jwtToken)
+    private string GenerateRefreshToken()
     {
-        var tokenHandler = new JwtSecurityTokenHandler();
-        var key = Encoding.UTF8.GetBytes(configuration["AppSettings:Token"]!);
+        var randomBytes = new byte[32];
 
-        try
+        using var rng = RandomNumberGenerator.Create();
+        rng.GetBytes(randomBytes);
+
+        return Convert.ToBase64String(randomBytes);
+    }
+
+
+    public async Task LogoutAsync(Guid sessionId)
+    {
+        var session = await sessionService.GetBySessionIdAsync(sessionId);
+
+        if (session != null)
         {
-            tokenHandler.ValidateToken(jwtToken, new TokenValidationParameters
-            {
-                ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(key),
-                ValidateIssuer = false,
-                ValidateAudience = false,
-                ClockSkew = TimeSpan.Zero
-            }, out SecurityToken validatedToken);
-
-            var jwt = (JwtSecurityToken)validatedToken;
-
-            var userIdClaim = jwt.Claims
-                .FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier);
-
-            if (userIdClaim is null) return null;
-
-            return await userManager.FindByIdAsync(userIdClaim.Value);
+            session.RevokedAt = DateTime.UtcNow;
+            await sessionService.UpdateAsync(session);
         }
-        catch
+    }
+
+
+    public async Task LogoutAllAsync(Guid userId)
+    {
+        var sessions = await sessionService.GetUserSessionsAsync(userId);
+
+        foreach (var session in sessions)
         {
-            return null;
+            session.RevokedAt = DateTime.UtcNow;
         }
+
+        await sessionService.UpdateRangeAsync(sessions);
+    }
+
+
+    public async Task<User?> GetUserByIdAsync(Guid id)
+    {
+        return await userManager.FindByIdAsync(id.ToString());
     }
 }
