@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/input-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "../ui/button";
+import { useState } from "react";
+import { createProject } from "@/hooks/useProjects";
 
 interface AddProjectModalProps {
   isOpen: boolean;
@@ -19,6 +21,16 @@ interface AddProjectModalProps {
 }
 
 export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
+  const [client, setClient] = useState<string>(""); // klient
+  const [name, setName] = useState<string>(""); // Nazwa
+  const [startDay, setStartDay] = useState<Date>(new Date()); // Data rozpoczecia
+  const [city, setCity] = useState<string>(""); // Miasto
+  const [servicetechnicians, setServicetechnicians] = useState<string>(""); // serwisanci
+  const [street, setStreet] = useState<string>(""); // Ulica
+  const [telNumber, setTelNumber] = useState<string>(""); // Kontakt
+  const [description, setDescription] = useState<string>(""); // Opis
+  const [isSubmitting, setIsSubmitting] = useState(false); // Stan dla przycisku dodaj
+
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="bg-[#0f172a] border-0 text-(--fontColor) p-8 sm:p-10 max-w-[800px] rounded-[24px] shadow-2xl [&>button]:hidden">
@@ -36,6 +48,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="NEUCA S.A."
+                  type="text"
+                  value={client}
+                  onChange={(e) => setClient(e.target.value)}
                 />
               </InputGroup>
             </div>
@@ -66,6 +81,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="Toruń"
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
                 />
               </InputGroup>
             </div>
@@ -79,6 +97,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="ul. Sikorskiego 25"
+                  type="text"
+                  value={street}
+                  onChange={(e) => setStreet(e.target.value)}
                 />
               </InputGroup>
             </div>
@@ -93,6 +114,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="Świat Zdrowia"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </InputGroup>
             </div>
@@ -107,6 +131,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 cursor-pointer focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="dd.mm.rrrr"
                   readOnly
+                  // type="string"
+                  // value={startDay}
+                  // onChange={(e) => setstartDay(e.target.value)}
                 />
                 <InputGroupAddon align="inline-end">
                   <button className="border-0 bg-transparent flex items-center h-full px-3 outline-none">
@@ -126,6 +153,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 cursor-pointer focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="Lista Serwisantów"
                   readOnly
+                  type="text"
+                  value={servicetechnicians}
+                  onChange={(e) => setServicetechnicians(e.target.value)}
                 />
                 <InputGroupAddon align="inline-end">
                   <button className="border-0 bg-transparent flex items-center h-full px-3 outline-none">
@@ -142,6 +172,9 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
                 <InputGroupInput
                   className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
                   placeholder="Nr telefonu"
+                  type="text"
+                  value={telNumber}
+                  onChange={(e) => setTelNumber(e.target.value)}
                 />
               </InputGroup>
             </div>
@@ -154,6 +187,8 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
           <Textarea
             className="bg-[#1e293b] border-0 rounded-[14px] resize-none min-h-[140px] p-4 text-(--fontColor) placeholder:text-(--fontColor)/60 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
             placeholder="Wprowadź Opis..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
           />
         </div>
         {/* Przycisk dodaj i anuluj */}
@@ -161,7 +196,13 @@ export function AddProjectModal({ isOpen, onClose }: AddProjectModalProps) {
           <DialogClose asChild>
             <Button variant="destructive">Anuluj</Button>
           </DialogClose>
-          <Button variant="secondary">Dodaj</Button>
+          <Button
+            variant="secondary"
+            // onClick={handleAddProject}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Dodawanie..." : "Dodaj"}
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

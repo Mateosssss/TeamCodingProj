@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import useAuth from "@/hooks/useAuth";
 import { Eye, EyeOff } from "lucide-react";
+import { DeviceType } from "@/types/authType";
 
 export function LoginForm({
   className,
@@ -29,7 +30,7 @@ export function LoginForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await login({ email, password });
+    await login({ email, password, deviceType: DeviceType.Web });
   };
 
   return (

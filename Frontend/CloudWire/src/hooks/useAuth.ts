@@ -18,7 +18,6 @@ const useAuth = () => {
         data,
       );
       setAuth(response.data);
-      localStorage.setItem("accessToken", response.data.accessToken);
       console.log("Token:", response.data);
     } catch (err) {
       if (axios.isAxiosError(err)) {

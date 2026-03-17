@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { ProjectDto } from "../types/projectType";
+import type { ProjectDto, CreateProjectDto } from "../types/projectType";
 import axiosClient from "@/api/axiosClient";
 
 export function useProjects() {
@@ -24,3 +24,10 @@ export function useProjects() {
 
   return { projects, isLoading };
 }
+
+export const createProject = async (
+  project: CreateProjectDto,
+): Promise<ProjectDto> => {
+  const response = axiosClient.post<ProjectDto>("api/projects", project);
+  return (await response).data;
+};

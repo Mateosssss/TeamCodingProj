@@ -1,5 +1,6 @@
-import type { TokenResponseDto } from "@/types/authType";
 import axios from "axios";
+import useAuthStore from "@/store/useAuthStore";
+import type { TokenResponseDto } from "@/types/authType";
 
 const axiosClient = axios.create({
   baseURL:
@@ -10,16 +11,16 @@ const axiosClient = axios.create({
 });
 
 axiosClient.interceptors.request.use(
-  (response) => {
-    const token = localStorage.getItem("accessToken");
+  (config) => {
+    // Pobieramy token bezpośrednio z Zustand
+    const token = useAuthStore.getState().accessToken;
 
     if (token) {
-      response.headers["Authorization"] = `Bearer ${token}`;
+      config.headers["Authorization"] = `Bearer ${token}`;
     }
 
-    return response;
+    return config;
   },
-
   (error) => {
     return Promise.reject(error);
   },
@@ -30,20 +31,36 @@ axiosClient.interceptors.response.use(
     return response;
   },
   async (error) => {
-    if (error.response?.status === 401) {
-      const refreshToken = localStorage.getItem("refreshToken");
-      const response = await axiosClient.post<TokenResponseDto>(
-        "/api/auth/refresh-token",
-        {
-          refreshToken,
-        },
-      );
+    const originalRequest = error.config;
 
-      const newAccessToken = response.data.accessToken;
-      localStorage.setItem("accessToken", newAccessToken);
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
 
-      error.config.headers["Authorization"] = `Bearer ${newAccessToken}`;
-      return axiosClient(error.config);
+      try {
+        const { refreshToken, sessionId } = useAuthStore.getState();
+
+        if (!refreshToken || !sessionId) {
+          throw new Error("Brak możliwości refreshToken");
+        }
+
+        const response = await axios.post<TokenResponseDto>(
+          "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/api/auth/refresh-token",
+          { refreshToken, sessionId },
+        );
+
+        // Aktualizacja stanu w Zustand
+        useAuthStore.getState().setAuth(response.data);
+
+        // Aktualizujemy token w powtarzanym żądaniu
+        originalRequest.headers["Authorization"] =
+          `Bearer ${response.data.accessToken}`;
+
+        return axiosClient(originalRequest);
+      } catch (refreshError) {
+        // Jeśli refreshToken jest nieprawidłowy to czyścimy autoryzacje
+        useAuthStore.getState().clearAuth();
+        return Promise.reject(refreshError);
+      }
     }
 
     return Promise.reject(error);

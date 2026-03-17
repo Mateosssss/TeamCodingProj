@@ -5,6 +5,7 @@ import type { TokenResponseDto } from "@/types/authType";
 interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
+  sessionId: string | null;
   isAuthenticated: boolean;
   // zapisuje dane po logowaniu
   setAuth: (data: TokenResponseDto) => void;
@@ -18,11 +19,13 @@ const useAuthStore = create<AuthState>()(
       accessToken: null,
       refreshToken: null,
       isAuthenticated: false,
+      sessionId: null,
 
       setAuth: (data) =>
         set({
           accessToken: data.accessToken,
           refreshToken: data.refreshToken,
+          sessionId: data.sessionId,
           isAuthenticated: true,
         }),
 
@@ -30,6 +33,7 @@ const useAuthStore = create<AuthState>()(
         set({
           accessToken: null,
           refreshToken: null,
+          sessionId: null,
           isAuthenticated: false,
         }),
     }),

@@ -7,6 +7,7 @@ import ContractorsPage from "@/pages/ContractorsPage";
 import Layout from "./components/layout/layout";
 import SettingsPage from "./pages/SettingsPage";
 import useAuthStore from "@/store/useAuthStore";
+import ProjectPage from "./pages/ProjectPage";
 
 function App() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -18,13 +19,16 @@ function App() {
         element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />}
       />
       <Route
-        element={isAuthenticated ? <Layout /> : <Navigate to="/login" replace />}
+        element={
+          isAuthenticated ? <Layout /> : <Navigate to="/login" replace />
+        }
       >
         <Route path="/" element={<MainPage />} />
         <Route path="/measurement" element={<MeasurementPage />} />
         <Route path="/documentation" element={<DocumentationPage />} />
         <Route path="/contractors" element={<ContractorsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/project" element={<ProjectPage />} />
       </Route>
     </Routes>
   );
