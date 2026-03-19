@@ -92,7 +92,7 @@ function HomePage() {
               onClick={() => setIsAddProjectModalOpen(true)}
               className="cursor-pointer h-14 w-[258px] bg-(--acent)"
             >
-              DODAJ PROJEKT <Plus />{" "}
+              DODAJ PROJEKT <Plus />
             </Button>
           </div>
         </div>

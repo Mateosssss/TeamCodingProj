@@ -7,7 +7,6 @@ import {
   Hourglass,
   Plus,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/features/SearchBar";
 import { ProjectCard } from "@/components/features/ProjectCard";
