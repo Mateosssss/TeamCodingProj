@@ -11,7 +11,6 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -29,7 +28,6 @@ import com.rackncode.cloudwire.presentation.core.theme.accent
 import com.rackncode.cloudwire.presentation.core.theme.darkBackground
 import com.rackncode.cloudwire.presentation.core.theme.lightBackground
 import com.rackncode.cloudwire.presentation.locations.ProjectsScreen
-import com.rackncode.cloudwire.presentation.project.ProjectScreen
 import com.rackncode.cloudwire.presentation.settings.SettingsScreen
 
 @Composable

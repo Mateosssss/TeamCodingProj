@@ -1,6 +1,5 @@
 package com.rackncode.cloudwire.presentation.core
 
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,11 +9,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.presentation.core.navigation.Route
-import com.rackncode.cloudwire.presentation.core.theme.accent
-import com.rackncode.cloudwire.presentation.locations.ProjectsScreen
 import com.rackncode.cloudwire.presentation.login.LoginScreen
-import com.rackncode.cloudwire.presentation.project.ProjectScreen
-import com.rackncode.cloudwire.presentation.settings.SettingsScreen
+import com.rackncode.cloudwire.presentation.project_details.ProjectScreen
 import org.koin.compose.koinInject
 
 @Composable

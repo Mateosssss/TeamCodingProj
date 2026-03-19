@@ -19,13 +19,12 @@ import com.rackncode.cloudwire.domain.usecase.LoginUseCase
 import com.rackncode.cloudwire.presentation.core.MainViewModel
 import com.rackncode.cloudwire.presentation.locations.ProjectListViewModel
 import com.rackncode.cloudwire.presentation.login.LoginViewModel
-import com.rackncode.cloudwire.presentation.project.ProjectDetailsViewModel
+import com.rackncode.cloudwire.presentation.project_details.ProjectDetailsViewModel
 import com.rackncode.cloudwire.presentation.settings.SettingsViewModel
 import com.russhwolf.settings.Settings
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import kotlin.math.sin
 
 expect val platformModule: Module
 

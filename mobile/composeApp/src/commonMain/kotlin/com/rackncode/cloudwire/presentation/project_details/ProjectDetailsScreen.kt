@@ -1,10 +1,13 @@
-package com.rackncode.cloudwire.presentation.project
+package com.rackncode.cloudwire.presentation.project_details
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,11 +34,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cloudwire.composeapp.generated.resources.Res
 import cloudwire.composeapp.generated.resources.generate_documentation
 import cloudwire.composeapp.generated.resources.location_details
-import cloudwire.composeapp.generated.resources.locations
 import com.rackncode.cloudwire.presentation.components.DefaultTopBar
 import com.rackncode.cloudwire.presentation.core.theme.darkBackground
 import com.rackncode.cloudwire.presentation.core.theme.lightBackground
@@ -102,28 +105,40 @@ fun ProjectScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable{
-                                onGenerateDocumentationClick()
-                            }
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.Center
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
                     ){
-                        Text(
-                            text = stringResource(Res.string.location_details)
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable{
-                                onGenerateDocumentationClick()
-                            }
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.Center
-                    ){
-                        Text(
-                            text = stringResource(Res.string.generate_documentation)
-                        )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clickable{
+                                    onLocationDetailsClick()
+                                }
+                                .padding(16.dp),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = stringResource(Res.string.location_details),
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clickable{
+                                    onGenerateDocumentationClick()
+                                }
+                                .padding(16.dp),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = stringResource(Res.string.generate_documentation),
+                                textAlign = TextAlign.Center
+                            )
+                        }
                     }
                 },
                 trailingIcon = {
@@ -161,8 +176,6 @@ fun ProjectScreen(
                 Text("No projects found")
             }
             else -> {
-                Text("No projects ffff.")
-
                 LazyColumn(
                     modifier = Modifier
                         .padding(paddingValues)

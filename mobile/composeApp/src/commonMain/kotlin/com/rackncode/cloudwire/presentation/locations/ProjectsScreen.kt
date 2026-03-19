@@ -168,6 +168,7 @@ fun ProjectsScreen(
                                 ProjectItem(
                                     title = item.title,
                                     progress = 0,
+                                    status = item.status,
                                     information = item.description,
                                     onItemClick = {
                                         onProjectItemClick(item.id)

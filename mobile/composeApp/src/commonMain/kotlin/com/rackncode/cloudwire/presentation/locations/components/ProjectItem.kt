@@ -84,7 +84,7 @@ fun ProjectItem(
             color = lightBackground,
             modifier = Modifier
                 .clip(RoundedCornerShape(24.dp))
-                .background(color = projectStatusYellow)
+                .background(color = projectStatusColor)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .align(Alignment.End)
         )
