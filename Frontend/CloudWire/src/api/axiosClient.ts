@@ -1,83 +1,58 @@
 import axios from "axios";
-import type { InternalAxiosRequestConfig } from "axios";
 import useAuthStore from "@/store/useAuthStore";
 import type { TokenResponseDto } from "@/types/authType";
-
-interface RetryableRequest extends InternalAxiosRequestConfig {
-  _retry?: boolean;
-}
 
 const axiosClient = axios.create({
   baseURL:
     "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/",
-  headers: { "Content-Type": "application/json" },
+  headers: { "X-Custom-Header": "foobar", "Content-Type": "application/json" },
 });
 
-let isRefreshing = false;
-let failedQueue: Array<{
-  resolve: (token: string) => void;
-  reject: (error: unknown) => void;
-}> = [];
+axiosClient.interceptors.request.use(
+  (config) => {
+    const token = useAuthStore.getState().accessToken;
 
-const processQueue = (error: unknown, token: string | null = null) => {
-  failedQueue.forEach((p) => (error ? p.reject(error) : p.resolve(token!)));
-  failedQueue = [];
-};
-
-const getStore = () => useAuthStore.getState();
-
-axiosClient.interceptors.request.use((config) => {
-  const token = getStore().accessToken;
-  if (token) config.headers["Authorization"] = `Bearer ${token}`;
-  return config;
-});
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error),
+);
 
 axiosClient.interceptors.response.use(
-  (res) => res,
+  (response) => response,
   async (error) => {
-    const original = error.config as RetryableRequest;
+    const request = error.config;
 
-    if (!original || error.response?.status !== 401 || original._retry) {
+    if (request.url?.includes("/auth/refresh")) {
+      useAuthStore.getState().clearAuth();
       return Promise.reject(error);
     }
 
-    if (isRefreshing) {
-      return new Promise<string>((resolve, reject) =>
-        failedQueue.push({ resolve, reject }),
-      ).then((token) => {
-        original.headers["Authorization"] = `Bearer ${token}`;
-        return axiosClient(original);
-      });
+    if (error.response?.status === 401 && !request._retry) {
+      request._retry = true;
+      try {
+        const { refreshToken, sessionId } = useAuthStore.getState();
+        if (!refreshToken || !sessionId) return Promise.reject(error);
+
+        const { data } = await axiosClient.post<TokenResponseDto>(
+          "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/api/auth/refresh-token",
+          {
+            refreshToken,
+            sessionId,
+          },
+        );
+
+        useAuthStore.getState().setAuth(data);
+        request.headers.Authorization = `Bearer ${data.accessToken}`;
+        return axiosClient(request);
+      } catch (refreshError) {
+        useAuthStore.getState().clearAuth();
+        return Promise.reject(refreshError);
+      }
     }
-
-    original._retry = true;
-    isRefreshing = true;
-
-    try {
-      const { refreshToken, sessionId } = getStore();
-      if (!refreshToken || !sessionId) throw new Error("Brak refresh tokenu");
-
-      const { data } = await axios.post<TokenResponseDto>(
-        "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/api/auth/refresh-token",
-        {
-          refreshToken,
-          sessionId,
-        },
-      );
-
-      getStore().setAuth(data);
-      processQueue(null, data.accessToken);
-
-      original.headers["Authorization"] = `Bearer ${data.accessToken}`;
-      return axiosClient(original);
-    } catch (err) {
-      processQueue(err, null);
-      getStore().clearAuth();
-      window.location.href = "/login";
-      return Promise.reject(err);
-    } finally {
-      isRefreshing = false;
-    }
+    return Promise.reject(error);
   },
 );
 
