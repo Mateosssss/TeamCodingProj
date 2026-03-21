@@ -17,15 +17,18 @@ axiosClient.interceptors.request.use(
     }
     return config;
   },
-  (error) => Promise.reject(error),
+  (error) => {
+    return Promise.reject(error);
+  },
 );
 
 axiosClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    return response;
+  },
   async (error) => {
     const request = error.config;
-
-    if (request.url?.includes("/auth/refresh")) {
+    if (request.url?.includes("/api/auth/refresh-token")) {
       useAuthStore.getState().clearAuth();
       return Promise.reject(error);
     }
@@ -37,7 +40,7 @@ axiosClient.interceptors.response.use(
         if (!refreshToken || !sessionId) return Promise.reject(error);
 
         const { data } = await axiosClient.post<TokenResponseDto>(
-          "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/api/auth/refresh-token",
+          "/api/auth/refresh-token",
           {
             refreshToken,
             sessionId,
