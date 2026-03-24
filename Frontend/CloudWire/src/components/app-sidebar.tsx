@@ -32,23 +32,23 @@ export function AppSidebar() {
     <Sidebar className="text-(--fontColor) shadow-[6px_0_20px_rgba(0,0,0,0.3)] border-r-0!">
       <SidebarContent>
         <SidebarHeader className="flex flex-col p-0 ">
-          <div className="flex items-center border-b p-4 justify-center items-center">
+          <div className="flex border-b p-4 justify-center items-center">
             <img src={LogoImg} alt="CloudWire Logo" className="h-12" />
             <div className="flex flex-col pl-3">
               <span className="font-semibold text-lg leading-tight">
                 CloudWire
               </span>
-              <span className="text-sm text-[var(--blueLight)]">
+              <span className="text-sm text-(--blueLight)">
                 System Dokumentacji
               </span>
             </div>
           </div>
 
           {/* AVATAR */}
-          <div className="flex items-center gap-3 border-b p-4 justify-center items-center">
+          <div className="flex  gap-3 border-b p-4 justify-center items-center">
             <Avatar>
               <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback className="bg-[var(--acent)] text-white">
+              <AvatarFallback className="bg-(--acent) text-white">
                 CN
               </AvatarFallback>
             </Avatar>
@@ -56,7 +56,7 @@ export function AppSidebar() {
               <span className="font-medium text-sm leading-tight">
                 Jan Kowalski
               </span>
-              <span className="text-xs text-[var(--blueLight)]">inwestor</span>
+              <span className="text-xs text-(--blueLight)">inwestor</span>
             </div>
           </div>
         </SidebarHeader>

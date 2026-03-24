@@ -1,14 +1,16 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   InputGroup,
-  InputGroupAddon,
+  // InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
 import {
   MapPin,
   CheckCircle2,
   Sparkles,
-  UserRoundCheck,
+  // UserRoundCheck,
   Hourglass,
   Plus,
 } from "lucide-react";
@@ -16,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/features/SearchBar";
 import { ProjectCard } from "@/components/features/ProjectCard";
 import { useProjects } from "@/hooks/useProjects";
-import { AddProjectModal } from "@/components/features/AddProjectModal";
+// import { AddProjectModal } from "@/components/features/AddProjectModal";
 import { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -109,10 +111,10 @@ function HomePage() {
           </div>
           <div className="">
             <Button
-              onClick={() => setIsAddProjectModalOpen(true)}
+              // onClick={() => setIsAddProjectModalOpen(true)}
               className="cursor-pointer h-14 w-[258px] bg-(--acent)"
             >
-              DODAJ PROJEKT <Plus />{" "}
+              DODAJ PROJEKT <Plus />
             </Button>
           </div>
         </div>
@@ -121,7 +123,7 @@ function HomePage() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${
+              className={`px-6 py-2 rounded-xl text-sm font-bold transition-all  ${
                 activeTab === tab
                   ? "bg-[#4b91b1] text-white shadow-lg"
                   : "text-slate-400 hover:text-white"
@@ -174,16 +176,29 @@ function HomePage() {
           )}
 
           {activeTab === "ZDJĘCIA" && (
-            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white grid grid-cols-3 gap-4 ">
+            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white grid grid-cols-3 gap-4">
             </div>
           )}
 
           {activeTab === "ZESPÓŁ" && (
-            <div className="flex flex-col gap-2">
-              <p className="text-white">
+            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white flex flex-col gap-4">
+              <span className="text-white">
                 Lista serwisantów przypisanych do projektu:
-              </p>
-              {/* Tutaj lista osób */}
+              </span>
+                   <div className="flex  gap-4 p-4 justify-start items-center">
+            <Avatar>
+              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarFallback className="bg-(--acent) text-white">
+                CN
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="font-medium text-sm leading-tight">
+                Jan Kowalski
+              </span>
+              <span className="text-xs text-(--blueLight)">Serwisant, tel 123 456 789 </span>
+            </div>
+          </div>
             </div>
           )}
         </div>
