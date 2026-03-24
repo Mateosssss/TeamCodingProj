@@ -30,7 +30,7 @@ class LoginViewModel(
 
             result.fold(
                 onSuccess = { response ->
-                    tokenProvider.saveTokens(response.accessToken, response.refreshToken)
+                    tokenProvider.saveTokensAndSessionId(response.accessToken, response.refreshToken, response.sessionId)
                     _state.value = _state.value.copy(isLoading = false, isLoginSuccessful = true)
                 },
                 onFailure = { exception ->

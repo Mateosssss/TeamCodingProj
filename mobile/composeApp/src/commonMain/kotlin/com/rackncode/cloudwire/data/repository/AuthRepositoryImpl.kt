@@ -10,7 +10,7 @@ class AuthRepositoryImpl(
 ) : AuthRepository{
     override suspend fun login(email: String, password: String): Result<TokenResponse> {
         return try {
-            val requestDto = LoginRequestDto(email, password)
+            val requestDto = LoginRequestDto(email, password, 1)
             val responseDto = service.login(requestDto)
 
             Result.success(responseDto)

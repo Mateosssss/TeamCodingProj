@@ -11,13 +11,13 @@ import io.ktor.http.isSuccess
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class LoginRequestDto(val email: String, val password: String)
+data class LoginRequestDto(val email: String, val password: String, val deviceType: Int)
 
 class AuthApiService(
     private val client: HttpClient
 ) {
     suspend fun login(request: LoginRequestDto) : TokenResponse{
-        val response: HttpResponse =  client.post("auth/login"){
+        val response: HttpResponse = client.post("auth/login"){
             setBody(request)
         }
 
