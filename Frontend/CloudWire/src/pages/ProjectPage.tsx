@@ -1,5 +1,10 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import {
   MapPin,
   CheckCircle2,
   Sparkles,
@@ -13,6 +18,7 @@ import { ProjectCard } from "@/components/features/ProjectCard";
 import { useProjects } from "@/hooks/useProjects";
 import { AddProjectModal } from "@/components/features/AddProjectModal";
 import { useState } from "react";
+import { Textarea } from "@/components/ui/textarea";
 
 const infobox = [
   {
@@ -42,6 +48,23 @@ const infobox = [
 ];
 
 const tabs = ["POZIOMY", "INFORMACJE", "ZDJĘCIA", "ZESPÓŁ"] as const;
+
+const inputInfo = [
+  {
+  labelName: "Data rozpoczęcia", placeholderName: "05.01.2026"
+},
+{labelName: "Ulica, nr", placeholderName: "ul. Kwiatowa 1"},   {
+  labelName: "Miasto", placeholderName: "Gdańsk"
+},
+  {
+  labelName: "Klient", placeholderName: "NEUCA S.A."
+},
+  {
+  labelName: "Nazwa", placeholderName: "Świat Zdrowia"
+},
+  {
+  labelName: "Kontakt", placeholderName: "05.01.2626"
+},]
 
 function HomePage() {
   const [activeTab, setActiveTab] = useState<
@@ -93,7 +116,7 @@ function HomePage() {
             </Button>
           </div>
         </div>
-        <div className="flex bg-[#1e293b]/50 p-1 rounded-2xl w-fit mb-6">
+        <div className="flex bg-[#1e293b]/50 p-1 rounded-2xl mt-6 h-15 gap-4 mb-6">
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -109,12 +132,8 @@ function HomePage() {
           ))}
         </div>
         <div className="mt-4">
-          {activeTab === "POZIOMY" && <ul className="flex flex-col gap-4"></ul>}
-
-          {activeTab === "INFORMACJE" && (
-            <div className="bg-[#1e293b] p-8 rounded-2xl text-white">
-              <h2 className="text-xl mb-4">Szczegóły projektu</h2>
-              <div className="">
+          {activeTab === "POZIOMY" &&  (
+            <div className="flex flex-col gap-4">
                 {projects.map((project) => (
                   <ProjectCard
                     key={project.id}
@@ -123,11 +142,40 @@ function HomePage() {
                   />
                 ))}
               </div>
+          )}
+
+          {activeTab === "INFORMACJE" && (
+            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white">
+              <div className="
+              ">
+                {inputInfo.map((inputI) => (
+                       <div className="flex flex-col gap-1.5">
+              <label className="text-[14px] text-slate-300 ml-1">
+                  {inputI.labelName}
+              </label>
+              <InputGroup className="bg-(--acent)/30 border-0 h-11 w-full rounded-xl">
+                <InputGroupInput
+                  className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  placeholder={inputI.placeholderName}
+                  type="text"
+                />
+              </InputGroup>
+            </div>
+                ))}
+              </div>
+                  <div className="mt-6 flex flex-col gap-1.5">
+          <label className="text-[14px] text-slate-300 ml-1">Opis</label>
+          <Textarea
+            className="bg-[#1e293b] border-0 rounded-[14px] resize-none min-h-[140px] p-4 text-(--fontColor) placeholder:text-(--fontColor)/60 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
+            placeholder="Wprowadź Opis..."
+          />
+        </div>
             </div>
           )}
 
           {activeTab === "ZDJĘCIA" && (
-            <div className="grid grid-cols-3 gap-4"></div>
+            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white grid grid-cols-3 gap-4 ">
+            </div>
           )}
 
           {activeTab === "ZESPÓŁ" && (
