@@ -12,5 +12,7 @@ namespace ProjektZespołówka.Models
         public string? Type { get; set; }
         public int PortNumber { get; set; }
         public string? Position { get; set; }
+
+        public NetworkRack NetworkRack { get; set; } = null!;
     }
 }

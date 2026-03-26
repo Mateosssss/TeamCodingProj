@@ -15,5 +15,7 @@ namespace ProjektZespołówka.Models
         public string ContactEmail { get; set; } = null!;
         public string ContactPhone { get; set; } = null!;
         public DateTime createdAt { get; set; } = DateTime.UtcNow;
+
+        public ICollection<Project> Projects { get; set; } = new List<Project>();
     }
 }

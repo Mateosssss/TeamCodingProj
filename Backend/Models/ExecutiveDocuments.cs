@@ -11,6 +11,8 @@ namespace ProjektZespołówka.Models
         public Guid ProjectId { get; set; }
         public Guid DocumentId { get; set; }
         public DateTime UploadedAt { get; set; }
-        public Guid RecipientId { get; set; }
+        public string RecipientId { get; set; } //Guid
+
+        public Project Project { get; set; } = null!;
     }
 }

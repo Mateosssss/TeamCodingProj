@@ -14,9 +14,17 @@ namespace ProjektZespołówka.Models
         public string? TechnicalName { get; set; }
         public int OutletCount { get; set; } 
         public OutletType Type { get; set; }
-        public Guid NearPhotoId { get; set; }   
-        public Guid FarPhotoId { get; set; }
+        public string? EndDeviceDescription { get; set; }
+        public string? NearPhotoId { get; set; } //Guid
+        public string? FarPhotoId { get; set; } //Guid
         public OutletStatus Status { get; set; }
         public DateTime InstallationDate { get; set; }
+
+        public Room Room { get; set; } = null!;
+        public User ServedBy { get; set; } = null!;
+        public FileAttachment? NearPhoto { get; set; }
+        public FileAttachment? FarPhoto { get; set; }
+        public ICollection<Measurments> Measurements { get; set; } = new List<Measurments>();
+        public ICollection<OutletStages> WorkStages { get; set; } = new List<OutletStages>();
     }
 }

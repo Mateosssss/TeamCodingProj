@@ -94,6 +94,7 @@ namespace ProjektZespołówka.Data
                 Id = projectId,
                 Title = "Instalacja sieci strukturalnej - Biurowiec Galaxy",
                 Description = "Kompleksowa instalacja sieci LAN w biurowcu",
+                Address = "ul. Biznesowa 123, 00-001 Warszawa",      
                 ContactPhone = "+48 22 987 6543",
                 ContactEmail = "projekt@galaxy.pl",
                 Status = Helpers.ProjectStatus.InProgress,
@@ -135,6 +136,7 @@ namespace ProjektZespołówka.Data
                 LevelNumber = 1,
                 TechnicalDescription = "Parter - strefa recepcyjna i biurowa",
                 CableType = "CAT6A UTP",
+                NVP = "0.69",                           
                 LevelPlanFileAttachmentId = Guid.NewGuid().ToString(),
                 CreatedAt = DateTime.UtcNow
             };
@@ -153,21 +155,20 @@ namespace ProjektZespołówka.Data
                 {
                     Id = room1Id,
                     LevelId = levelId,
-                    Number = 101,
+                    Number = "101",                             
                     TechnicalName = "Biuro open-space",
                     TechnicalCode = "BIURO-OS-101",
-                    OutletCount = 24,
                     CoordinatesOnPlan = "{\"x\": 120, \"y\": 150, \"width\": 400, \"height\": 300}",
-                    Description = "Główne biuro pracownicze"
+                    Description = "Główne biuro pracownicze",
+                    InstallationWorkDescription = "Okablowanie biurowe"   
                 },
                 new Room
                 {
                     Id = room2Id,
                     LevelId = levelId,
-                    Number = 102,
+                    Number = "102",                             
                     TechnicalName = "Sala konferencyjna",
                     TechnicalCode = "SALA-KONF-102",
-                    OutletCount = 12,
                     CoordinatesOnPlan = "{\"x\": 600, \"y\": 150, \"width\": 500, \"height\": 400}",
                     Description = "Sala na spotkania i prezentacje"
                 },
@@ -175,10 +176,9 @@ namespace ProjektZespołówka.Data
                 {
                     Id = room3Id,
                     LevelId = levelId,
-                    Number = 103,
+                    Number = "103",                            
                     TechnicalName = "Serwerownia",
                     TechnicalCode = "SERWER-103",
-                    OutletCount = 8,
                     CoordinatesOnPlan = "{\"x\": 50, \"y\": 500, \"width\": 300, \"height\": 250}",
                     Description = "Pomieszczenie techniczne z szafami rack"
                 }
@@ -201,10 +201,11 @@ namespace ProjektZespołówka.Data
                     ServedById = technician1Id,
                     TechnicalName = "GN-101-01",
                     OutletCount = 1,
-                    Type = Helpers.OutletType.Data,
-                    NearPhotoId = Guid.NewGuid(),
-                    FarPhotoId = Guid.NewGuid(),
-                    Status = Helpers.OutletStatus.Active,
+                    Type = Helpers.OutletType.Data,                       
+                    EndDeviceDescription = "AP01 - Access Point",        
+                    NearPhotoId = "https://example.com/photo1_near.jpg",
+                    FarPhotoId = "https://example.com/photo1_far.jpg",   
+                    Status = Helpers.OutletStatus.Active,               
                     InstallationDate = DateTime.UtcNow.AddDays(-5)
                 },
                 new Outlet
@@ -214,10 +215,11 @@ namespace ProjektZespołówka.Data
                     ServedById = technician2Id,
                     TechnicalName = "GN-101-02",
                     OutletCount = 1,
-                    Type = Helpers.OutletType.Telephone,
-                    NearPhotoId = Guid.NewGuid(),
-                    FarPhotoId = Guid.NewGuid(),
-                    Status = Helpers.OutletStatus.UnderMaintenance,
+                    Type = Helpers.OutletType.Telephone,               
+                    EndDeviceDescription = "Telefon IP",                 
+                    NearPhotoId = "https://example.com/photo2_near.jpg",
+                    FarPhotoId = "https://example.com/photo2_far.jpg",
+                    Status = Helpers.OutletStatus.UnderMaintenance,            
                     InstallationDate = DateTime.UtcNow.AddDays(-3)
                 },
                 new Outlet
@@ -228,8 +230,9 @@ namespace ProjektZespołówka.Data
                     TechnicalName = "GN-102-01",
                     OutletCount = 1,
                     Type = Helpers.OutletType.Data,
-                    NearPhotoId = Guid.NewGuid(),
-                    FarPhotoId = Guid.NewGuid(),
+                    EndDeviceDescription = "Projektor",
+                    NearPhotoId = "https://example.com/photo3_near.jpg",
+                    FarPhotoId = "https://example.com/photo3_far.jpg",
                     Status = Helpers.OutletStatus.Active,
                     InstallationDate = DateTime.UtcNow.AddDays(-2)
                 }
@@ -246,7 +249,7 @@ namespace ProjektZespołówka.Data
                     Id = Guid.NewGuid(),
                     OutletId = outlet1Id,
                     ServiceWorkerId = technician1Id,
-                    AttachmentId = Guid.NewGuid(),
+                    AttachmentId = "https://example.com/report1.pdf",  
                     Type = Helpers.MeasurementType.Correct,
                     TechnicalDetails = "{\"dlugosc\": \"45.5m\", \"tłumienność\": \"21.3dB\", \"test\": \"PASS\"}",
                     MeasuredAt = DateTime.UtcNow.AddDays(-1),
@@ -257,7 +260,7 @@ namespace ProjektZespołówka.Data
                     Id = Guid.NewGuid(),
                     OutletId = outlet2Id,
                     ServiceWorkerId = technician2Id,
-                    AttachmentId = Guid.NewGuid(),
+                    AttachmentId = "https://example.com/report2.pdf",
                     Type = Helpers.MeasurementType.With_Error_Margin,
                     TechnicalDetails = "{\"dlugosc\": \"48.2m\", \"tłumienność\": \"24.1dB\", \"test\": \"MARGINAL\"}",
                     MeasuredAt = DateTime.UtcNow.AddHours(-6),
@@ -277,9 +280,9 @@ namespace ProjektZespołówka.Data
                 Model = "APC NetShelter SX 42U",
                 Size = "42U",
                 Location = "Serwerownia, pokój 103",
-                FrontViewImageId = Guid.NewGuid(),
-                RearViewImageId = Guid.NewGuid(),
-                SideViewImageId = Guid.NewGuid(),
+                FrontViewImageId = "https://example.com/rack_front.jpg",  
+                RearViewImageId = "https://example.com/rack_rear.jpg",
+                SideViewImageId = "https://example.com/rack_side.jpg",
                 InstallationDate = DateTime.UtcNow.AddDays(-10)
             };
 
@@ -358,7 +361,7 @@ namespace ProjektZespołówka.Data
                     AssignedUserId = technician2Id,
                     Deadline = DateTime.UtcNow.AddDays(30),
                     Status = Helpers.WorkStatus.NotStarted,
-                    StartedAt = DateTime.UtcNow.AddDays(15),
+                    StartedAt = null,                                    
                     CompletedAt = null
                 }
             };
@@ -442,7 +445,7 @@ namespace ProjektZespołówka.Data
                     ProjectId = projectId,
                     DocumentId = Guid.NewGuid(),
                     UploadedAt = DateTime.UtcNow.AddDays(-20),
-                    RecipientId = Guid.NewGuid() 
+                    RecipientId = "inwestor"                           
                 }
             };
 
