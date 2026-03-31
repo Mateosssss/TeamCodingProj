@@ -114,11 +114,11 @@ if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseCors("AllowAll");
 
 app.MapControllers();
 
