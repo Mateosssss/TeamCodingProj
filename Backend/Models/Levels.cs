@@ -12,7 +12,11 @@ namespace ProjektZespołówka.Models
         public int LevelNumber { get; set; }
         public string TechnicalDescription { get; set; } = null!;
         public string CableType { get; set; } = null!;
+        public string NVP { get; set; } = null!;
         public string? LevelPlanFileAttachmentId { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public Project Project { get; set; } = null!;
+        public ICollection<Room> Rooms { get; set; } = new List<Room>();
     }
 }

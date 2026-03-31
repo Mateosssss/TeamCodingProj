@@ -11,6 +11,7 @@ namespace ProjektZespołówka.Models
         {
             ServiceWorker,
             Manager,
+            Technician, //Wykonawca
             Investor,
             Admin
         }
@@ -20,7 +21,8 @@ namespace ProjektZespołówka.Models
             InProgress,
             Completed,
             OnHold,
-            Cancelled
+            Cancelled,
+            Accepted
         }
         public enum OutletType
         {
@@ -51,7 +53,10 @@ namespace ProjektZespołówka.Models
         {
             NotStarted,
             InProgress,
+            ReadyForVerification,
+            ReadyForAcceptance,
             Completed,
+            RequiresCorrections,
             Delayed
         }
         public enum EntityType
@@ -65,7 +70,7 @@ namespace ProjektZespołówka.Models
         public enum CommentStatus
         {
             Open,
-            Resolved,
+            InProgress,
             Closed
         }
     }

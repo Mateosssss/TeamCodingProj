@@ -1,7 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Data"
+    "\\Data",
+    "\\Migrations",
+    "\\Models"
   ],
   "SelectedNode": "\\appsettings.json",
   "PreviewInSolutionExplorer": false

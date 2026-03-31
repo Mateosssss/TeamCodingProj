@@ -14,5 +14,7 @@ namespace ProjektZespołówka.Models
         public Guid FileAttachmentId { get; set; }
         public Guid UploadedByUserId { get; set; }
         public DateTime UploadedAt { get; set; }
+
+        public User UploadedBy { get; set; } = null!;
     }
 }

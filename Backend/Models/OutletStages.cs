@@ -9,5 +9,8 @@ namespace ProjektZespołówka.Models
     {
         public Guid WorkStageId { get; set; }
         public Guid OutletId { get; set; }
+
+        public WorkStages WorkStage { get; set; } = null!;
+        public Outlet Outlet { get; set; } = null!;
     }
 }

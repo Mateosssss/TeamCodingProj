@@ -26,7 +26,7 @@ namespace ProjektZespołówka.Data
         public DbSet<ExecutiveDocuments> ExecutiveDocuments { get; set; }
         public DbSet<Comments> Comments { get; set; }
         public DbSet<Addons> Addons { get; set; }
-        public DbSet<Session> Sessions { get; set; }
+        public DbSet<Session> Sessions {  get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -37,16 +37,18 @@ namespace ProjektZespołówka.Data
                 entity.Property(s => s.SessionId).HasColumnName("session_id");
                 entity.Property(s => s.UserId).HasColumnName("user_id");
                 entity.Property(s => s.RefreshToken).HasColumnName("token").HasColumnType("nvarchar(max)");
+
                 entity.Property(s => s.CreatedAt).HasColumnName("created_at");
                 entity.Property(s => s.ExpiresAt).HasColumnName("expires_at");
-                entity.HasOne<User>(s => s.User)
+
+                entity.HasOne(s => s.User)
                     .WithMany(u => u.Sessions)
                     .HasForeignKey(s => s.UserId)
                     .OnDelete(DeleteBehavior.NoAction);
             });
+
             modelBuilder.Entity<User>(entity =>
              {
-                 // Mapujemy Twoją klasę User do Twojej tabeli "Użytkownicy"
                  entity.ToTable("Użytkownicy");
 
                  entity.Property(u => u.Id).HasColumnName("id");
@@ -84,26 +86,26 @@ namespace ProjektZespołówka.Data
                 entity.Property(p => p.ContactPhone).HasColumnName("dane_adresowe").HasMaxLength(200);
                 entity.Property(p => p.ContactEmail).HasColumnName("dane_kontaktowe").HasMaxLength(200);
                 entity.Property(p => p.Status).HasColumnName("status_projektu").HasMaxLength(20);
+                entity.Property(l => l.ContactPhone).HasColumnName("contact_phone").HasMaxLength(20);
                 entity.Property(p => p.ManagerId).HasColumnName("kierownik_id");
                 entity.Property(p => p.InvestorId).HasColumnName("inwestor_id");
                 entity.Property(p => p.CreatedAt).HasColumnName("data_utworzenia");
                 entity.Property(p => p.LocationId).HasColumnName("lokalizacja_id");
 
-                // tbd - wlasciwosci do dodania
-                //entity.HasOne(p => (User)null) // Manager 
-                //    .WithMany()
-                //    .HasForeignKey(p => p.ManagerId)
-                //    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(p => p.Manager)
+                    .WithMany(u => u.ManagedProjects)
+                    .HasForeignKey(p => p.ManagerId)
+                    .OnDelete(DeleteBehavior.Restrict);
 
-                //entity.HasOne(p => (User)null) // Investor 
-                //    .WithMany()
-                //    .HasForeignKey(p => p.InvestorId)
-                //    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(p => p.Investor)
+                    .WithMany(u => u.InvestedProjects)
+                    .HasForeignKey(p => p.InvestorId)
+                    .OnDelete(DeleteBehavior.Restrict);
 
-                //entity.HasOne(p => (Localization)null) // 
-                //    .WithMany()
-                //    .HasForeignKey(p => p.LocationId)
-                //    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(p => p.Location)
+                    .WithMany(l => l.Projects)
+                    .HasForeignKey(p => p.LocationId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<ServiceWorkerInProject>(entity =>
@@ -113,6 +115,16 @@ namespace ProjektZespołówka.Data
                 entity.Property(sw => sw.ProjectId).HasColumnName("projekt_id");
                 entity.Property(sw => sw.ServiceWorkerId).HasColumnName("serwisant_id");
                 entity.Property(sw => sw.AssignedAt).HasColumnName("data_przypisania");
+
+                entity.HasOne(sw => sw.Project)
+                    .WithMany(p => p.ServiceWorkers)
+                    .HasForeignKey(sw => sw.ProjectId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(sw => sw.ServiceWorker)
+                    .WithMany(u => u.AssignedProjects)
+                    .HasForeignKey(sw => sw.ServiceWorkerId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Levels>(entity =>
@@ -124,8 +136,14 @@ namespace ProjektZespołówka.Data
                 entity.Property(l => l.LevelNumber).HasColumnName("numer");
                 entity.Property(l => l.TechnicalDescription).HasColumnName("oznaczenie_techniczne").HasMaxLength(150);
                 entity.Property(l => l.CableType).HasColumnName("kat_rodzajKabla").HasMaxLength(150);
+                entity.Property(l => l.NVP).HasColumnName("nvp").HasMaxLength(50);
                 entity.Property(l => l.LevelPlanFileAttachmentId).HasColumnName("plik_rzutu_url").HasMaxLength(500);
                 entity.Property(l => l.CreatedAt).HasColumnName("data_dodania");
+
+                entity.HasOne(l => l.Project)
+                    .WithMany(p => p.Levels)
+                    .HasForeignKey(l => l.ProjectId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Room>(entity =>
@@ -139,6 +157,12 @@ namespace ProjektZespołówka.Data
                 entity.Property(r => r.TechnicalCode).HasColumnName("oznaczenie_techniczne").HasMaxLength(150);
                 entity.Property(r => r.CoordinatesOnPlan).HasColumnName("współrzędne_na_rzucie");
                 entity.Property(r => r.Description).HasColumnName("opis");
+                entity.Property(r => r.InstallationWorkDescription).HasColumnName("opis_prac_instalacyjnych");
+
+                entity.HasOne(r => r.Level)
+                   .WithMany(l => l.Rooms)
+                   .HasForeignKey(r => r.LevelId)
+                   .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Outlet>(entity =>
@@ -151,12 +175,23 @@ namespace ProjektZespołówka.Data
                 entity.Property(o => o.TechnicalName).HasColumnName("oznaczenie_techniczne").HasMaxLength(50);
                 entity.Property(o => o.OutletCount).HasColumnName("liczba_gniazd");
                 entity.Property(o => o.Type).HasColumnName("typ_gniazda").HasMaxLength(20);
+                entity.Property(o => o.EndDeviceDescription).HasColumnName("urządzenia_końcowe").HasMaxLength(200);
                 entity.Property(o => o.NearPhotoId).HasColumnName("zdjęcie_zbiżenie_url").HasMaxLength(500);
                 entity.Property(o => o.FarPhotoId).HasColumnName("zdjęcie_odległość_url").HasMaxLength(500);
                 entity.Property(o => o.InstallationDate).HasColumnName("data_instalacji");
                 entity.Property(o => o.Status).HasColumnName("status").HasMaxLength(20);
 
                 entity.HasIndex(o => o.TechnicalName).IsUnique();
+
+                entity.HasOne(o => o.Room)
+                   .WithMany(r => r.Outlets)
+                   .HasForeignKey(o => o.RoomId)
+                   .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(o => o.ServedBy)
+                    .WithMany(u => u.ServedOutlets)
+                    .HasForeignKey(o => o.ServedById)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Measurments>(entity =>
@@ -171,6 +206,16 @@ namespace ProjektZespołówka.Data
                 entity.Property(m => m.TechnicalDetails).HasColumnName("parametry_techniczne");
                 entity.Property(m => m.MeasuredAt).HasColumnName("data_pomiaru");
                 entity.Property(m => m.Certification).HasColumnName("status_certyfikacji").HasMaxLength(20);
+
+                entity.HasOne(m => m.Outlet)
+                    .WithMany(o => o.Measurements)
+                    .HasForeignKey(m => m.OutletId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(m => m.ServiceWorker)
+                    .WithMany(u => u.Measurements)
+                    .HasForeignKey(m => m.ServiceWorkerId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<NetworkRack>(entity =>
@@ -187,6 +232,10 @@ namespace ProjektZespołówka.Data
                 entity.Property(nr => nr.SideViewImageId).HasColumnName("zdjęcie_bok_url").HasMaxLength(500);
                 entity.Property(nr => nr.InstallationDate).HasColumnName("data_montażu");
 
+                entity.HasOne(nr => nr.Project)
+                   .WithMany(p => p.NetworkRacks)
+                   .HasForeignKey(nr => nr.ProjectId)
+                   .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<RackPanel>(entity =>
@@ -198,6 +247,11 @@ namespace ProjektZespołówka.Data
                 entity.Property(rp => rp.Type).HasColumnName("typ").HasMaxLength(100);
                 entity.Property(rp => rp.PortNumber).HasColumnName("liczba_portów");
                 entity.Property(rp => rp.Position).HasColumnName("pozycja").HasMaxLength(50);
+
+                entity.HasOne(rp => rp.NetworkRack)
+                    .WithMany(nr => nr.Panels)
+                    .HasForeignKey(rp => rp.NetworkRackId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<WorkStages>(entity =>
@@ -213,6 +267,16 @@ namespace ProjektZespołówka.Data
                 entity.Property(ws => ws.Status).HasColumnName("status").HasMaxLength(30);
                 entity.Property(ws => ws.StartedAt).HasColumnName("data_rozpoczęcia");
                 entity.Property(ws => ws.CompletedAt).HasColumnName("data_zakończenia");
+
+                entity.HasOne(ws => ws.Project)
+                    .WithMany(p => p.WorkStages)
+                    .HasForeignKey(ws => ws.ProjectId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(ws => ws.AssignedUser)
+                    .WithMany(u => u.AssignedStages)
+                    .HasForeignKey(ws => ws.AssignedUserId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<RoomStages>(entity =>
@@ -221,6 +285,16 @@ namespace ProjektZespołówka.Data
                 entity.HasKey(rs => new { rs.WorkStageId, rs.RoomId });
                 entity.Property(rs => rs.WorkStageId).HasColumnName("etap_id");
                 entity.Property(rs => rs.RoomId).HasColumnName("pomieszczenie_id");
+
+                entity.HasOne(rs => rs.WorkStage)
+                    .WithMany(ws => ws.RoomStages)
+                    .HasForeignKey(rs => rs.WorkStageId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(rs => rs.Room)
+                    .WithMany(r => r.WorkStages)
+                    .HasForeignKey(rs => rs.RoomId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<OutletStages>(entity =>
@@ -229,6 +303,16 @@ namespace ProjektZespołówka.Data
                 entity.HasKey(os => new { os.WorkStageId, os.OutletId });
                 entity.Property(os => os.WorkStageId).HasColumnName("etap_id");
                 entity.Property(os => os.OutletId).HasColumnName("gniazdo_id");
+
+                entity.HasOne(os => os.WorkStage)
+                    .WithMany(ws => ws.OutletStages)
+                    .HasForeignKey(os => os.WorkStageId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(os => os.Outlet)
+                    .WithMany(o => o.WorkStages)
+                    .HasForeignKey(os => os.OutletId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Comments>(entity =>
@@ -242,6 +326,11 @@ namespace ProjektZespołówka.Data
                 entity.Property(c => c.Content).HasColumnName("treść");
                 entity.Property(c => c.Status).HasColumnName("status").HasMaxLength(20);
                 entity.Property(c => c.CreatedAt).HasColumnName("data_dodania");
+
+                entity.HasOne(c => c.Author)
+                    .WithMany(u => u.Comments)
+                    .HasForeignKey(c => c.AuthorId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Addons>(entity =>
@@ -254,6 +343,11 @@ namespace ProjektZespołówka.Data
                 entity.Property(a => a.FileAttachmentId).HasColumnName("plik_url").HasMaxLength(500);
                 entity.Property(a => a.UploadedByUserId).HasColumnName("dodane_przez");
                 entity.Property(a => a.UploadedAt).HasColumnName("data_dodania");
+
+                entity.HasOne(a => a.UploadedBy)
+                    .WithMany(u => u.UploadedAddons)
+                    .HasForeignKey(a => a.UploadedByUserId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<ExecutiveDocuments>(entity =>
@@ -265,10 +359,15 @@ namespace ProjektZespołówka.Data
                 entity.Property(ed => ed.DocumentId).HasColumnName("plik_pdf_url").HasMaxLength(500);
                 entity.Property(ed => ed.UploadedAt).HasColumnName("data_wygenerowania");
                 entity.Property(ed => ed.RecipientId).HasColumnName("odbiorca").HasMaxLength(100);
+
+                entity.HasOne(ed => ed.Project)
+                    .WithMany(p => p.ExecutiveDocuments)
+                    .HasForeignKey(ed => ed.ProjectId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
 
-            modelBuilder.Entity<User>().ToTable("Użytkownicy");
+            //modelBuilder.Entity<User>().ToTable("Użytkownicy");
             modelBuilder.Entity<IdentityRole<Guid>>().ToTable("Role");
             modelBuilder.Entity<IdentityUserRole<Guid>>().ToTable("Użytkownicy_Role");
             modelBuilder.Entity<IdentityUserClaim<Guid>>().ToTable("Użytkownicy_Claims");

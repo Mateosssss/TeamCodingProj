@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260317154105_Inital")]
-    partial class Inital
+    [Migration("20260326155007_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -187,6 +187,8 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UploadedByUserId");
+
                     b.ToTable("Załączniki", (string)null);
                 });
 
@@ -225,6 +227,8 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AuthorId");
+
                     b.ToTable("Uwagi", (string)null);
                 });
 
@@ -244,9 +248,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("projekt_id");
 
-                    b.Property<Guid>("RecipientId")
+                    b.Property<string>("RecipientId")
+                        .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("odbiorca");
 
                     b.Property<DateTime>("UploadedAt")
@@ -255,7 +260,48 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ProjectId");
+
                     b.ToTable("Dokumenty_wykonawcze", (string)null);
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.FileAttachment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("Size")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UploadedById")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("UploadedById1")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UploadedById1");
+
+                    b.ToTable("FileAttachment");
                 });
 
             modelBuilder.Entity("ProjektZespołówka.Models.Levels", b =>
@@ -284,6 +330,12 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_rzutu_url");
 
+                    b.Property<string>("NVP")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("nvp");
+
                     b.Property<Guid>("ProjectId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("projekt_id");
@@ -295,6 +347,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("oznaczenie_techniczne");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
 
                     b.ToTable("Poziomy", (string)null);
                 });
@@ -351,9 +405,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("AttachmentId")
+                    b.Property<string>("AttachmentId")
+                        .IsRequired()
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_raportu_url");
 
                     b.Property<int>("Certification")
@@ -384,6 +439,10 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("OutletId");
+
+                    b.HasIndex("ServiceWorkerId");
+
                     b.ToTable("Pomiary", (string)null);
                 });
 
@@ -394,9 +453,9 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("FrontViewImageId")
+                    b.Property<string>("FrontViewImageId")
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_przód_url");
 
                     b.Property<DateTime>("InstallationDate")
@@ -416,14 +475,14 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("projekt_id");
 
-                    b.Property<Guid>("RearViewImageId")
+                    b.Property<string>("RearViewImageId")
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_tył_url");
 
-                    b.Property<Guid>("SideViewImageId")
+                    b.Property<string>("SideViewImageId")
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_bok_url");
 
                     b.Property<string>("Size")
@@ -432,6 +491,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("rozmiar");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
 
                     b.ToTable("Szafy_sieciowe", (string)null);
                 });
@@ -443,19 +504,30 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("FarPhotoId")
+                    b.Property<string>("EndDeviceDescription")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("urządzenia_końcowe");
+
+                    b.Property<string>("FarPhotoId")
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_odległość_url");
+
+                    b.Property<int?>("FarPhotoId1")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("InstallationDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("data_instalacji");
 
-                    b.Property<Guid>("NearPhotoId")
+                    b.Property<string>("NearPhotoId")
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_zbiżenie_url");
+
+                    b.Property<int?>("NearPhotoId1")
+                        .HasColumnType("int");
 
                     b.Property<int>("OutletCount")
                         .HasColumnType("int")
@@ -486,6 +558,14 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FarPhotoId1");
+
+                    b.HasIndex("NearPhotoId1");
+
+                    b.HasIndex("RoomId");
+
+                    b.HasIndex("ServedById");
+
                     b.HasIndex("TechnicalName")
                         .IsUnique()
                         .HasFilter("[oznaczenie_techniczne] IS NOT NULL");
@@ -505,6 +585,8 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("WorkStageId", "OutletId");
 
+                    b.HasIndex("OutletId");
+
                     b.ToTable("Etapy_gniazda", (string)null);
                 });
 
@@ -515,6 +597,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ContactEmail")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -523,9 +609,9 @@ namespace ProjektZespołówka.Migrations
 
                     b.Property<string>("ContactPhone")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
-                        .HasColumnName("dane_adresowe");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("contact_phone");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2")
@@ -562,6 +648,12 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("InvestorId");
+
+                    b.HasIndex("LocationId");
+
+                    b.HasIndex("ManagerId");
+
                     b.ToTable("Projekty", (string)null);
                 });
 
@@ -592,6 +684,8 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("NetworkRackId");
+
                     b.ToTable("Panele_szaf", (string)null);
                 });
 
@@ -610,13 +704,18 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("opis");
 
+                    b.Property<string>("InstallationWorkDescription")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("opis_prac_instalacyjnych");
+
                     b.Property<Guid>("LevelId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("pietro_id");
 
-                    b.Property<int>("Number")
+                    b.Property<string>("Number")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("int")
+                        .HasColumnType("nvarchar(50)")
                         .HasColumnName("nr_pomieszczenia");
 
                     b.Property<int>("OutletCount")
@@ -634,6 +733,8 @@ namespace ProjektZespołówka.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("LevelId");
+
                     b.ToTable("Pomieszczenia", (string)null);
                 });
 
@@ -648,6 +749,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("pomieszczenie_id");
 
                     b.HasKey("WorkStageId", "RoomId");
+
+                    b.HasIndex("RoomId");
 
                     b.ToTable("Etapy_pomieszczenia", (string)null);
                 });
@@ -667,6 +770,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("data_przypisania");
 
                     b.HasKey("ProjectId", "ServiceWorkerId");
+
+                    b.HasIndex("ServiceWorkerId");
 
                     b.ToTable("Serwisanci_w_projektach", (string)null);
                 });
@@ -690,7 +795,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("expires_at");
 
                     b.Property<string>("RefreshToken")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("token");
 
@@ -833,7 +937,7 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("nazwa");
 
-                    b.Property<DateTime>("StartedAt")
+                    b.Property<DateTime?>("StartedAt")
                         .HasColumnType("datetime2")
                         .HasColumnName("data_rozpoczęcia");
 
@@ -843,6 +947,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("status");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssignedUserId");
+
+                    b.HasIndex("ProjectId");
 
                     b.ToTable("Etapy_prac", (string)null);
                 });
@@ -898,6 +1006,226 @@ namespace ProjektZespołówka.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("ProjektZespołówka.Models.Addons", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", "UploadedBy")
+                        .WithMany("UploadedAddons")
+                        .HasForeignKey("UploadedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("UploadedBy");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Comments", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", "Author")
+                        .WithMany("Comments")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.ExecutiveDocuments", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Project", "Project")
+                        .WithMany("ExecutiveDocuments")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.FileAttachment", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", "UploadedBy")
+                        .WithMany()
+                        .HasForeignKey("UploadedById1");
+
+                    b.Navigation("UploadedBy");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Levels", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Project", "Project")
+                        .WithMany("Levels")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Measurments", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Outlet", "Outlet")
+                        .WithMany("Measurements")
+                        .HasForeignKey("OutletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.User", "ServiceWorker")
+                        .WithMany("Measurements")
+                        .HasForeignKey("ServiceWorkerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Outlet");
+
+                    b.Navigation("ServiceWorker");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.NetworkRack", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Project", "Project")
+                        .WithMany("NetworkRacks")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Outlet", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.FileAttachment", "FarPhoto")
+                        .WithMany()
+                        .HasForeignKey("FarPhotoId1");
+
+                    b.HasOne("ProjektZespołówka.Models.FileAttachment", "NearPhoto")
+                        .WithMany()
+                        .HasForeignKey("NearPhotoId1");
+
+                    b.HasOne("ProjektZespołówka.Models.Room", "Room")
+                        .WithMany("Outlets")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.User", "ServedBy")
+                        .WithMany("ServedOutlets")
+                        .HasForeignKey("ServedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FarPhoto");
+
+                    b.Navigation("NearPhoto");
+
+                    b.Navigation("Room");
+
+                    b.Navigation("ServedBy");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.OutletStages", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Outlet", "Outlet")
+                        .WithMany("WorkStages")
+                        .HasForeignKey("OutletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.WorkStages", "WorkStage")
+                        .WithMany("OutletStages")
+                        .HasForeignKey("WorkStageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Outlet");
+
+                    b.Navigation("WorkStage");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Project", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", "Investor")
+                        .WithMany("InvestedProjects")
+                        .HasForeignKey("InvestorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.Localization", "Location")
+                        .WithMany("Projects")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.User", "Manager")
+                        .WithMany("ManagedProjects")
+                        .HasForeignKey("ManagerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Investor");
+
+                    b.Navigation("Location");
+
+                    b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.RackPanel", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.NetworkRack", "NetworkRack")
+                        .WithMany("Panels")
+                        .HasForeignKey("NetworkRackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("NetworkRack");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Room", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Levels", "Level")
+                        .WithMany("Rooms")
+                        .HasForeignKey("LevelId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Level");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.RoomStages", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Room", "Room")
+                        .WithMany("WorkStages")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.WorkStages", "WorkStage")
+                        .WithMany("RoomStages")
+                        .HasForeignKey("WorkStageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Room");
+
+                    b.Navigation("WorkStage");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.ServiceWorkerInProject", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.Project", "Project")
+                        .WithMany("ServiceWorkers")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.User", "ServiceWorker")
+                        .WithMany("AssignedProjects")
+                        .HasForeignKey("ServiceWorkerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+
+                    b.Navigation("ServiceWorker");
+                });
+
             modelBuilder.Entity("ProjektZespołówka.Models.Session", b =>
                 {
                     b.HasOne("ProjektZespołówka.Models.User", "User")
@@ -909,9 +1237,93 @@ namespace ProjektZespołówka.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ProjektZespołówka.Models.WorkStages", b =>
+                {
+                    b.HasOne("ProjektZespołówka.Models.User", "AssignedUser")
+                        .WithMany("AssignedStages")
+                        .HasForeignKey("AssignedUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ProjektZespołówka.Models.Project", "Project")
+                        .WithMany("WorkStages")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AssignedUser");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Levels", b =>
+                {
+                    b.Navigation("Rooms");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Localization", b =>
+                {
+                    b.Navigation("Projects");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.NetworkRack", b =>
+                {
+                    b.Navigation("Panels");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Outlet", b =>
+                {
+                    b.Navigation("Measurements");
+
+                    b.Navigation("WorkStages");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Project", b =>
+                {
+                    b.Navigation("ExecutiveDocuments");
+
+                    b.Navigation("Levels");
+
+                    b.Navigation("NetworkRacks");
+
+                    b.Navigation("ServiceWorkers");
+
+                    b.Navigation("WorkStages");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.Room", b =>
+                {
+                    b.Navigation("Outlets");
+
+                    b.Navigation("WorkStages");
+                });
+
             modelBuilder.Entity("ProjektZespołówka.Models.User", b =>
                 {
+                    b.Navigation("AssignedProjects");
+
+                    b.Navigation("AssignedStages");
+
+                    b.Navigation("Comments");
+
+                    b.Navigation("InvestedProjects");
+
+                    b.Navigation("ManagedProjects");
+
+                    b.Navigation("Measurements");
+
+                    b.Navigation("ServedOutlets");
+
                     b.Navigation("Sessions");
+
+                    b.Navigation("UploadedAddons");
+                });
+
+            modelBuilder.Entity("ProjektZespołówka.Models.WorkStages", b =>
+                {
+                    b.Navigation("OutletStages");
+
+                    b.Navigation("RoomStages");
                 });
 #pragma warning restore 612, 618
         }
