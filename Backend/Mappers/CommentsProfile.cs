@@ -13,56 +13,8 @@ namespace ProjektZespołówka.Mappers
     {
         public CommentsProfile()
         {
-            CreateMap<Comments, CommentsDto>()
-                .ForMember(
-                    dest => dest.EntityType, 
-                    opt => opt.MapFrom(src => src.EntityType)
-                )
-                .ForMember(
-                    dest => dest.EntityId,
-                     opt => opt.MapFrom(src => src.EntityId)
-                )
-                .ForMember(
-                    dest => dest.AuthorId,
-                     opt => opt.MapFrom(src => src.AuthorId)
-                )
-                .ForMember(
-                    dest => dest.Content,
-                    opt => opt.MapFrom(src => src.Content)
-                )
-                .ForMember(
-                    dest => dest.Status, 
-                    opt => opt.MapFrom(src => src.Status)
-                )
-                .ForMember(
-                    dest => dest.CreatedAt, 
-                    opt => opt.MapFrom(src => src.CreatedAt)
-                );
-            CreateMap<CreateCommentsDto, Comments>()
-                .ForMember(
-                    dest => dest.EntityType,
-                    opt => opt.MapFrom(src => src.EntityType)
-                )
-                .ForMember(
-                    dest => dest.EntityId,
-                    opt => opt.MapFrom(src => src.EntityId)
-                )
-                .ForMember(
-                    dest => dest.AuthorId,
-                    opt => opt.MapFrom(src => src.AuthorId)
-                )
-                .ForMember(
-                    dest => dest.Content, 
-                    opt => opt.MapFrom(src => src.Content)
-                )
-                .ForMember(
-                    dest => dest.Status, 
-                    opt => opt.MapFrom(src => src.Status)
-                )
-                .ForMember(
-                    dest => dest.CreatedAt, 
-                    opt => opt.Ignore()
-                );
+            CreateMap<Comments, CommentsDto>();
+            CreateMap<CreateCommentsDto, Comments>();
         }
     }
 }

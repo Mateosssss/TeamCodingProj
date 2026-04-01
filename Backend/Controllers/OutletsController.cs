@@ -37,10 +37,10 @@ namespace ProjektZespołówka.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<OutletDto>> Create(CreateOutletDto dto)
+        public async Task<IActionResult> Create([FromForm] CreateOutletDto dto)
         {
-            var outlet = await _service.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = outlet.Id }, outlet);
+            var result = await _service.CreateAsync(dto);
+            return Ok(result);
         }
 
         [HttpPut("{id}")]

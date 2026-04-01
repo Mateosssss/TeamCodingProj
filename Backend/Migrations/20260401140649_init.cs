@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ProjektZespołówka.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigration : Migration
+    public partial class init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -91,30 +91,6 @@ namespace ProjektZespołówka.Migrations
                         principalTable: "Role",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "FileAttachment",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FileType = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Url = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Size = table.Column<long>(type: "bigint", nullable: false),
-                    UploadedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UploadedById = table.Column<int>(type: "int", nullable: true),
-                    UploadedById1 = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_FileAttachment", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_FileAttachment_Użytkownicy_UploadedById1",
-                        column: x => x.UploadedById1,
-                        principalTable: "Użytkownicy",
-                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -350,14 +326,12 @@ namespace ProjektZespołówka.Migrations
                         name: "FK_Etapy_prac_Projekty_projekt_id",
                         column: x => x.projekt_id,
                         principalTable: "Projekty",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
                     table.ForeignKey(
                         name: "FK_Etapy_prac_Użytkownicy_przypisany_do",
                         column: x => x.przypisany_do,
                         principalTable: "Użytkownicy",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -500,8 +474,7 @@ namespace ProjektZespołówka.Migrations
                         name: "FK_Etapy_pomieszczenia_Pomieszczenia_pomieszczenie_id",
                         column: x => x.pomieszczenie_id,
                         principalTable: "Pomieszczenia",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -519,22 +492,12 @@ namespace ProjektZespołówka.Migrations
                     zdjęcie_odległość_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     status = table.Column<int>(type: "int", maxLength: 20, nullable: false),
                     data_instalacji = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    NearPhotoId1 = table.Column<int>(type: "int", nullable: true),
-                    FarPhotoId1 = table.Column<int>(type: "int", nullable: true)
+                    NearPhotoUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FarPhotoUrl = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Gniazda", x => x.id);
-                    table.ForeignKey(
-                        name: "FK_Gniazda_FileAttachment_FarPhotoId1",
-                        column: x => x.FarPhotoId1,
-                        principalTable: "FileAttachment",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Gniazda_FileAttachment_NearPhotoId1",
-                        column: x => x.NearPhotoId1,
-                        principalTable: "FileAttachment",
-                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Gniazda_Pomieszczenia_pomieszczenie_id",
                         column: x => x.pomieszczenie_id,
@@ -563,14 +526,12 @@ namespace ProjektZespołówka.Migrations
                         name: "FK_Etapy_gniazda_Etapy_prac_etap_id",
                         column: x => x.etap_id,
                         principalTable: "Etapy_prac",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
                     table.ForeignKey(
                         name: "FK_Etapy_gniazda_Gniazda_gniazdo_id",
                         column: x => x.gniazdo_id,
                         principalTable: "Gniazda",
-                        principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "id");
                 });
 
             migrationBuilder.CreateTable(
@@ -627,21 +588,6 @@ namespace ProjektZespołówka.Migrations
                 name: "IX_Etapy_prac_przypisany_do",
                 table: "Etapy_prac",
                 column: "przypisany_do");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_FileAttachment_UploadedById1",
-                table: "FileAttachment",
-                column: "UploadedById1");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Gniazda_FarPhotoId1",
-                table: "Gniazda",
-                column: "FarPhotoId1");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Gniazda_NearPhotoId1",
-                table: "Gniazda",
-                column: "NearPhotoId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Gniazda_oznaczenie_techniczne",
@@ -821,9 +767,6 @@ namespace ProjektZespołówka.Migrations
 
             migrationBuilder.DropTable(
                 name: "Role");
-
-            migrationBuilder.DropTable(
-                name: "FileAttachment");
 
             migrationBuilder.DropTable(
                 name: "Pomieszczenia");

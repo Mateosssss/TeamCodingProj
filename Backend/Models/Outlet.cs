@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Azure.Storage.Blobs.Models;
 using static ProjektZespołówka.Models.Helpers;
 
 namespace ProjektZespołówka.Models
@@ -12,7 +13,7 @@ namespace ProjektZespołówka.Models
         public Guid RoomId { get; set; }
         public Guid ServedById { get; set; }
         public string? TechnicalName { get; set; }
-        public int OutletCount { get; set; } 
+        public int OutletCount { get; set; }
         public OutletType Type { get; set; }
         public string? EndDeviceDescription { get; set; }
         public string? NearPhotoId { get; set; } //Guid
@@ -22,8 +23,8 @@ namespace ProjektZespołówka.Models
 
         public Room Room { get; set; } = null!;
         public User ServedBy { get; set; } = null!;
-        public FileAttachment? NearPhoto { get; set; }
-        public FileAttachment? FarPhoto { get; set; }
+        public string? NearPhotoUrl { get; set; }
+        public string? FarPhotoUrl { get; set; }
         public ICollection<Measurments> Measurements { get; set; } = new List<Measurments>();
         public ICollection<OutletStages> WorkStages { get; set; } = new List<OutletStages>();
     }

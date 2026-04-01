@@ -1,5 +1,6 @@
 using AutoMapper;
 using Backend.Services;
+using Backend.Services.Interfaces;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -31,7 +32,7 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("v1");
 
 
 
@@ -72,6 +73,7 @@ builder.Services.AddScoped<IMeasurmentsService, MeasurmentsService>();
 builder.Services.AddScoped<IExecutiveDocumentsService, ExecutiveDocumentsService>();
 builder.Services.AddScoped<IWorkStagesService, WorkStagesService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
+builder.Services.AddScoped<IBlobService, BlobService>();
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
@@ -103,14 +105,20 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    await dbContext.Database.MigrateAsync();
     await DbSeeder.InitializeAsync(dbContext, userManager);
 }
 
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.MapOpenApi("/openapi/v1.json");
+    app.MapScalarApiReference(options =>
+    {
+        options.WithOpenApiRoutePattern("/openapi/v1.json");
+    });
 }
+
+app.MapGet("/ping", () => "pong");
 
 
 app.UseHttpsRedirection();

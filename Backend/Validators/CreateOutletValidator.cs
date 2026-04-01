@@ -15,8 +15,8 @@ namespace ProjektZespołówka.Validators
             RuleFor(x => x.ServedById).NotEmpty().WithMessage("Served By Id is required");
             RuleFor(x => x.TechnicalName).NotEmpty().WithMessage("Technical Name is required");
             RuleFor(x => x.Type).IsInEnum().WithMessage("Invalid Type");
-            RuleFor(x => x.NearPhotoId).NotEmpty().WithMessage("Near Photo Id is required");
-            RuleFor(x => x.FarPhotoId).NotEmpty().WithMessage("Far Photo Id is required");
+            RuleFor(x => x.NearPhoto).NotEmpty().WithMessage("Near Photo File is required");
+            RuleFor(x => x.FarPhoto).NotEmpty().WithMessage("Far Photo File is required");
         }
     }
 }

@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260326155007_InitialMigration")]
-    partial class InitialMigration
+    [Migration("20260401140649_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -265,45 +265,6 @@ namespace ProjektZespołówka.Migrations
                     b.ToTable("Dokumenty_wykonawcze", (string)null);
                 });
 
-            modelBuilder.Entity("ProjektZespołówka.Models.FileAttachment", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("FileType")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<long>("Size")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("UploadedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("UploadedById")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("UploadedById1")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Url")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UploadedById1");
-
-                    b.ToTable("FileAttachment");
-                });
-
             modelBuilder.Entity("ProjektZespołówka.Models.Levels", b =>
                 {
                     b.Property<Guid>("Id")
@@ -514,8 +475,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_odległość_url");
 
-                    b.Property<int?>("FarPhotoId1")
-                        .HasColumnType("int");
+                    b.Property<string>("FarPhotoUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("InstallationDate")
                         .HasColumnType("datetime2")
@@ -526,8 +487,8 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("zdjęcie_zbiżenie_url");
 
-                    b.Property<int?>("NearPhotoId1")
-                        .HasColumnType("int");
+                    b.Property<string>("NearPhotoUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("OutletCount")
                         .HasColumnType("int")
@@ -557,10 +518,6 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnName("typ_gniazda");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FarPhotoId1");
-
-                    b.HasIndex("NearPhotoId1");
 
                     b.HasIndex("RoomId");
 
@@ -1039,15 +996,6 @@ namespace ProjektZespołówka.Migrations
                     b.Navigation("Project");
                 });
 
-            modelBuilder.Entity("ProjektZespołówka.Models.FileAttachment", b =>
-                {
-                    b.HasOne("ProjektZespołówka.Models.User", "UploadedBy")
-                        .WithMany()
-                        .HasForeignKey("UploadedById1");
-
-                    b.Navigation("UploadedBy");
-                });
-
             modelBuilder.Entity("ProjektZespołówka.Models.Levels", b =>
                 {
                     b.HasOne("ProjektZespołówka.Models.Project", "Project")
@@ -1091,14 +1039,6 @@ namespace ProjektZespołówka.Migrations
 
             modelBuilder.Entity("ProjektZespołówka.Models.Outlet", b =>
                 {
-                    b.HasOne("ProjektZespołówka.Models.FileAttachment", "FarPhoto")
-                        .WithMany()
-                        .HasForeignKey("FarPhotoId1");
-
-                    b.HasOne("ProjektZespołówka.Models.FileAttachment", "NearPhoto")
-                        .WithMany()
-                        .HasForeignKey("NearPhotoId1");
-
                     b.HasOne("ProjektZespołówka.Models.Room", "Room")
                         .WithMany("Outlets")
                         .HasForeignKey("RoomId")
@@ -1111,10 +1051,6 @@ namespace ProjektZespołówka.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("FarPhoto");
-
-                    b.Navigation("NearPhoto");
-
                     b.Navigation("Room");
 
                     b.Navigation("ServedBy");
@@ -1125,13 +1061,13 @@ namespace ProjektZespołówka.Migrations
                     b.HasOne("ProjektZespołówka.Models.Outlet", "Outlet")
                         .WithMany("WorkStages")
                         .HasForeignKey("OutletId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ProjektZespołówka.Models.WorkStages", "WorkStage")
                         .WithMany("OutletStages")
                         .HasForeignKey("WorkStageId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Outlet");
@@ -1193,7 +1129,7 @@ namespace ProjektZespołówka.Migrations
                     b.HasOne("ProjektZespołówka.Models.Room", "Room")
                         .WithMany("WorkStages")
                         .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ProjektZespołówka.Models.WorkStages", "WorkStage")
@@ -1242,13 +1178,13 @@ namespace ProjektZespołówka.Migrations
                     b.HasOne("ProjektZespołówka.Models.User", "AssignedUser")
                         .WithMany("AssignedStages")
                         .HasForeignKey("AssignedUserId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("ProjektZespołówka.Models.Project", "Project")
                         .WithMany("WorkStages")
                         .HasForeignKey("ProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("AssignedUser");

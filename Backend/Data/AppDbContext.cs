@@ -26,7 +26,7 @@ namespace ProjektZespołówka.Data
         public DbSet<ExecutiveDocuments> ExecutiveDocuments { get; set; }
         public DbSet<Comments> Comments { get; set; }
         public DbSet<Addons> Addons { get; set; }
-        public DbSet<Session> Sessions {  get; set; }
+        public DbSet<Session> Sessions { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -103,7 +103,7 @@ namespace ProjektZespołówka.Data
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(p => p.Location)
-                    .WithMany(l => l.Projects)
+                    .WithMany(p => p.Projects)
                     .HasForeignKey(p => p.LocationId)
                     .OnDelete(DeleteBehavior.Restrict);
             });
@@ -271,12 +271,12 @@ namespace ProjektZespołówka.Data
                 entity.HasOne(ws => ws.Project)
                     .WithMany(p => p.WorkStages)
                     .HasForeignKey(ws => ws.ProjectId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.NoAction);
 
                 entity.HasOne(ws => ws.AssignedUser)
                     .WithMany(u => u.AssignedStages)
                     .HasForeignKey(ws => ws.AssignedUserId)
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.NoAction);
             });
 
             modelBuilder.Entity<RoomStages>(entity =>
@@ -289,12 +289,12 @@ namespace ProjektZespołówka.Data
                 entity.HasOne(rs => rs.WorkStage)
                     .WithMany(ws => ws.RoomStages)
                     .HasForeignKey(rs => rs.WorkStageId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.Cascade);   // keep — WorkStage owns this
 
                 entity.HasOne(rs => rs.Room)
                     .WithMany(r => r.WorkStages)
                     .HasForeignKey(rs => rs.RoomId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.NoAction);  // ← already correct, keep NoAction
             });
 
             modelBuilder.Entity<OutletStages>(entity =>
@@ -307,12 +307,12 @@ namespace ProjektZespołówka.Data
                 entity.HasOne(os => os.WorkStage)
                     .WithMany(ws => ws.OutletStages)
                     .HasForeignKey(os => os.WorkStageId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.NoAction);
 
                 entity.HasOne(os => os.Outlet)
                     .WithMany(o => o.WorkStages)
                     .HasForeignKey(os => os.OutletId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.NoAction);
             });
 
             modelBuilder.Entity<Comments>(entity =>

@@ -13,32 +13,8 @@ namespace ProjektZespołówka.Mappers
     {
         public ExecutiveDocumentsProfile()
         {
-            CreateMap<ExecutiveDocuments, ExecutiveDocumentsDto>()
-                .ForMember(
-                    dest => dest.ProjectId, 
-                    opt => opt.MapFrom(src => src.ProjectId))
-                .ForMember(
-                    dest => dest.DocumentId, 
-                    opt => opt.MapFrom(src => src.DocumentId))
-                .ForMember(
-                    dest => dest.UploadedAt, 
-                    opt => opt.MapFrom(src => src.UploadedAt))
-                .ForMember(
-                    dest => dest.RecipientId, 
-                    opt => opt.MapFrom(src => src.RecipientId));
-            CreateMap<CreateExecutiveDocumentsDto, ExecutiveDocuments>()
-                .ForMember(
-                    dest => dest.ProjectId, 
-                    opt => opt.MapFrom(src => src.ProjectId))
-                .ForMember(
-                    dest => dest.DocumentId, 
-                    opt => opt.MapFrom(src => src.DocumentId))
-                .ForMember(
-                    dest => dest.UploadedAt, 
-                    opt => opt.MapFrom(src => src.UploadedAt))
-                .ForMember(
-                    dest => dest.RecipientId, 
-                    opt => opt.MapFrom(src => src.RecipientId));
+            CreateMap<ExecutiveDocuments, ExecutiveDocumentsDto>();
+            CreateMap<CreateExecutiveDocumentsDto, ExecutiveDocuments>();
         }
     }
 }

@@ -13,8 +13,8 @@ namespace ProjektZespołówka.DTOs.Create
         public string? TechnicalName { get; set; }
         public int OutletCount { get; set; }
         public OutletType Type { get; set; }
-        public Guid NearPhotoId { get; set; }   
-        public Guid FarPhotoId { get; set; }
+        public IFormFile? NearPhoto { get; set; }
+        public IFormFile? FarPhoto { get; set; }
         public OutletStatus Status { get; set; }
         public DateTime InstallationDate { get; set; }
     }

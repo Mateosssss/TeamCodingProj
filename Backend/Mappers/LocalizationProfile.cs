@@ -13,41 +13,8 @@ namespace ProjektZespołówka.Mappers
     {
         public LocalizationProfile()
         {
-            CreateMap<Localization, LocalizationDto>()
-                .ForMember(
-                    dest => dest.Name, 
-                    opt => opt.MapFrom(src => src.Name))
-                .ForMember(
-                    dest => dest.Description, 
-                    opt => opt.MapFrom(src => src.Description))
-                .ForMember(
-                    dest => dest.Address, 
-                    opt => opt.MapFrom(src => src.Address))
-                .ForMember(
-                    dest => dest.ContactEmail, 
-                    opt => opt.MapFrom(src => src.ContactEmail))
-                .ForMember(
-                    dest => dest.ContactPhone, 
-                    opt => opt.MapFrom(src => src.ContactPhone));
-            CreateMap<CreateLocalizationDto, Localization>()
-                .ForMember(
-                    dest => dest.Name, 
-                    opt => opt.MapFrom(src => src.Name))
-                .ForMember(
-                    dest => dest.Description, 
-                    opt => opt.MapFrom(src => src.Description))
-                .ForMember(
-                    dest => dest.Address, 
-                    opt => opt.MapFrom(src => src.Address))
-                .ForMember(
-                    dest => dest.ContactEmail, 
-                    opt => opt.MapFrom(src => src.ContactEmail))
-                .ForMember(
-                    dest => dest.ContactPhone, 
-                    opt => opt.MapFrom(src => src.ContactPhone))
-                .ForMember(
-                    dest => dest.createdAt, 
-                    opt => opt.Ignore());
+            CreateMap<Localization, LocalizationDto>();
+            CreateMap<CreateLocalizationDto, Localization>();
         }
     }
 }

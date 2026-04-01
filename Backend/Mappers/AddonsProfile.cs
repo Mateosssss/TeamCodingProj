@@ -13,38 +13,8 @@ namespace ProjektZespołówka.Mappers
     {
         public AddonsProfile()
         {
-            CreateMap<Addons, AddonsDto>()
-                .ForMember(
-                    dest => dest.EntityType, 
-                    opt => opt.MapFrom(src => src.EntityType))
-                .ForMember(
-                    dest => dest.EntityId, 
-                    opt => opt.MapFrom(src => src.EntityId))
-                .ForMember(
-                    dest => dest.FileAttachmentId, 
-                    opt => opt.MapFrom(src => src.FileAttachmentId))
-                .ForMember(
-                    dest => dest.UploadedByUserId, 
-                    opt => opt.MapFrom(src => src.UploadedByUserId))
-                .ForMember(
-                    dest => dest.UploadedAt, 
-                    opt => opt.MapFrom(src => src.UploadedAt));
-            CreateMap<CreateAddonsDto, Addons>()
-                .ForMember(
-                    dest => dest.EntityType, 
-                    opt => opt.MapFrom(src => src.EntityType))
-                .ForMember(
-                    dest => dest.EntityId, 
-                    opt => opt.MapFrom(src => src.EntityId))
-                .ForMember(
-                    dest => dest.FileAttachmentId, 
-                    opt => opt.MapFrom(src => src.FileAttachmentId))
-                .ForMember(
-                    dest => dest.UploadedByUserId, 
-                    opt => opt.MapFrom(src => src.UploadedByUserId))
-                .ForMember(
-                    dest => dest.UploadedAt, 
-                    opt => opt.Ignore());
+            CreateMap<Addons, AddonsDto>();
+            CreateMap<CreateAddonsDto, Addons>();
         }
     }
 }

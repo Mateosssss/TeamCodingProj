@@ -13,41 +13,8 @@ namespace ProjektZespołówka.Mappers
     {
         public LevelsProfile()
         {
-            CreateMap<Levels, LevelsDto>()
-                .ForMember(
-                    dest => dest.ProjectId, 
-                    opt => opt.MapFrom(src => src.ProjectId))
-                .ForMember(
-                    dest => dest.LevelNumber, 
-                    opt => opt.MapFrom(src => src.LevelNumber))
-                .ForMember(
-                    dest => dest.TechnicalDescription, 
-                    opt => opt.MapFrom(src => src.TechnicalDescription))
-                .ForMember(
-                    dest => dest.CableType, 
-                    opt => opt.MapFrom(src => src.CableType))
-                .ForMember(
-                    dest => dest.LevelPlanFileAttachmentId, 
-                    opt => opt.MapFrom(src => src.LevelPlanFileAttachmentId));
-            CreateMap<CreateLevelsDto, Levels>()
-                .ForMember(
-                    dest => dest.ProjectId, 
-                    opt => opt.MapFrom(src => src.ProjectId))
-                .ForMember(
-                    dest => dest.LevelNumber, 
-                    opt => opt.MapFrom(src => src.LevelNumber))
-                .ForMember(
-                    dest => dest.TechnicalDescription, 
-                    opt => opt.MapFrom(src => src.TechnicalDescription))
-                .ForMember(
-                    dest => dest.CableType, 
-                    opt => opt.MapFrom(src => src.CableType))
-                .ForMember(
-                    dest => dest.LevelPlanFileAttachmentId, 
-                    opt => opt.MapFrom(src => src.LevelPlanFileAttachmentId))
-                .ForMember(
-                    dest => dest.CreatedAt, 
-                    opt => opt.MapFrom(src => src.CreatedAt));
+            CreateMap<Levels, LevelsDto>();
+            CreateMap<CreateLevelsDto, Levels>();
         }
     }
 }
