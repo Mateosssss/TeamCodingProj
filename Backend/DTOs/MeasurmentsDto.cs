@@ -11,7 +11,7 @@ namespace ProjektZespołówka.DTOs
         public Guid Id { get; set; }
         public Guid OutletId { get; set; }
         public Guid ServiceWorkerId { get; set; }
-        public Guid AttachmentId { get; set; }
+        public string AttachmentId { get; set; }
         public MeasurementType Type { get; set; }
         public string? TechnicalDetails { get; set; }
         public DateTime MeasuredAt { get; set; }

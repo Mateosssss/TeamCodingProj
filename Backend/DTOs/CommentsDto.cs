@@ -12,7 +12,7 @@ namespace ProjektZespołówka.DTOs
         public Helpers.EntityType EntityType { get; set; }
         public Guid EntityId { get; set; }
         public Guid AuthorId { get; set; }
-        public string Content { get; set; }
+        public string Content { get; set; } = null!;
         public Helpers.CommentStatus Status { get; set; }
         public DateTime CreatedAt { get; set; }    
     }

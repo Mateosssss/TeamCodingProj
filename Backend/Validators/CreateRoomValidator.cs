@@ -12,10 +12,11 @@ namespace ProjektZespołówka.Validators
         public CreateRoomValidator()
         {
             RuleFor(x => x.LevelId).NotEmpty().WithMessage("Level Id is required");
-            RuleFor(x => x.Number).GreaterThan(0).WithMessage("Number must be greater than 0");
+            RuleFor(x => x.Number).NotEmpty().WithMessage("Number is required");
             RuleFor(x => x.TechnicalName).NotEmpty().WithMessage("Technical Name is required");
             RuleFor(x => x.CoordinatesOnPlan).NotEmpty().WithMessage("Coordinates On Plan are required");
-            RuleFor(x => x.Description).NotEmpty().WithMessage("Description is required");
+            RuleFor(x => x.InstallationWorkDescription).NotEmpty().WithMessage("Description is required");
+            RuleFor(x => x.Documentation).NotEmpty().WithMessage("Documentation is required");
         }
     }
 }

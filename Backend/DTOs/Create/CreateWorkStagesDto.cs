@@ -13,6 +13,6 @@ namespace ProjektZespołówka.DTOs.Create
         public string Description { get; set; } = null!;
         public Guid AssignedUserId { get; set; }
         public DateTime Deadline { get; set; }
-        public DateTime StartedAt { get; set; }
+        public DateTime? StartedAt { get; set; }
     }
 }

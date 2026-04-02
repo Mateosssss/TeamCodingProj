@@ -27,9 +27,11 @@ namespace ProjektZespołówka.Data
         public DbSet<Comments> Comments { get; set; }
         public DbSet<Addons> Addons { get; set; }
         public DbSet<Session> Sessions { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Session>(entity =>
             {
                 entity.ToTable("Sesje");
@@ -37,7 +39,6 @@ namespace ProjektZespołówka.Data
                 entity.Property(s => s.SessionId).HasColumnName("session_id");
                 entity.Property(s => s.UserId).HasColumnName("user_id");
                 entity.Property(s => s.RefreshToken).HasColumnName("token").HasColumnType("nvarchar(max)");
-
                 entity.Property(s => s.CreatedAt).HasColumnName("created_at");
                 entity.Property(s => s.ExpiresAt).HasColumnName("expires_at");
 
@@ -48,20 +49,17 @@ namespace ProjektZespołówka.Data
             });
 
             modelBuilder.Entity<User>(entity =>
-             {
-                 entity.ToTable("Użytkownicy");
-
-                 entity.Property(u => u.Id).HasColumnName("id");
-                 entity.Property(u => u.Email).HasColumnName("email").HasMaxLength(100);
-                 entity.Property(u => u.PasswordHash).HasColumnName("hasło").HasMaxLength(255);
-
-                 entity.Property(u => u.Name_Surname).HasColumnName("imię_nazwisko").HasMaxLength(150);
-                 entity.Property(u => u.role).HasColumnName("rola").HasMaxLength(20);
-                 entity.Property(u => u.createdAt).HasColumnName("data_rejestracji");
-
-                 entity.Property(u => u.RefreshToken).HasColumnName("refresh_token");
-                 entity.Property(u => u.RefreshTokenExpiryTime).HasColumnName("refresh_token_expiration");
-             });
+            {
+                entity.ToTable("Użytkownicy");
+                entity.Property(u => u.Id).HasColumnName("id");
+                entity.Property(u => u.Email).HasColumnName("email").HasMaxLength(100);
+                entity.Property(u => u.PasswordHash).HasColumnName("hasło").HasMaxLength(255);
+                entity.Property(u => u.Name_Surname).HasColumnName("imię_nazwisko").HasMaxLength(150);
+                entity.Property(u => u.role).HasColumnName("rola").HasMaxLength(20);
+                entity.Property(u => u.createdAt).HasColumnName("data_rejestracji");
+                entity.Property(u => u.RefreshToken).HasColumnName("refresh_token");
+                entity.Property(u => u.RefreshTokenExpiryTime).HasColumnName("refresh_token_expiration");
+            });
 
             modelBuilder.Entity<Localization>(entity =>
             {
@@ -294,12 +292,12 @@ namespace ProjektZespołówka.Data
                 entity.HasOne(rs => rs.WorkStage)
                     .WithMany(ws => ws.RoomStages)
                     .HasForeignKey(rs => rs.WorkStageId)
-                    .OnDelete(DeleteBehavior.Cascade);   // keep — WorkStage owns this
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(rs => rs.Room)
                     .WithMany(r => r.WorkStages)
                     .HasForeignKey(rs => rs.RoomId)
-                    .OnDelete(DeleteBehavior.NoAction);  // ← already correct, keep NoAction
+                    .OnDelete(DeleteBehavior.NoAction);
             });
 
             modelBuilder.Entity<OutletStages>(entity =>
@@ -370,7 +368,6 @@ namespace ProjektZespołówka.Data
                     .HasForeignKey(ed => ed.ProjectId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
-
 
             //modelBuilder.Entity<User>().ToTable("Użytkownicy");
             modelBuilder.Entity<IdentityRole<Guid>>().ToTable("Role");

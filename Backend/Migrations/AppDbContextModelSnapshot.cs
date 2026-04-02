@@ -236,9 +236,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("DocumentId")
+                    b.Property<string>("DocumentId")
+                        .IsRequired()
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_pdf_url");
 
                     b.Property<Guid>("ProjectId")

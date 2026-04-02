@@ -16,7 +16,7 @@ namespace ProjektZespołówka.Models
         public string? RefreshToken { get; set; }
         public DateTime? RefreshTokenExpiryTime { get; set; }
 
-        public ICollection<Session> Sessions { get; set; }
+        public ICollection<Session> Sessions { get; set; } = new List<Session>();
 
         public ICollection<Project> ManagedProjects { get; set; } = new List<Project>();
         public ICollection<Project> InvestedProjects { get; set; } = new List<Project>();
