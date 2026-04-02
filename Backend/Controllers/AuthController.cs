@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Backend.DTOs.LoginDtos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ProjektZespołówka.DTOs;
@@ -69,6 +70,26 @@ namespace ProjektZespołówka.Controllers
             var user = await authService.GetUserByIdAsync(Guid.Parse(userId));
 
             return Ok(user);
+        }
+
+        [Authorize]
+        [HttpPost("change-password")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDto request)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized();
+
+            try
+            {
+                await authService.ChangePasswordAsync(Guid.Parse(userId), request);
+                return Ok("Hasło zostało zmienione.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

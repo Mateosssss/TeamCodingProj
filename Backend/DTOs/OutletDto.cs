@@ -16,6 +16,7 @@ namespace ProjektZespołówka.DTOs
         public OutletType Type { get; set; }
         public string? NearPhotoUrl { get; set; }
         public string? FarPhotoUrl { get; set; }
+        public string? Documentation { get; set; }
         public OutletStatus Status { get; set; }
         public DateTime InstallationDate { get; set; }
     }

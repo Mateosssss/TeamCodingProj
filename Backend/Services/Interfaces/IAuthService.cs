@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Backend.DTOs.LoginDtos;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
 using ProjektZespołówka.Models;
@@ -13,6 +14,7 @@ public interface IAuthService
     Task<TokenResponseDto?> LoginAsync(UserDtoLogin request);
 
     Task<TokenResponseDto?> RefreshTokenAsync(RefreshTokenRequestDto request);
+    Task ChangePasswordAsync(Guid userId, ChangePasswordDto request);
 
     Task LogoutAsync(Guid sessionId);
 

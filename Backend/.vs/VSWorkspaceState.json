@@ -2,9 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\Data",
-    "\\Migrations",
-    "\\Models"
+    "\\Services\\Interfaces",
+    "\\Utils\\EnumHelpers"
   ],
-  "SelectedNode": "\\appsettings.json",
+  "SelectedNode": "\\Data\\DbSeeder.cs",
   "PreviewInSolutionExplorer": false
 }

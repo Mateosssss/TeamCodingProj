@@ -70,9 +70,10 @@ namespace ProjektZespołówka.Data
                 entity.Property(l => l.Id).HasColumnName("id");
                 entity.Property(l => l.Name).HasColumnName("nazwa").HasMaxLength(200);
                 entity.Property(l => l.Description).HasColumnName("opis");
-                entity.Property(l => l.Address).HasColumnName("dane_adresowe").HasMaxLength(250);
-                entity.Property(l => l.ContactEmail).HasColumnName("dane_kontaktowe").HasMaxLength(200);
-                entity.Property(l => l.ContactPhone).HasColumnName("contact_phone").HasMaxLength(20);
+                entity.Property(l => l.Address).HasColumnName("dane_adresowe").HasMaxLength(200);
+                entity.Property(l => l.City).HasColumnName("miasto").HasMaxLength(200);
+                entity.Property(l => l.ContactEmail).HasColumnName("dane_mailowe").HasMaxLength(200);
+                entity.Property(l => l.ContactPhone).HasColumnName("dane_kontaktowe").HasMaxLength(20);
                 entity.Property(l => l.createdAt).HasColumnName("data_utworzenia");
             });
 
@@ -83,10 +84,12 @@ namespace ProjektZespołówka.Data
                 entity.Property(p => p.Id).HasColumnName("id");
                 entity.Property(p => p.Title).HasColumnName("nazwa").HasMaxLength(200);
                 entity.Property(p => p.Description).HasColumnName("opis").HasMaxLength(200);
-                entity.Property(p => p.ContactPhone).HasColumnName("dane_adresowe").HasMaxLength(200);
-                entity.Property(p => p.ContactEmail).HasColumnName("dane_kontaktowe").HasMaxLength(200);
+                entity.Property(p => p.ContactPhone).HasColumnName("dane_kontaktowe").HasMaxLength(200);
+                entity.Property(p => p.ContactEmail).HasColumnName("dane_mailowe").HasMaxLength(200);
+                entity.Property(p => p.Address).HasColumnName("dane_adresowe").HasMaxLength(250);
+                entity.Property(p => p.City).HasColumnName("miasto").HasMaxLength(200);
+                entity.Property(p => p.Client).HasColumnName("klient").HasMaxLength(50);
                 entity.Property(p => p.Status).HasColumnName("status_projektu").HasMaxLength(20);
-                entity.Property(l => l.ContactPhone).HasColumnName("contact_phone").HasMaxLength(20);
                 entity.Property(p => p.ManagerId).HasColumnName("kierownik_id");
                 entity.Property(p => p.InvestorId).HasColumnName("inwestor_id");
                 entity.Property(p => p.CreatedAt).HasColumnName("data_utworzenia");
@@ -156,8 +159,9 @@ namespace ProjektZespołówka.Data
                 entity.Property(r => r.TechnicalName).HasColumnName("nazwa_pomieszczenia").HasMaxLength(150);
                 entity.Property(r => r.TechnicalCode).HasColumnName("oznaczenie_techniczne").HasMaxLength(150);
                 entity.Property(r => r.CoordinatesOnPlan).HasColumnName("współrzędne_na_rzucie");
-                entity.Property(r => r.Description).HasColumnName("opis");
+                entity.Property(r => r.Documentation).HasColumnName("dokumentacja");
                 entity.Property(r => r.InstallationWorkDescription).HasColumnName("opis_prac_instalacyjnych");
+                entity.Property(r => r.RoomPhotoId).HasColumnName("zdjęcie_pomieszczenia_url").HasMaxLength(500);
 
                 entity.HasOne(r => r.Level)
                    .WithMany(l => l.Rooms)
@@ -178,6 +182,7 @@ namespace ProjektZespołówka.Data
                 entity.Property(o => o.EndDeviceDescription).HasColumnName("urządzenia_końcowe").HasMaxLength(200);
                 entity.Property(o => o.NearPhotoId).HasColumnName("zdjęcie_zbiżenie_url").HasMaxLength(500);
                 entity.Property(o => o.FarPhotoId).HasColumnName("zdjęcie_odległość_url").HasMaxLength(500);
+                entity.Property(o => o.Documentation).HasColumnName("dokumentacja");
                 entity.Property(o => o.InstallationDate).HasColumnName("data_instalacji");
                 entity.Property(o => o.Status).HasColumnName("status").HasMaxLength(20);
 
