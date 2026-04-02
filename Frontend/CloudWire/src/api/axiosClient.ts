@@ -2,6 +2,8 @@ import axios from "axios";
 import useAuthStore from "@/store/useAuthStore";
 import type { TokenResponseDto } from "@/types/authType";
 
+// TODO: Najprawdopodniej dodać kolejkowanie zapytań
+
 const axiosClient = axios.create({
   baseURL:
     "https://cloudwirewebapi-fug3d8ggewg2hgad.polandcentral-01.azurewebsites.net/",
@@ -28,10 +30,6 @@ axiosClient.interceptors.response.use(
   },
   async (error) => {
     const request = error.config;
-    if (request.url?.includes("/api/auth/refresh-token")) {
-      useAuthStore.getState().clearAuth();
-      return Promise.reject(error);
-    }
 
     if (error.response?.status === 401 && !request._retry) {
       request._retry = true;

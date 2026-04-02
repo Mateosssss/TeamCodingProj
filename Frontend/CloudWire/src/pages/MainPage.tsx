@@ -16,7 +16,8 @@ import { AddProjectModal } from "@/components/features/AddProjectModal";
 import { useState } from "react";
 
 // TODO: dokończyć panel z projektami
-
+// TODO: Dodać funkcjonowanie dla dodaj projekt, po dodaniu projektu musi się to aktualizować wraz z statusem
+// TODO: Dodać przechodzenie między stronami pod względem ID
 const infobox = [
   {
     title: "Wszystkie projekty",

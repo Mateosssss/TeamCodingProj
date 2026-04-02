@@ -2,6 +2,8 @@ import { LocationCard } from "@/components/features/LocationCard";
 import { ReportTemplateCard } from "@/components/features/ReportTemplateCard";
 
 // TODO: Pobrać odebrane projekty z API, max 5?
+// TODO: Poprawić stylizacje
+// TODO: Dokończyć div Akcje
 const items = [
   {
     title: "Magazyn",

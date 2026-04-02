@@ -1,3 +1,5 @@
+// TODO: zakutalizować pod nową bazę
+// TODO: sprawić czy się z gadza z backend
 export interface LocalizationDto {
   id: string;
   name: string;

@@ -24,6 +24,12 @@ export interface SessionDto {
   expiresAt: string;
 }
 
+export interface ChangePasswordDto {
+  userId: string;
+  currentPassword: string | null;
+  newPassword: string | null;
+}
+
 export enum DeviceType {
   Web,
   Mobile,
