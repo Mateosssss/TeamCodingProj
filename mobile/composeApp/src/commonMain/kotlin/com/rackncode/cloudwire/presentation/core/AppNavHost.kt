@@ -2,8 +2,6 @@ package com.rackncode.cloudwire.presentation.core
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.MaterialTheme
@@ -15,8 +13,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.presentation.core.navigation.Route
+import com.rackncode.cloudwire.presentation.floor_details.FloorDetailsScreen
 import com.rackncode.cloudwire.presentation.login.LoginScreen
-import com.rackncode.cloudwire.presentation.project_details.ProjectScreen
+import com.rackncode.cloudwire.presentation.project_details.ProjectDetailsScreen
 import org.koin.compose.koinInject
 
 @Composable
@@ -70,7 +69,7 @@ fun AppNavHost(
                             popUpTo<Route.LoginRoute> { inclusive = true }
                         }
                     },
-                    onForgotPasswordClick = {}
+                    onForgotPasswordClick = {} //TODO: Add forgot password functionality
                 )
             }
             composable<Route.MainGraphRoute> {
@@ -82,11 +81,22 @@ fun AppNavHost(
             }
             composable<Route.ProjectRoute> { backStackEntry ->
                 val args = backStackEntry.toRoute<Route.ProjectRoute>()
-                ProjectScreen(
+                ProjectDetailsScreen(
                     args.projectId,
-                    onLocationDetailsClick = {},
-                    onGenerateDocumentationClick = {},
-                    onFloorItemClick = {}
+                    onLocationDetailsClick = {}, //TODO: Add location details functionality
+                    onGenerateDocumentationClick = {}, //TODO: Add generate documentation functionality
+                    onFloorItemClick = { floorId ->
+                        navController.navigate(Route.FloorDetailsRoute(floorId))
+                    }
+                )
+            }
+            composable<Route.FloorDetailsRoute> { backStackEntry ->
+                val args = backStackEntry.toRoute<Route.FloorDetailsRoute>()
+                FloorDetailsScreen(
+                    args.floorId,
+                    onRoomItemClick = {}, //TODO: Add room item click functionality
+                    onLevelDetailsClick = {}, //TODO: Add level details functionality
+                    onGenerateDocumentationClick = {} //TODO: Add generate documentation functionality
                 )
             }
         }

@@ -13,6 +13,9 @@ interface Route {
     data class ProjectRoute(val projectId: String): Route
 
     @Serializable
+    data class FloorDetailsRoute(val floorId: String): Route
+
+    @Serializable
     data object MainGraphRoute: Route
 
     @Serializable

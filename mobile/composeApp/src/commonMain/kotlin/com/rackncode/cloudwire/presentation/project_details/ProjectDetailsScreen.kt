@@ -47,7 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun ProjectScreen(
+fun ProjectDetailsScreen(
     projectId: String,
     onLocationDetailsClick: () -> Unit,
     onGenerateDocumentationClick: () -> Unit,
