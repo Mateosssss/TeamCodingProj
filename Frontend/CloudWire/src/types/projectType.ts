@@ -1,3 +1,5 @@
+// TODO: Zakutalizować pod endopint
+
 // implementacja helpers dla ProjectDto
 export enum ProjectStatus {
   Planned = 0,

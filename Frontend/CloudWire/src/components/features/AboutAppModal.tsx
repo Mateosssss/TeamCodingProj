@@ -9,13 +9,14 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Bold, X } from "lucide-react";
-import { Button } from "../ui/button";
+import { X } from "lucide-react";
 import Logo from "@/assets/Logo.png";
 interface AboutAppModalProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
 }
+
+// TODO: Poprawić wizualny wygląd
 
 export function AboutAppModal({ isOpen, onOpenChange }: AboutAppModalProps) {
   return (
