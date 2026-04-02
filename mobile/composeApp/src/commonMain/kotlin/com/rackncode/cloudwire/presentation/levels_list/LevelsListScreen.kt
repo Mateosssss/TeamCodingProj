@@ -1,4 +1,4 @@
-package com.rackncode.cloudwire.presentation.floor_details
+package com.rackncode.cloudwire.presentation.levels_list
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,24 +42,24 @@ import cloudwire.composeapp.generated.resources.location_details
 import com.rackncode.cloudwire.presentation.components.DefaultTopBar
 import com.rackncode.cloudwire.presentation.core.theme.darkBackground
 import com.rackncode.cloudwire.presentation.core.theme.lightBackground
-import com.rackncode.cloudwire.presentation.locations.components.ProjectItem
+import com.rackncode.cloudwire.presentation.projects_list.components.ProjectItem
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun FloorDetailsScreen(
-    floorId: String,
-    onRoomItemClick: (String) -> Unit,
-    onLevelDetailsClick: () -> Unit,
+fun ProjectDetailsScreen(
+    projectId: String,
+    onLocationDetailsClick: () -> Unit,
     onGenerateDocumentationClick: () -> Unit,
-    viewModel: FloorDetailsViewModel = koinViewModel()
+    onFloorItemClick: (String) -> Unit,
+    viewModel: ProjectDetailsViewModel = koinViewModel()
 ){
     var isDropdownNavVisible by remember { mutableStateOf(false) }
 
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(Unit){
-        viewModel.loadRooms(floorId)
+        viewModel.loadFloors(projectId)
     }
 
     Scaffold(
@@ -114,7 +114,7 @@ fun FloorDetailsScreen(
                                 .weight(1f)
                                 .fillMaxHeight()
                                 .clickable{
-                                    onLevelDetailsClick()
+                                    onLocationDetailsClick()
                                 }
                                 .padding(16.dp),
                             contentAlignment = Alignment.Center
@@ -167,12 +167,12 @@ fun FloorDetailsScreen(
                 ) {
                     Text(text = state.error!!, color = MaterialTheme.colorScheme.error)
                     Spacer(modifier = Modifier.height(8.dp))
-                    Button(onClick = { viewModel.loadRooms(floorId) }) {
+                    Button(onClick = { viewModel.loadFloors(projectId) }) {
                         Text("Retry")
                     }
                 }
             }
-            state.rooms.isEmpty() -> {
+            state.floors.isEmpty() -> {
                 Text("No projects found")
             }
             else -> {
@@ -184,13 +184,13 @@ fun FloorDetailsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    items(state.rooms){ item ->
+                    items(state.floors){ item ->
                         ProjectItem(
-                            title = item.technicalName,
+                            title = item.floorNumber.toString(),
                             progress = 0,
-                            information = item.outletCount.toString(),
+                            information = item.technicalDescription,
                             onItemClick = {
-                                onRoomItemClick(item.id)
+                                onFloorItemClick(item.id)
                             },
                             modifier = Modifier
                                 .fillMaxWidth()

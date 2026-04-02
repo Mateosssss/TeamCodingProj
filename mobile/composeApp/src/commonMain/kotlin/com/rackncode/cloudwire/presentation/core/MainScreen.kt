@@ -27,7 +27,7 @@ import com.rackncode.cloudwire.presentation.core.navigation.bottomNavItems
 import com.rackncode.cloudwire.presentation.core.theme.accent
 import com.rackncode.cloudwire.presentation.core.theme.darkBackground
 import com.rackncode.cloudwire.presentation.core.theme.lightBackground
-import com.rackncode.cloudwire.presentation.locations.ProjectsScreen
+import com.rackncode.cloudwire.presentation.projects_list.ProjectsListScreen
 import com.rackncode.cloudwire.presentation.settings.SettingsScreen
 
 @Composable
@@ -100,7 +100,7 @@ fun MainScreen(
         ) {
 
             composable<Route.LocationsRoute> {
-                ProjectsScreen(
+                ProjectsListScreen(
                     onProjectItemClick =  { projectId ->
                         onNavigateToProjectDetails(projectId)
                     },

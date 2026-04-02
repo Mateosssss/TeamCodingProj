@@ -13,9 +13,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.presentation.core.navigation.Route
-import com.rackncode.cloudwire.presentation.floor_details.FloorDetailsScreen
+import com.rackncode.cloudwire.presentation.rooms_list.FloorDetailsScreen
 import com.rackncode.cloudwire.presentation.login.LoginScreen
-import com.rackncode.cloudwire.presentation.project_details.ProjectDetailsScreen
+import com.rackncode.cloudwire.presentation.levels_list.ProjectDetailsScreen
 import org.koin.compose.koinInject
 
 @Composable

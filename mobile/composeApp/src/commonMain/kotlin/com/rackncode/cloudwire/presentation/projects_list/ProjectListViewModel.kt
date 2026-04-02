@@ -1,41 +1,45 @@
-package com.rackncode.cloudwire.presentation.floor_details
+package com.rackncode.cloudwire.presentation.projects_list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.rackncode.cloudwire.domain.model.Room
-import com.rackncode.cloudwire.domain.usecase.GetRoomsByIdUseCase
+import com.rackncode.cloudwire.domain.model.Project
+import com.rackncode.cloudwire.domain.usecase.GetProjectsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class FloorDetailsState(
+data class ProjectListState(
     val isLoading: Boolean = true,
-    val rooms: List<Room> = emptyList(),
+    val projects: List<Project> = emptyList(),
     val error: String? = null
 )
 
-class FloorDetailsViewModel(
-    private val getRoomsById: GetRoomsByIdUseCase
+class ProjectListViewModel(
+    private val getProjectsUseCase: GetProjectsUseCase
 ) : ViewModel() {
-    private val _state = MutableStateFlow(FloorDetailsState())
-    val state: StateFlow<FloorDetailsState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(ProjectListState())
+    val state: StateFlow<ProjectListState> = _state.asStateFlow()
 
-    fun loadRooms(floorId: String){
+    init {
+        loadProjects()
+    }
+
+    fun loadProjects() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, error = null)
 
-            getRoomsById(floorId).fold(
-                onSuccess = { rooms ->
+            getProjectsUseCase().fold(
+                onSuccess = { projects ->
                     _state.value = _state.value.copy(
                         isLoading = false,
-                        rooms = rooms
+                        projects = projects
                     )
-                    },
+                },
                 onFailure = { exception ->
                     _state.value = _state.value.copy(
                         isLoading = false,
-                        error = exception.message ?: "Failed to load rooms"
+                        error = exception.message ?: "Failed to load projects"
                     )
                     println(exception.message)
                 }

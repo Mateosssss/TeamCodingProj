@@ -1,4 +1,4 @@
-package com.rackncode.cloudwire.presentation.project_details
+package com.rackncode.cloudwire.presentation.levels_list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

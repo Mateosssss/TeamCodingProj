@@ -1,4 +1,4 @@
-package com.rackncode.cloudwire.presentation.locations.components
+package com.rackncode.cloudwire.presentation.projects_list.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
