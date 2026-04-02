@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using ProjektZespołówka.DTOs;
 using ProjektZespołówka.DTOs.Create;
 using ProjektZespołówka.Models;
+using Backend.DTOs.LoginDtos;
 
 namespace ProjektZespołówka.Services;
 
@@ -178,5 +179,17 @@ public class AuthService(
     public async Task<User?> GetUserByIdAsync(Guid id)
     {
         return await userManager.FindByIdAsync(id.ToString());
+    }
+
+    public async Task ChangePasswordAsync(Guid userId, ChangePasswordDto request)
+    {
+        var user = await userManager.FindByIdAsync(userId.ToString());
+        if (user == null) throw new InvalidOperationException("User not found");
+
+        var isMatch = await userManager.CheckPasswordAsync(user, request.CurrentPassword);
+        if (!isMatch) throw new InvalidOperationException("Current password is incorrect");
+
+        var result = await userManager.ChangePasswordAsync(user, request.CurrentPassword, request.NewPassword);
+        if (!result.Succeeded) throw new InvalidOperationException("Failed to change password");
     }
 }

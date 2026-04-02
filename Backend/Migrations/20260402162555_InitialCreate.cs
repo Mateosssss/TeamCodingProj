@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace ProjektZespołówka.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,9 +18,10 @@ namespace ProjektZespołówka.Migrations
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nazwa = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     opis = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    dane_adresowe = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                    dane_kontaktowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    contact_phone = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    dane_adresowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    miasto = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    dane_mailowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    dane_kontaktowe = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     data_utworzenia = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -100,9 +101,11 @@ namespace ProjektZespołówka.Migrations
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nazwa = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     opis = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    contact_phone = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     dane_kontaktowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    dane_mailowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    dane_adresowe = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
+                    miasto = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    klient = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     status_projektu = table.Column<int>(type: "int", maxLength: 20, nullable: false),
                     data_utworzenia = table.Column<DateTime>(type: "datetime2", nullable: false),
                     kierownik_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -419,8 +422,9 @@ namespace ProjektZespołówka.Migrations
                     oznaczenie_techniczne = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: true),
                     OutletCount = table.Column<int>(type: "int", nullable: false),
                     współrzędne_na_rzucie = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    opis = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    opis_prac_instalacyjnych = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    dokumentacja = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    opis_prac_instalacyjnych = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    zdjęcie_pomieszczenia_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -490,6 +494,7 @@ namespace ProjektZespołówka.Migrations
                     urządzenia_końcowe = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
                     zdjęcie_zbiżenie_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     zdjęcie_odległość_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    dokumentacja = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     status = table.Column<int>(type: "int", maxLength: 20, nullable: false),
                     data_instalacji = table.Column<DateTime>(type: "datetime2", nullable: false),
                     NearPhotoUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),

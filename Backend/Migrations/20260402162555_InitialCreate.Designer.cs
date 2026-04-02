@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260401140649_init")]
-    partial class init
+    [Migration("20260402162555_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -323,21 +323,27 @@ namespace ProjektZespołówka.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
                         .HasColumnName("dane_adresowe");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("miasto");
 
                     b.Property<string>("ContactEmail")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)")
-                        .HasColumnName("dane_kontaktowe");
+                        .HasColumnName("dane_mailowe");
 
                     b.Property<string>("ContactPhone")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)")
-                        .HasColumnName("contact_phone");
+                        .HasColumnName("dane_kontaktowe");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -465,6 +471,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<string>("Documentation")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("dokumentacja");
+
                     b.Property<string>("EndDeviceDescription")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)")
@@ -556,19 +566,33 @@ namespace ProjektZespołówka.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)")
+                        .HasColumnName("dane_adresowe");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("miasto");
+
+                    b.Property<string>("Client")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("klient");
 
                     b.Property<string>("ContactEmail")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)")
-                        .HasColumnName("dane_kontaktowe");
+                        .HasColumnName("dane_mailowe");
 
                     b.Property<string>("ContactPhone")
                         .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
-                        .HasColumnName("contact_phone");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("dane_kontaktowe");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2")
@@ -657,9 +681,9 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("współrzędne_na_rzucie");
 
-                    b.Property<string>("Description")
+                    b.Property<string>("Documentation")
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnName("opis");
+                        .HasColumnName("dokumentacja");
 
                     b.Property<string>("InstallationWorkDescription")
                         .HasColumnType("nvarchar(max)")
@@ -677,6 +701,11 @@ namespace ProjektZespołówka.Migrations
 
                     b.Property<int>("OutletCount")
                         .HasColumnType("int");
+
+                    b.Property<string>("RoomPhotoId")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("zdjęcie_pomieszczenia_url");
 
                     b.Property<string>("TechnicalCode")
                         .HasMaxLength(150)
