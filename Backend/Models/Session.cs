@@ -13,7 +13,7 @@ namespace ProjektZespołówka.Models
         [ForeignKey("User")]
 
         public Guid UserId { get; set; }
-        public User User { get; set; } = null;
+        public User User { get; set; } = null!;
         public DeviceType DeviceType { get; set; }
         public string? RefreshToken { get; set; }
         public DateTime CreatedAt { get; set; }

@@ -3,60 +3,40 @@
   "WorkspaceRootPath": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateAddonsValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Validators\\CreateAddonsValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateRoomValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Validators\\CreateRoomValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\LoginDtos\\ChangePasswordDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DTOs\\LoginDtos\\ChangePasswordDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Measurments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\Measurments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\RoomDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DTOs\\RoomDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\DbSeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Data\\DbSeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\NetworkRack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\NetworkRack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\OutletDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DTOs\\OutletDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\AppDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Data\\AppDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Outlet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\Outlet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Localization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\Localization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\Room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateLocalizationValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Validators\\CreateLocalizationValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateRoomValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Validators\\CreateRoomValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateNetworkRackValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Validators\\CreateNetworkRackValidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\Session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Utils\\EnumHelpers\\Helpers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Utils\\EnumHelpers\\Helpers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\ServiceWorkersInProjects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Models\\ServiceWorkersInProjects.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -71,19 +51,58 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CreateAddonsValidator.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateAddonsValidator.cs",
-              "RelativeDocumentMoniker": "Validators\\CreateAddonsValidator.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateAddonsValidator.cs",
-              "RelativeToolTip": "Validators\\CreateAddonsValidator.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T18:02:46.252Z",
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-02T22:00:01.354Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
+              "Title": "Localization.cs",
+              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Localization.cs",
+              "RelativeDocumentMoniker": "Models\\Localization.cs",
+              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Localization.cs",
+              "RelativeToolTip": "Models\\Localization.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T21:54:34.52Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CreateNetworkRackValidator.cs",
+              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateNetworkRackValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\CreateNetworkRackValidator.cs",
+              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateNetworkRackValidator.cs",
+              "RelativeToolTip": "Validators\\CreateNetworkRackValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T21:48:45.037Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CreateLocalizationValidator.cs",
+              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateLocalizationValidator.cs",
+              "RelativeDocumentMoniker": "Validators\\CreateLocalizationValidator.cs",
+              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateLocalizationValidator.cs",
+              "RelativeToolTip": "Validators\\CreateLocalizationValidator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T21:48:42.498Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "CreateRoomValidator.cs",
               "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Validators\\CreateRoomValidator.cs",
               "RelativeDocumentMoniker": "Validators\\CreateRoomValidator.cs",
@@ -91,145 +110,51 @@
               "RelativeToolTip": "Validators\\CreateRoomValidator.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T18:02:44.593Z",
+              "WhenOpened": "2026-04-02T21:48:34.755Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T18:01:38.489Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ChangePasswordDto.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\LoginDtos\\ChangePasswordDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\LoginDtos\\ChangePasswordDto.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\LoginDtos\\ChangePasswordDto.cs",
-              "RelativeToolTip": "DTOs\\LoginDtos\\ChangePasswordDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T18:01:05.619Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "NetworkRack.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\NetworkRack.cs",
-              "RelativeDocumentMoniker": "Models\\NetworkRack.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\NetworkRack.cs",
-              "RelativeToolTip": "Models\\NetworkRack.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA1AAAAAAAAAA==",
+              "Title": "Session.cs",
+              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Session.cs",
+              "RelativeDocumentMoniker": "Models\\Session.cs",
+              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Session.cs",
+              "RelativeToolTip": "Models\\Session.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T12:20:38.928Z"
+              "WhenOpened": "2026-04-02T21:47:36.054Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "OutletDto.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\OutletDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\OutletDto.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\OutletDto.cs",
-              "RelativeToolTip": "DTOs\\OutletDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T12:18:53.608Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Outlet.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Outlet.cs",
-              "RelativeDocumentMoniker": "Models\\Outlet.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Outlet.cs",
-              "RelativeToolTip": "Models\\Outlet.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T12:14:48.45Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
               "Title": "DbSeeder.cs",
               "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\DbSeeder.cs",
               "RelativeDocumentMoniker": "Data\\DbSeeder.cs",
               "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\DbSeeder.cs",
               "RelativeToolTip": "Data\\DbSeeder.cs",
-              "ViewState": "AgIAAGEAAAAAAAAAAAAswFEAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T14:45:36.768Z"
+              "WhenOpened": "2026-03-26T14:45:36.768Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "RoomDto.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\RoomDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\RoomDto.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\DTOs\\RoomDto.cs",
-              "RelativeToolTip": "DTOs\\RoomDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T12:01:08.738Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Measurments.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Measurments.cs",
-              "RelativeDocumentMoniker": "Models\\Measurments.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Measurments.cs",
-              "RelativeToolTip": "Models\\Measurments.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T11:55:20.722Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "ServiceWorkersInProjects.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\ServiceWorkersInProjects.cs",
-              "RelativeDocumentMoniker": "Models\\ServiceWorkersInProjects.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\ServiceWorkersInProjects.cs",
-              "RelativeToolTip": "Models\\ServiceWorkersInProjects.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T11:55:09.144Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Room.cs",
-              "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Room.cs",
-              "RelativeDocumentMoniker": "Models\\Room.cs",
-              "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Models\\Room.cs",
-              "RelativeToolTip": "Models\\Room.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-02T11:21:06.475Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 2,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
               "ToolTip": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Data\\AppDbContext.cs",
               "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAkwLgAAABUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALgAAABUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T11:43:12.828Z"
+              "WhenOpened": "2026-03-26T11:43:12.828Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 8,
               "Title": "Helpers.cs",
               "DocumentMoniker": "C:\\Users\\CORSAIR\\Desktop\\zespo\u0142\u00F3wka\\CloudWire\\Backend\\Utils\\EnumHelpers\\Helpers.cs",
               "RelativeDocumentMoniker": "Utils\\EnumHelpers\\Helpers.cs",
@@ -237,7 +162,8 @@
               "RelativeToolTip": "Utils\\EnumHelpers\\Helpers.cs",
               "ViewState": "AgIAACEAAAAAAAAAAAAAADkAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T14:09:01.092Z"
+              "WhenOpened": "2026-03-26T14:09:01.092Z",
+              "EditorCaption": ""
             }
           ]
         }

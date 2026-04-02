@@ -8,7 +8,7 @@ namespace ProjektZespołówka.Data
     {
         public static async Task InitializeAsync(AppDbContext context, UserManager<User> userManager)
         {
-            context.Database.EnsureCreated();
+            context.Database.Migrate(); //EnsureCreated()
 
             if (context.Users.Any())
             {

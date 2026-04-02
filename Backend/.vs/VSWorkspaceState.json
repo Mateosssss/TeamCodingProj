@@ -1,9 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Controllers",
-    "\\Validators"
+    "\\Data",
+    "\\Models"
   ],
-  "SelectedNode": "\\Validators\\CreateAddonsValidator.cs",
+  "SelectedNode": "\\appsettings.json",
   "PreviewInSolutionExplorer": false
 }
