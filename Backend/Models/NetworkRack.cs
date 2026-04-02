@@ -12,9 +12,9 @@ namespace ProjektZespołówka.Models
         public string? Model { get; set; }
         public string? Size { get; set; }
         public string? Location { get; set; }
-        public string? FrontViewImageId { get; set; } //Guid
-        public string? SideViewImageId { get; set; } //Guid
-        public string? RearViewImageId { get; set; } //Guid
+        public string? FrontViewImageId { get; set; } 
+        public string? SideViewImageId { get; set; } 
+        public string? RearViewImageId { get; set; } 
         public DateTime InstallationDate { get; set; }
 
         public Project Project { get; set; } = null!;

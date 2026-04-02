@@ -78,7 +78,8 @@ namespace ProjektZespołówka.Data
                 Id = locationId,
                 Name = "Biurowiec Galaxy",
                 Description = "Nowoczesny biurowiec klasy A w centrum miasta",
-                Address = "ul. Biznesowa 123, 00-001 Warszawa",
+                Address = "ul. Biznesowa 123",
+                City = "00-001 Warszawa",
                 ContactEmail = "biuro@galaxy.pl",
                 ContactPhone = "+48 22 123 4567",
                 createdAt = DateTime.UtcNow
@@ -94,9 +95,11 @@ namespace ProjektZespołówka.Data
                 Id = projectId,
                 Title = "Instalacja sieci strukturalnej - Biurowiec Galaxy",
                 Description = "Kompleksowa instalacja sieci LAN w biurowcu",
-                Address = "ul. Biznesowa 123, 00-001 Warszawa",      
+                Address = "ul. Biznesowa 123",
+                City = "00-001 Warszawa",
                 ContactPhone = "+48 22 987 6543",
                 ContactEmail = "projekt@galaxy.pl",
+                Client = "NEUCA S.A.",
                 Status = Helpers.ProjectStatus.InProgress,
                 ManagerId = managerId,
                 InvestorId = investorId,
@@ -159,8 +162,9 @@ namespace ProjektZespołówka.Data
                     TechnicalName = "Biuro open-space",
                     TechnicalCode = "BIURO-OS-101",
                     CoordinatesOnPlan = "{\"x\": 120, \"y\": 150, \"width\": 400, \"height\": 300}",
-                    Description = "Główne biuro pracownicze",
-                    InstallationWorkDescription = "Okablowanie biurowe"   
+                    Documentation = "https://example.com/instalacja_biuro.pdf",
+                    InstallationWorkDescription = "Montaż okablowania strukturalnego",
+                    RoomPhotoId = "https://example.com/roomphoto1.jpg"
                 },
                 new Room
                 {
@@ -170,7 +174,9 @@ namespace ProjektZespołówka.Data
                     TechnicalName = "Sala konferencyjna",
                     TechnicalCode = "SALA-KONF-102",
                     CoordinatesOnPlan = "{\"x\": 600, \"y\": 150, \"width\": 500, \"height\": 400}",
-                    Description = "Sala na spotkania i prezentacje"
+                    Documentation = "https://example.com/instalacja_sala.pdf",
+                    InstallationWorkDescription = "Instalacja gniazd sieciowych i multimedialnych",
+                    RoomPhotoId = "https://example.com/roomphoto2.jpg"
                 },
                 new Room
                 {
@@ -180,7 +186,9 @@ namespace ProjektZespołówka.Data
                     TechnicalName = "Serwerownia",
                     TechnicalCode = "SERWER-103",
                     CoordinatesOnPlan = "{\"x\": 50, \"y\": 500, \"width\": 300, \"height\": 250}",
-                    Description = "Pomieszczenie techniczne z szafami rack"
+                    Documentation = "https://example.com/instalacja_serwerownia.pdf",
+                    InstallationWorkDescription = "Okablowanie światłowodowe",
+                    RoomPhotoId = "https://example.com/roomphoto3.jpg"
                 }
             };
 
@@ -204,7 +212,8 @@ namespace ProjektZespołówka.Data
                     Type = Helpers.OutletType.Data,                       
                     EndDeviceDescription = "AP01 - Access Point",        
                     NearPhotoId = "https://example.com/photo1_near.jpg",
-                    FarPhotoId = "https://example.com/photo1_far.jpg",   
+                    FarPhotoId = "https://example.com/photo1_far.jpg",
+                    Documentation = "https://example.com/GN-101-01.pdf",
                     Status = Helpers.OutletStatus.Active,               
                     InstallationDate = DateTime.UtcNow.AddDays(-5)
                 },
@@ -219,6 +228,7 @@ namespace ProjektZespołówka.Data
                     EndDeviceDescription = "Telefon IP",                 
                     NearPhotoId = "https://example.com/photo2_near.jpg",
                     FarPhotoId = "https://example.com/photo2_far.jpg",
+                    Documentation = "https://example.com/GN-101-02.pdf",
                     Status = Helpers.OutletStatus.UnderMaintenance,            
                     InstallationDate = DateTime.UtcNow.AddDays(-3)
                 },
@@ -233,6 +243,7 @@ namespace ProjektZespołówka.Data
                     EndDeviceDescription = "Projektor",
                     NearPhotoId = "https://example.com/photo3_near.jpg",
                     FarPhotoId = "https://example.com/photo3_far.jpg",
+                    Documentation = "https://example.com/GN-102-01.pdf",
                     Status = Helpers.OutletStatus.Active,
                     InstallationDate = DateTime.UtcNow.AddDays(-2)
                 }

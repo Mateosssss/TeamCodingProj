@@ -10,9 +10,11 @@ namespace ProjektZespołówka.Models
         public Guid Id { get; set; }
         public string Title { get; set; } = null!;
         public string Description { get; set; } = null!;
-        public string Address { get; set; } = null!;
         public string ContactPhone { get; set; } = null!;
         public string ContactEmail { get; set; } = null!;
+        public string Address { get; set; } = null!;
+        public string City { get; set; } = null!;
+        public string Client {  get; set; } = null!;
         public Helpers.ProjectStatus Status { get; set; } = Helpers.ProjectStatus.Planned;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public Guid ManagerId { get; set; }

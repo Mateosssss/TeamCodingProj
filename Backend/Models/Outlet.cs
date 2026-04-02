@@ -16,8 +16,9 @@ namespace ProjektZespołówka.Models
         public int OutletCount { get; set; }
         public OutletType Type { get; set; }
         public string? EndDeviceDescription { get; set; }
-        public string? NearPhotoId { get; set; } //Guid
-        public string? FarPhotoId { get; set; } //Guid
+        public string? NearPhotoId { get; set; } 
+        public string? FarPhotoId { get; set; } 
+        public string? Documentation { get; set; }
         public OutletStatus Status { get; set; }
         public DateTime InstallationDate { get; set; }
 
