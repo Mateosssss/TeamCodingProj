@@ -1,8 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\DTOs\\LoginDtos"
+    "\\Controllers",
+    "\\Validators"
   ],
-  "SelectedNode": "\\Controllers",
+  "SelectedNode": "\\Validators\\CreateAddonsValidator.cs",
   "PreviewInSolutionExplorer": false
 }
