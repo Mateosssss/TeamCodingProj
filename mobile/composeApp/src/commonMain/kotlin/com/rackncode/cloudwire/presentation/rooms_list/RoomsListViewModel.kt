@@ -15,7 +15,7 @@ data class FloorDetailsState(
     val error: String? = null
 )
 
-class FloorDetailsViewModel(
+class RoomsListViewModel(
     private val getRoomsById: GetRoomsByIdUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(FloorDetailsState())

@@ -1,7 +1,6 @@
 package com.rackncode.cloudwire.presentation.projects_list.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -26,6 +25,7 @@ import com.rackncode.cloudwire.presentation.core.theme.panels
 import com.rackncode.cloudwire.presentation.core.theme.projectStatusGreen
 import com.rackncode.cloudwire.presentation.core.theme.projectStatusRed
 import com.rackncode.cloudwire.presentation.core.theme.projectStatusYellow
+import com.rackncode.cloudwire.presentation.core.utils.clickableSingle
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -62,7 +62,7 @@ fun ProjectItem(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(color = panels.copy(alpha = 0.16f))
-            .clickable{
+            .clickableSingle {
                 onItemClick()
             }
             .padding(16.dp),

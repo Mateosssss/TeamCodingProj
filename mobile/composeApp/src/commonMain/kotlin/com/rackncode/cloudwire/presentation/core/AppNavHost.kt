@@ -7,15 +7,16 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.rackncode.cloudwire.data.auth.SessionManager
 import com.rackncode.cloudwire.presentation.core.navigation.Route
-import com.rackncode.cloudwire.presentation.rooms_list.FloorDetailsScreen
+import com.rackncode.cloudwire.presentation.rooms_list.RoomsListScreen
 import com.rackncode.cloudwire.presentation.login.LoginScreen
-import com.rackncode.cloudwire.presentation.levels_list.ProjectDetailsScreen
+import com.rackncode.cloudwire.presentation.levels_list.LevelsListScreen
 import org.koin.compose.koinInject
 
 @Composable
@@ -65,7 +66,7 @@ fun AppNavHost(
             composable<Route.LoginRoute> {
                 LoginScreen(
                     onSuccessfulLogin = {
-                        navController.navigate(Route.MainGraphRoute){
+                        navController.navigateSingleTop(Route.MainGraphRoute){
                             popUpTo<Route.LoginRoute> { inclusive = true }
                         }
                     },
@@ -75,24 +76,24 @@ fun AppNavHost(
             composable<Route.MainGraphRoute> {
                 MainScreen(
                     onNavigateToProjectDetails = { projectId ->
-                        navController.navigate(Route.ProjectRoute(projectId))
+                        navController.navigateSingleTop(Route.ProjectRoute(projectId))
                     }
                 )
             }
             composable<Route.ProjectRoute> { backStackEntry ->
                 val args = backStackEntry.toRoute<Route.ProjectRoute>()
-                ProjectDetailsScreen(
+                LevelsListScreen(
                     args.projectId,
                     onLocationDetailsClick = {}, //TODO: Add location details functionality
                     onGenerateDocumentationClick = {}, //TODO: Add generate documentation functionality
                     onFloorItemClick = { floorId ->
-                        navController.navigate(Route.FloorDetailsRoute(floorId))
+                        navController.navigateSingleTop(Route.FloorDetailsRoute(floorId))
                     }
                 )
             }
             composable<Route.FloorDetailsRoute> { backStackEntry ->
                 val args = backStackEntry.toRoute<Route.FloorDetailsRoute>()
-                FloorDetailsScreen(
+                RoomsListScreen(
                     args.floorId,
                     onRoomItemClick = {}, //TODO: Add room item click functionality
                     onLevelDetailsClick = {}, //TODO: Add level details functionality
@@ -101,5 +102,12 @@ fun AppNavHost(
             }
         }
 
+    }
+}
+
+fun NavController.navigateSingleTop(route: Any, builder: androidx.navigation.NavOptionsBuilder.() -> Unit = {}) {
+    navigate(route) {
+        launchSingleTop = true
+        builder()
     }
 }

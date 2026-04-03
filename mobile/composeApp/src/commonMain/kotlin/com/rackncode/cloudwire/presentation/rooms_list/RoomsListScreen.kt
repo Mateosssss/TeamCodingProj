@@ -47,12 +47,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun FloorDetailsScreen(
+fun RoomsListScreen(
     floorId: String,
     onRoomItemClick: (String) -> Unit,
     onLevelDetailsClick: () -> Unit,
     onGenerateDocumentationClick: () -> Unit,
-    viewModel: FloorDetailsViewModel = koinViewModel()
+    viewModel: RoomsListViewModel = koinViewModel()
 ){
     var isDropdownNavVisible by remember { mutableStateOf(false) }
 
