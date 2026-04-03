@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.rackncode.cloudwire.presentation.core.inputBackground
-import com.rackncode.cloudwire.presentation.core.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.inputBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
 
 @Composable
 fun LoginTextField(

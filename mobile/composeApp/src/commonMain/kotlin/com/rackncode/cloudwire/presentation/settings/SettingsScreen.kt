@@ -37,14 +37,15 @@ import cloudwire.composeapp.generated.resources.log_out
 import cloudwire.composeapp.generated.resources.messages
 import cloudwire.composeapp.generated.resources.settings
 import cloudwire.composeapp.generated.resources.tools
-import com.rackncode.cloudwire.presentation.core.darkBackground
-import com.rackncode.cloudwire.presentation.core.inputBackground
-import com.rackncode.cloudwire.presentation.core.lightBackground
-import com.rackncode.cloudwire.presentation.core.panels
+import com.rackncode.cloudwire.presentation.core.theme.darkBackground
+import com.rackncode.cloudwire.presentation.core.theme.inputBackground
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.panels
 import com.rackncode.cloudwire.presentation.settings.components.SettingsItem
 import com.rackncode.cloudwire.presentation.settings.components.SettingsItemClass
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun SettingsScreen(
@@ -54,7 +55,7 @@ fun SettingsScreen(
     onLanguageClick: () -> Unit,
     onAboutClick: () -> Unit,
     onHelpClick: () -> Unit,
-    onLogoutClick: () -> Unit
+    viewModel: SettingsViewModel = koinViewModel()
 ){
     Scaffold(
         containerColor = darkBackground,
@@ -134,7 +135,9 @@ fun SettingsScreen(
                     Spacer(Modifier.size(16.dp))
                 }
                 Button(
-                    onClick = onLogoutClick,
+                    onClick = {
+                        viewModel.onLogoutClick()
+                    },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = inputBackground
                     ),
@@ -164,7 +167,6 @@ fun SettingsPreview(){
             onLanguageClick = {},
             onAboutClick = {},
             onHelpClick = {},
-            onLogoutClick = {}
         )
     }
 }

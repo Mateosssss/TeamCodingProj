@@ -12,8 +12,13 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
+<<<<<<<< HEAD:Backend/Migrations/20260403202310_InitalCreate.Designer.cs
     [Migration("20260403202310_InitalCreate")]
     partial class InitalCreate
+========
+    [Migration("20260402215848_InitialCreate")]
+    partial class InitialCreate
+>>>>>>>> 3d30d5fe4c9359468ffc0402b8947729f363d6a6:Backend/Migrations/20260402215848_InitialCreate.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -239,9 +244,10 @@ namespace ProjektZespołówka.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
-                    b.Property<Guid>("DocumentId")
+                    b.Property<string>("DocumentId")
+                        .IsRequired()
                         .HasMaxLength(500)
-                        .HasColumnType("uniqueidentifier")
+                        .HasColumnType("nvarchar(500)")
                         .HasColumnName("plik_pdf_url");
 
                     b.Property<Guid>("ProjectId")

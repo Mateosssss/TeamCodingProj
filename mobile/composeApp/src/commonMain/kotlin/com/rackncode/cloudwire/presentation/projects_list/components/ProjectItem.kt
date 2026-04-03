@@ -1,7 +1,6 @@
-package com.rackncode.cloudwire.presentation.locations.components
+package com.rackncode.cloudwire.presentation.projects_list.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -9,9 +8,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cloudwire.composeapp.generated.resources.Res
@@ -21,18 +20,19 @@ import cloudwire.composeapp.generated.resources.in_progress
 import cloudwire.composeapp.generated.resources.on_hold
 import cloudwire.composeapp.generated.resources.planned
 import com.rackncode.cloudwire.domain.helpers.ProjectStatus
-import com.rackncode.cloudwire.presentation.core.lightBackground
-import com.rackncode.cloudwire.presentation.core.panels
-import com.rackncode.cloudwire.presentation.core.projectStatusGreen
-import com.rackncode.cloudwire.presentation.core.projectStatusRed
-import com.rackncode.cloudwire.presentation.core.projectStatusYellow
+import com.rackncode.cloudwire.presentation.core.theme.lightBackground
+import com.rackncode.cloudwire.presentation.core.theme.panels
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusGreen
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusRed
+import com.rackncode.cloudwire.presentation.core.theme.projectStatusYellow
+import com.rackncode.cloudwire.presentation.core.utils.clickableSingle
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun LocationItem(
+fun ProjectItem(
     title: String,
-    status: ProjectStatus,
+    status: ProjectStatus = ProjectStatus.IN_PROGRESS,
     progress: Int,
     information: String,
     onItemClick: () -> Unit,
@@ -45,6 +45,7 @@ fun LocationItem(
             ProjectStatus.COMPLETED -> Res.string.completed
             ProjectStatus.ON_HOLD -> Res.string.on_hold
             ProjectStatus.CANCELLED -> Res.string.cancelled
+            else -> Res.string.planned
         }
     ) + " " + progress + "%"
 
@@ -54,13 +55,14 @@ fun LocationItem(
         ProjectStatus.COMPLETED -> projectStatusGreen
         ProjectStatus.ON_HOLD -> projectStatusRed
         ProjectStatus.CANCELLED -> projectStatusRed
+        else -> projectStatusRed
     }
 
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(color = panels.copy(alpha = 0.16f))
-            .clickable{
+            .clickableSingle {
                 onItemClick()
             }
             .padding(16.dp),
@@ -74,16 +76,17 @@ fun LocationItem(
             color = lightBackground
         )
         Text(
+            text = information,
+            color = lightBackground
+        )
+        Text(
             text = projectStatusText,
             color = lightBackground,
             modifier = Modifier
                 .clip(RoundedCornerShape(24.dp))
-                .background(color = projectStatusYellow)
+                .background(color = projectStatusColor)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
-        )
-        Text(
-            text = information,
-            color = lightBackground
+                .align(Alignment.End)
         )
     }
 }
@@ -92,7 +95,7 @@ fun LocationItem(
 @Composable
 fun LocationItemPreview(){
     MaterialTheme {
-        LocationItem(
+        ProjectItem(
             title = "Gdansk, ul. kwiatowa 1",
             status = ProjectStatus.IN_PROGRESS,
             progress = 30,

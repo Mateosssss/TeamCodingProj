@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.serialization)
 }
 
 kotlin {
@@ -55,6 +56,7 @@ kotlin {
             api(libs.koin.core)
 
             implementation(libs.bundles.ktor)
+            implementation(libs.bundles.multiplatformSettings)
         }
         nativeMain.dependencies {
             implementation(libs.ktor.client.darwin)

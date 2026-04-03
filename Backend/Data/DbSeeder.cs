@@ -8,7 +8,7 @@ namespace ProjektZespołówka.Data
     {
         public static async Task InitializeAsync(AppDbContext context, UserManager<User> userManager)
         {
-            context.Database.EnsureCreated();
+            context.Database.Migrate(); //EnsureCreated()
 
             if (context.Users.Any())
             {
@@ -139,7 +139,7 @@ namespace ProjektZespołówka.Data
                 LevelNumber = 1,
                 TechnicalDescription = "Parter - strefa recepcyjna i biurowa",
                 CableType = "CAT6A UTP",
-                NVP = "0.69",                           
+                NVP = "0.69",
                 LevelPlanFileAttachmentId = Guid.NewGuid().ToString(),
                 CreatedAt = DateTime.UtcNow
             };
@@ -158,7 +158,7 @@ namespace ProjektZespołówka.Data
                 {
                     Id = room1Id,
                     LevelId = levelId,
-                    Number = "101",                             
+                    Number = "101",
                     TechnicalName = "Biuro open-space",
                     TechnicalCode = "BIURO-OS-101",
                     CoordinatesOnPlan = "{\"x\": 120, \"y\": 150, \"width\": 400, \"height\": 300}",
@@ -170,7 +170,7 @@ namespace ProjektZespołówka.Data
                 {
                     Id = room2Id,
                     LevelId = levelId,
-                    Number = "102",                             
+                    Number = "102",
                     TechnicalName = "Sala konferencyjna",
                     TechnicalCode = "SALA-KONF-102",
                     CoordinatesOnPlan = "{\"x\": 600, \"y\": 150, \"width\": 500, \"height\": 400}",
@@ -182,7 +182,7 @@ namespace ProjektZespołówka.Data
                 {
                     Id = room3Id,
                     LevelId = levelId,
-                    Number = "103",                            
+                    Number = "103",
                     TechnicalName = "Serwerownia",
                     TechnicalCode = "SERWER-103",
                     CoordinatesOnPlan = "{\"x\": 50, \"y\": 500, \"width\": 300, \"height\": 250}",
@@ -209,12 +209,12 @@ namespace ProjektZespołówka.Data
                     ServedById = technician1Id,
                     TechnicalName = "GN-101-01",
                     OutletCount = 1,
-                    Type = Helpers.OutletType.Data,                       
-                    EndDeviceDescription = "AP01 - Access Point",        
+                    Type = Helpers.OutletType.Data,
+                    EndDeviceDescription = "AP01 - Access Point",
                     NearPhotoId = "https://example.com/photo1_near.jpg",
                     FarPhotoId = "https://example.com/photo1_far.jpg",
                     Documentation = "https://example.com/GN-101-01.pdf",
-                    Status = Helpers.OutletStatus.Active,               
+                    Status = Helpers.OutletStatus.Active,
                     InstallationDate = DateTime.UtcNow.AddDays(-5)
                 },
                 new Outlet
@@ -224,12 +224,12 @@ namespace ProjektZespołówka.Data
                     ServedById = technician2Id,
                     TechnicalName = "GN-101-02",
                     OutletCount = 1,
-                    Type = Helpers.OutletType.Telephone,               
-                    EndDeviceDescription = "Telefon IP",                 
+                    Type = Helpers.OutletType.Telephone,
+                    EndDeviceDescription = "Telefon IP",
                     NearPhotoId = "https://example.com/photo2_near.jpg",
                     FarPhotoId = "https://example.com/photo2_far.jpg",
                     Documentation = "https://example.com/GN-101-02.pdf",
-                    Status = Helpers.OutletStatus.UnderMaintenance,            
+                    Status = Helpers.OutletStatus.UnderMaintenance,
                     InstallationDate = DateTime.UtcNow.AddDays(-3)
                 },
                 new Outlet
@@ -260,7 +260,7 @@ namespace ProjektZespołówka.Data
                     Id = Guid.NewGuid(),
                     OutletId = outlet1Id,
                     ServiceWorkerId = technician1Id,
-                    AttachmentId = "https://example.com/report1.pdf",  
+                    AttachmentId = "https://example.com/report1.pdf",
                     Type = Helpers.MeasurementType.Correct,
                     TechnicalDetails = "{\"dlugosc\": \"45.5m\", \"tłumienność\": \"21.3dB\", \"test\": \"PASS\"}",
                     MeasuredAt = DateTime.UtcNow.AddDays(-1),
@@ -291,7 +291,7 @@ namespace ProjektZespołówka.Data
                 Model = "APC NetShelter SX 42U",
                 Size = "42U",
                 Location = "Serwerownia, pokój 103",
-                FrontViewImageId = "https://example.com/rack_front.jpg",  
+                FrontViewImageId = "https://example.com/rack_front.jpg",
                 RearViewImageId = "https://example.com/rack_rear.jpg",
                 SideViewImageId = "https://example.com/rack_side.jpg",
                 InstallationDate = DateTime.UtcNow.AddDays(-10)
@@ -372,7 +372,7 @@ namespace ProjektZespołówka.Data
                     AssignedUserId = technician2Id,
                     Deadline = DateTime.UtcNow.AddDays(30),
                     Status = Helpers.WorkStatus.NotStarted,
-                    StartedAt = null,                                    
+                    StartedAt = null,
                     CompletedAt = null
                 }
             };
@@ -454,9 +454,9 @@ namespace ProjektZespołówka.Data
                 {
                     Id = Guid.NewGuid(),
                     ProjectId = projectId,
-                    DocumentId = Guid.NewGuid(),
+                    DocumentId = "https://example.com/executive_doc.pdf",   
                     UploadedAt = DateTime.UtcNow.AddDays(-20),
-                    RecipientId = "inwestor"                           
+                    RecipientId = "inwestor"                                 
                 }
             };
 

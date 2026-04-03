@@ -11,9 +11,9 @@ namespace ProjektZespołówka.DTOs.Create
         public string? Model { get; set; }
         public string? Size { get; set; }
         public string? Location { get; set; }
-        public Guid FrontViewImageId { get; set; }
-        public Guid SideViewImageId { get; set; }
-        public Guid RearViewImageId { get; set; }
+        public IFormFile? FrontViewImageId { get; set; }
+        public IFormFile? SideViewImageId { get; set; }
+        public IFormFile? RearViewImageId { get; set; }
         public DateTime InstallationDate { get; set; }
     }
 }

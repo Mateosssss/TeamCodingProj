@@ -1,8 +1,8 @@
-package com.rackncode.cloudwire.presentation.locations.components
+package com.rackncode.cloudwire.presentation.projects_list.components
 
 import com.rackncode.cloudwire.domain.helpers.ProjectStatus
 
-data class LocationUIItem(
+data class ProjectUiItem(
     val location: String,
     val status: ProjectStatus,
     val progress: Int,

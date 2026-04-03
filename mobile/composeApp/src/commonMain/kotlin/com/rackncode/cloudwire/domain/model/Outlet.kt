@@ -8,10 +8,11 @@ data class Outlet(
     val id: String,
     val roomId: String,
     val servicedById: String,
-    val technicalName: String,
+    val technicalName: String?,
     val type: OutletType,
-    val closeUpPhotoId: String,
-    val farPhotoId: String,
+    val nearPhotoUrl: String?,
+    val farPhotoId: String?,
+    val documentation: String?,
     val status: OutletStatus,
     val installationDate: LocalDateTime
 )

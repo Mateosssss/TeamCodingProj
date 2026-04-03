@@ -17,8 +17,12 @@ namespace ProjektZespołówka.Models
         public string? RefreshToken { get; set; }
         public DateTime? RefreshTokenExpiryTime { get; set; }
 
+<<<<<<< HEAD
         [JsonIgnore]
         public ICollection<Session> Sessions { get; set; }
+=======
+        public ICollection<Session> Sessions { get; set; } = new List<Session>();
+>>>>>>> 3d30d5fe4c9359468ffc0402b8947729f363d6a6
 
         [JsonIgnore]
         public ICollection<Project> ManagedProjects { get; set; } = new List<Project>();

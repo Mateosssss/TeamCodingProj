@@ -15,6 +15,7 @@ namespace ProjektZespołówka.DTOs.Create
         public OutletType Type { get; set; }
         public IFormFile? NearPhoto { get; set; }
         public IFormFile? FarPhoto { get; set; }
+        public string? Documentation { get; set; }
         public OutletStatus Status { get; set; }
         public DateTime InstallationDate { get; set; }
     }

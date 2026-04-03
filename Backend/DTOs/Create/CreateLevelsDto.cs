@@ -11,7 +11,8 @@ namespace ProjektZespołówka.DTOs.Create
         public int LevelNumber { get; set; }
         public string TechnicalDescription { get; set; } = null!;
         public string CableType { get; set; } = null!;
-        public string? LevelPlanFileAttachmentId { get; set; }
+        public string NVP { get; set; } = null!;
+        public IFormFile? LevelPlanFileAttachmentId  { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

@@ -293,7 +293,7 @@ namespace ProjektZespołówka.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     projekt_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    plik_pdf_url = table.Column<Guid>(type: "uniqueidentifier", maxLength: 500, nullable: false),
+                    plik_pdf_url = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     data_wygenerowania = table.Column<DateTime>(type: "datetime2", nullable: false),
                     odbiorca = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
                 },

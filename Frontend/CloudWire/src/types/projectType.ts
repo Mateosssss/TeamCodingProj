@@ -6,15 +6,12 @@ export enum ProjectStatus {
   OnHold = 3,
   Cancelled = 4,
 }
-
 // implementacja helpers dla CommentsDto
-
 export enum CommentStatus {
   Open = 0,
   Resolved = 1,
   Closed = 2,
 }
-
 // implementacja helpers dla WorkStagesDto
 export enum WorkStatus {
   NotStarted = 0,
@@ -38,6 +35,9 @@ export interface ProjectDto {
   description: string | null;
   contactPhone: string | null;
   contactEmail: string | null;
+  address: string | null;
+  city: string | null;
+  client: string | null;
   status: ProjectStatus;
   managerId: string;
   investorId: string;
@@ -51,7 +51,7 @@ export interface CommentsDto {
   entityType: EntityType;
   entityId: string;
   authorId: string;
-  content: string;
+  content: string | null;
   status: CommentStatus;
   createdAt: string;
 }
@@ -66,7 +66,7 @@ export interface WorkStagesDto {
   deadline: string;
   status: WorkStatus;
   CompletedAt?: string;
-  StartedAt: string;
+  StartedAt?: string;
 }
 
 // ExecutiveDocumentsDto
@@ -82,7 +82,7 @@ export interface ExecutiveDocumentsDto {
 export interface AddonsDto {
   id: string;
   entityType?: string;
-  entityId: string;
+  entityId: number;
   fileAttachmentId: string;
   uploadedByUserId: string;
   uploadedAt: string;
@@ -126,6 +126,9 @@ export interface CreateProjectDto {
   description: string | null;
   contactPhone: string | null;
   contactEmail: string | null;
+  address: string | null;
+  city: string | null;
+  client: string | null;
   managerId: string;
   investorId: string;
   locationId: string;
@@ -135,17 +138,17 @@ export interface CreateCommentsDto {
   entityType: EntityType;
   entityId: string;
   authorId: string;
-  content: string;
+  content: string | null;
   status: CommentStatus;
 }
 
 export interface CreateWorkStagesDto {
-  ProjectId: string;
-  StageName: string | null;
-  Description: string | null;
-  AssignedUserId: string;
-  Deadline: string;
-  StartedAt: string;
+  projectId: string;
+  stageName: string | null;
+  description: string | null;
+  assignedUserId: string;
+  deadline: string;
+  startedAt?: string;
 }
 
 export interface CreateExecutiveDocumentsDto {
@@ -156,8 +159,8 @@ export interface CreateExecutiveDocumentsDto {
 }
 
 export interface CreateAddonsDto {
-  EntityType: string;
-  EntityId: string;
-  FileAttachmentId: string;
-  UploadedByUserId: string;
+  entityType?: string;
+  entityId: number;
+  fileAttachmentId: string;
+  uploadedByUserId: string;
 }

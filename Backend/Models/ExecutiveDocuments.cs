@@ -9,9 +9,9 @@ namespace ProjektZespołówka.Models
     {
         public Guid Id { get; set; }
         public Guid ProjectId { get; set; }
-        public Guid DocumentId { get; set; }
+        public string DocumentId { get; set; }
         public DateTime UploadedAt { get; set; }
-        public string RecipientId { get; set; } //Guid
+        public string RecipientId { get; set; }
 
         public Project Project { get; set; } = null!;
     }

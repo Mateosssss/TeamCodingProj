@@ -53,22 +53,29 @@ const tabs = ["POZIOMY", "INFORMACJE", "ZDJĘCIA", "ZESPÓŁ"] as const;
 
 const inputInfo = [
   {
-  labelName: "Data rozpoczęcia", placeholderName: "05.01.2026"
-},
-{labelName: "Ulica, nr", placeholderName: "ul. Kwiatowa 1"},   {
-  labelName: "Miasto", placeholderName: "Gdańsk"
-},
+    labelName: "Data rozpoczęcia",
+    placeholderName: "05.01.2026",
+  },
+  { labelName: "Ulica, nr", placeholderName: "ul. Kwiatowa 1" },
   {
-  labelName: "Klient", placeholderName: "NEUCA S.A."
-},
+    labelName: "Miasto",
+    placeholderName: "Gdańsk",
+  },
   {
-  labelName: "Nazwa", placeholderName: "Świat Zdrowia"
-},
+    labelName: "Klient",
+    placeholderName: "NEUCA S.A.",
+  },
   {
-  labelName: "Kontakt", placeholderName: "05.01.2626"
-},]
+    labelName: "Nazwa",
+    placeholderName: "Świat Zdrowia",
+  },
+  {
+    labelName: "Kontakt",
+    placeholderName: "05.01.2626",
+  },
+];
 
-function HomePage() {
+function ProjectPage() {
   const [activeTab, setActiveTab] = useState<
     "POZIOMY" | "INFORMACJE" | "ZDJĘCIA" | "ZESPÓŁ"
   >("POZIOMY");
@@ -134,50 +141,49 @@ function HomePage() {
           ))}
         </div>
         <div className="mt-4">
-          {activeTab === "POZIOMY" &&  (
+          {activeTab === "POZIOMY" && (
             <div className="flex flex-col gap-4">
-                {projects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    showActions={false}
-                  />
-                ))}
-              </div>
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  showActions={false}
+                />
+              ))}
+            </div>
           )}
 
           {activeTab === "INFORMACJE" && (
             <div className="bg-(--acent)/30 p-8 rounded-2xl text-white">
-              <div className="
-              ">
+              <div className="">
                 {inputInfo.map((inputI) => (
-                       <div className="flex flex-col gap-1.5">
-              <label className="text-[14px] text-slate-300 ml-1">
-                  {inputI.labelName}
-              </label>
-              <InputGroup className="bg-(--acent)/30 border-0 h-11 w-full rounded-xl">
-                <InputGroupInput
-                  className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
-                  placeholder={inputI.placeholderName}
-                  type="text"
-                />
-              </InputGroup>
-            </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[14px] text-slate-300 ml-1">
+                      {inputI.labelName}
+                    </label>
+                    <InputGroup className="bg-(--acent)/30 border-0 h-11 w-full rounded-xl">
+                      <InputGroupInput
+                        className="text-(--fontColor) placeholder:text-(--fontColor)/60 px-4 focus-visible:ring-0 focus-visible:ring-offset-0"
+                        placeholder={inputI.placeholderName}
+                        type="text"
+                        readOnly
+                      />
+                    </InputGroup>
+                  </div>
                 ))}
               </div>
-                  <div className="mt-6 flex flex-col gap-1.5">
-          <label className="text-[14px] text-slate-300 ml-1">Opis</label>
-          <Textarea
-            className="bg-[#1e293b] border-0 rounded-[14px] resize-none min-h-[140px] p-4 text-(--fontColor) placeholder:text-(--fontColor)/60 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
-            placeholder="Wprowadź Opis..."
-          />
-        </div>
+              <div className="mt-6 flex flex-col gap-1.5">
+                <label className="text-[14px] text-slate-300 ml-1">Opis</label>
+                <Textarea
+                  className="bg-[#1e293b] border-0 rounded-[14px] resize-none min-h-[140px] p-4 text-(--fontColor) placeholder:text-(--fontColor)/60 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
+                  placeholder="Wprowadź Opis..."
+                />
+              </div>
             </div>
           )}
 
           {activeTab === "ZDJĘCIA" && (
-            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white grid grid-cols-3 gap-4">
-            </div>
+            <div className="bg-(--acent)/30 p-8 rounded-2xl text-white grid grid-cols-3 gap-4"></div>
           )}
 
           {activeTab === "ZESPÓŁ" && (
@@ -185,20 +191,26 @@ function HomePage() {
               <span className="text-white">
                 Lista serwisantów przypisanych do projektu:
               </span>
-                   <div className="flex  gap-4 p-4 justify-start items-center">
-            <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback className="bg-(--acent) text-white">
-                CN
-              </AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="font-medium text-sm leading-tight">
-                Jan Kowalski
-              </span>
-              <span className="text-xs text-(--blueLight)">Serwisant, tel 123 456 789 </span>
-            </div>
-          </div>
+              <div className="flex  gap-4 p-4 justify-start items-center">
+                <Avatar>
+                  <AvatarImage src="https://github.com/shadcn.png" />
+                  <AvatarFallback className="bg-(--acent) text-white">
+                    CN
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <span className="font-medium text-sm leading-tight">
+                    Jan Kowalski
+                  </span>
+                  <span className="text-xs text-(--blueLight)">
+                    Serwisant, tel 123 456 789{" "}
+                  </span>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <Button>Edytuj</Button>
+                <Button>Dodaj</Button>
+              </div>
             </div>
           )}
         </div>
@@ -207,4 +219,4 @@ function HomePage() {
   );
 }
 
-export default HomePage;
+export default ProjectPage;

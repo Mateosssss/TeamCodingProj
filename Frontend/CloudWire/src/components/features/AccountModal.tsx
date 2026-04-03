@@ -16,7 +16,7 @@ interface AccountModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
+// TODO: Dodać awatar użytkownika
 export function AccountModal({ isOpen, onClose }: AccountModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
