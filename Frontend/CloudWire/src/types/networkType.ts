@@ -17,9 +17,9 @@ export interface NetworkRackDto {
   model?: string;
   size?: string;
   location?: string;
-  frontViewImageId: string;
-  sideViewImageId: string;
-  rearViewImageId: string;
+  frontViewImageId?: string;
+  sideViewImageId?: string;
+  rearViewImageId?: string;
   installationDate: string;
 }
 
@@ -38,8 +38,9 @@ export interface OutletDto {
   technicalName?: string;
   outletCount: number;
   type: OutletType;
-  nearPhotoId: string;
-  farPhotoId: string;
+  nearPhotoUrl?: string;
+  farPhotoUrl?: string;
+  documentation?: string;
   status: OutletStatus;
   installationDate: string;
 }
@@ -62,9 +63,9 @@ export interface CreateNetworkRackDto {
   model?: string;
   size?: string;
   location?: string;
-  frontViewImageId: string;
-  sideViewImageId: string;
-  rearViewImageId: string;
+  frontViewImageId?: File;
+  sideViewImageId?: File;
+  rearViewImageId?: File;
   installationDate: string;
 }
 
@@ -72,7 +73,7 @@ export interface CreateRackPanelDto {
   networkRackId: string;
   type?: string;
   portNumber: number;
-  position: string;
+  position?: string;
 }
 
 export interface CreateOutletDto {
@@ -81,8 +82,9 @@ export interface CreateOutletDto {
   technicalName?: string;
   outletCount: number;
   type: OutletType;
-  nearPhotoId: string;
-  farPhotoId: string;
+  nearPhotoId?: File;
+  farPhotoId?: File;
+  documentation?: string;
   status: OutletStatus;
   installationDate: string;
 }

@@ -9,9 +9,18 @@ export enum CertificationStatus {
   Approved = 1,
   Rejected = 2,
 }
-
 export interface MeasurementDto {
   id: string;
+  outletId: string;
+  serviceWorkerId: string;
+  attachmentId: string;
+  type: MeasurementType;
+  technicalDetails?: string;
+  measuredAt: string;
+  certification: CertificationStatus;
+}
+
+export interface CreateMeasurmentsDto {
   outletId: string;
   serviceWorkerId: string;
   attachmentId: string;
@@ -32,13 +41,3 @@ export const CertificationStatusLabels: Record<CertificationStatus, string> = {
   [CertificationStatus.Approved]: "Zatwierdzone",
   [CertificationStatus.Rejected]: "Odrzucone",
 };
-
-export interface CreateMeasurmentsDto {
-  outletId: string;
-  serviceWorkerId: string;
-  attachmentId: string;
-  type: MeasurementType;
-  technicalDetails?: string;
-  measuredAt: string;
-  certification: CertificationStatus;
-}

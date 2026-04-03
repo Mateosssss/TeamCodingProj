@@ -22,7 +22,8 @@ function App() {
       />
       <Route
         element={
-          isAuthenticated ? <Layout /> : <Navigate to="/login" replace />
+          // isAuthenticated ? <Layout /> : <Navigate to="/login" replace />
+          isAuthenticated ? <Navigate to="/login" replace /> : <Layout />
         }
       >
         <Route path="/" element={<MainPage />} />
