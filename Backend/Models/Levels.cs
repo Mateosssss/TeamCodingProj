@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using System.Text.Json.Serialization;
 namespace ProjektZespołówka.Models
 {
     public class Levels
@@ -16,7 +17,9 @@ namespace ProjektZespołówka.Models
         public string? LevelPlanFileAttachmentId { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        [JsonIgnore]
         public Project Project { get; set; } = null!;
+        [JsonIgnore]
         public ICollection<Room> Rooms { get; set; } = new List<Room>();
     }
 }

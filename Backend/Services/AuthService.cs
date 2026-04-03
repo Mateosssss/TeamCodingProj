@@ -190,6 +190,7 @@ public class AuthService(
         if (!isMatch) throw new InvalidOperationException("Current password is incorrect");
 
         var result = await userManager.ChangePasswordAsync(user, request.CurrentPassword, request.NewPassword);
-        if (!result.Succeeded) throw new InvalidOperationException("Failed to change password");
+        if (!result.Succeeded)
+            throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
     }
 }

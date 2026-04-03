@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Threading.Tasks;
 
+using System.Text.Json.Serialization;
 namespace ProjektZespołówka.Models
 {
     public class Localization
@@ -17,6 +18,7 @@ namespace ProjektZespołówka.Models
         public string ContactPhone { get; set; } = null!;
         public DateTime createdAt { get; set; } = DateTime.UtcNow;
 
+        [JsonIgnore]
         public ICollection<Project> Projects { get; set; } = new List<Project>();
     }
 }

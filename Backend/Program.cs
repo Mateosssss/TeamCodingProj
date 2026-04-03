@@ -98,6 +98,10 @@ builder.Services.AddAuthentication(options =>
         ValidateIssuerSigningKey = true
     };
 });
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.MaxDepth = 128;
+});
 
 var app = builder.Build();
 
@@ -109,20 +113,20 @@ using (var scope = app.Services.CreateScope())
     await DbSeeder.InitializeAsync(dbContext, userManager);
 }
 
+app.UseCors("AllowAll");
+
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {
-    app.MapOpenApi("/openapi/v1.json");
+    app.MapOpenApi("/openapi/v1.json").AllowAnonymous();
     app.MapScalarApiReference(options =>
     {
         options.WithOpenApiRoutePattern("/openapi/v1.json");
     });
 }
 
-app.MapGet("/ping", () => "pong");
 
 
 app.UseHttpsRedirection();
-app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();

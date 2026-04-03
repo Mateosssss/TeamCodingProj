@@ -12,8 +12,8 @@ using ProjektZespołówka.Data;
 namespace ProjektZespołówka.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260402162555_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260403202310_InitalCreate")]
+    partial class InitalCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

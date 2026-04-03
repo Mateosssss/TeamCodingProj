@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using System.Text.Json.Serialization;
 namespace ProjektZespołówka.Models
 {
     public class Room
@@ -15,11 +16,14 @@ namespace ProjektZespołówka.Models
         public int OutletCount { get; set; }
         public string? CoordinatesOnPlan { get; set; }
         public string? Documentation { get; set; }
-        public string? InstallationWorkDescription { get; set; } 
+        public string? InstallationWorkDescription { get; set; }
         public string? RoomPhotoId { get; set; }
 
+        [JsonIgnore]
         public Levels Level { get; set; } = null!;
+        [JsonIgnore]
         public ICollection<Outlet> Outlets { get; set; } = new List<Outlet>();
+        [JsonIgnore]
         public ICollection<RoomStages> WorkStages { get; set; } = new List<RoomStages>();
     }
 }

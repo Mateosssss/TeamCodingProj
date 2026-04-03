@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
+using System.Text.Json.Serialization;
 namespace ProjektZespołówka.Models
 {
     public class User : IdentityUser<Guid>
@@ -16,15 +17,24 @@ namespace ProjektZespołówka.Models
         public string? RefreshToken { get; set; }
         public DateTime? RefreshTokenExpiryTime { get; set; }
 
+        [JsonIgnore]
         public ICollection<Session> Sessions { get; set; }
 
+        [JsonIgnore]
         public ICollection<Project> ManagedProjects { get; set; } = new List<Project>();
+        [JsonIgnore]
         public ICollection<Project> InvestedProjects { get; set; } = new List<Project>();
+        [JsonIgnore]
         public ICollection<ServiceWorkerInProject> AssignedProjects { get; set; } = new List<ServiceWorkerInProject>();
+        [JsonIgnore]
         public ICollection<Outlet> ServedOutlets { get; set; } = new List<Outlet>();
+        [JsonIgnore]
         public ICollection<Measurments> Measurements { get; set; } = new List<Measurments>();
+        [JsonIgnore]
         public ICollection<WorkStages> AssignedStages { get; set; } = new List<WorkStages>();
+        [JsonIgnore]
         public ICollection<Comments> Comments { get; set; } = new List<Comments>();
+        [JsonIgnore]
         public ICollection<Addons> UploadedAddons { get; set; } = new List<Addons>();
     }
 }
